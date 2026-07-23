@@ -1,0 +1,16 @@
+services:
+  db:
+    image: postgres:18-alpine
+    container_name: cxdy_blog_db
+    restart: always
+    environment:
+      - POSTGRES_USER=admin
+      - POSTGRES_PASSWORD=admin
+      - POSTGRES_DB=blog
+    ports:
+      - "5434:5432"
+    volumes:
+      - blog_data:/var/lib/postgresql
+
+volumes:
+  blog_data:
