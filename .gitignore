@@ -1,13 +1,17 @@
-# dependencies (bun install)
+# dependencies
 node_modules
+/.pnp
+.pnp.js
 
 # output
 out
 dist
 dist-ssr
-*.tgz
+/.next/
+/out/
+/build
 
-# code coverage
+# testing
 coverage
 *.lcov
 
@@ -21,28 +25,34 @@ pnpm-debug.log*
 lerna-debug.log*
 report.[0-9]_.[0-9]_.[0-9]_.[0-9]_.json
 
-# dotenv environment variable files
+# environment files
 .env
+.env.*
+*.local
+.env.local
 .env.development.local
 .env.test.local
 .env.production.local
-.env.local
-*.local
 
 # caches
 .eslintcache
 .cache
 *.tsbuildinfo
 
-# IntelliJ based IDEs
-.idea
-
-# Finder (MacOS) folder config
+# misc
 .DS_Store
+*.pem
+*.tgz
+*.tar.gz
+*.zip
+*.trace
+package-lock.json
+**/*.bun
 
-# Editor directories and files
+# editor / IDE
 .vscode/*
 !.vscode/extensions.json
+.idea
 *.suo
 *.ntvs*
 *.njsproj
@@ -51,3 +61,9 @@ report.[0-9]_.[0-9]_.[0-9]_.[0-9]_.json
 
 # prisma
 /src/generated/prisma
+
+# vercel
+.vercel
+
+# generated files
+**/*.log
