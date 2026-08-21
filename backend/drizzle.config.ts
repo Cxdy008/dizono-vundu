@@ -3,10 +3,10 @@ import { env } from "@/env"
 
 export default defineConfig({
   schema: "./src/db/schema/**",
-  out: "./src/db/migrations/**",
+  out: "./src/db/migrations",
   dialect: "postgresql",
   dbCredentials: {
-    url: env.DATABASE_URL
+    url: env.DATABASE_URL,
   },
-  casing: "snake_case"
+  casing: "snake_case",
 })

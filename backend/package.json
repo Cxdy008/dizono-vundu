@@ -8,6 +8,7 @@
     "dev": "bun run --watch src/index.ts"
   },
   "dependencies": {
+    "@elysia/openapi": "^1.4.15",
     "drizzle-orm": "^0.45.2",
     "elysia": "latest",
     "pg": "^8.23.0",

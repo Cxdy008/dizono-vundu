@@ -14,7 +14,7 @@ import { postTags } from "./post-tags";
 export const posts = pgTable("posts", {
   id: uuid("id").primaryKey().notNull().$defaultFn(() => randomUUIDv7()),
   title: varchar("title").notNull(),
-  slug: varchar("slug").notNull(),
+  slug: varchar("slug").notNull().unique(),
   summary: text("summary").notNull(),
   content: text("content").notNull(),
   coverImage: text("cover_image"),

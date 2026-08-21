@@ -12,7 +12,7 @@ import {
 export const projects = pgTable("projects", {
   id: uuid("id").primaryKey().notNull().$defaultFn(() => randomUUIDv7()),
   title: varchar().notNull(),
-  slug: varchar().notNull(),
+  slug: varchar().notNull().unique(),
   description: text().notNull(),
   technologies: varchar().array().notNull(),
   githubUrl: text("github_url").notNull(),
