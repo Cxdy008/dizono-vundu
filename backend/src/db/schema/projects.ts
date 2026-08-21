@@ -18,10 +18,11 @@ export const projects = pgTable("projects", {
   githubUrl: text("github_url").notNull(),
   deployUrl: text("deploy_url"),
   imageUrl: text("image_url"),
-  freatured: boolean().default(false).notNull(),
+  featured: boolean().default(false).notNull(),
   order: integer(),
   createdAt: timestamp("created_at").defaultNow().notNull(),
   updatedAt: timestamp("updated_at")
     .$onUpdate(() => new Date())
+    .defaultNow()
     .notNull(),
 });

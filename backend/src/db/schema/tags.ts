@@ -6,7 +6,7 @@ import { postTags } from "./post-tags";
 export const tags = pgTable("tags", {
   id: uuid("id").primaryKey().notNull().$defaultFn(() => randomUUIDv7()),
   name: varchar("name").notNull(),
-  slug: varchar("slug").notNull(),
+  slug: varchar("slug").unique().notNull(),
 });
 
 export const tagsRelations = relations(tags, ({ many }) => ({

@@ -1,48 +1,56 @@
 import { projectsService } from "@/services/projectsService";
-import { ProjectSchema, updateProjectSchema } from "@/models/projects";
+import { projectSchema, updateProjectSchema } from "@/models/projects";
 import Elysia from "elysia";
 import z from "zod";
+import { errorResponse } from "./http";
 
 export const projectsController = new Elysia()
-  .get("projects/", () => projectsService.list())
+  .get("/projects", () => projectsService.list())
   .get(
-    "projects/:id",
+    "/projects/:id",
     async ({ params, set }) => {
       try {
         return await projectsService.get(params.id);
       } catch (error) {
-        set.status = 404;
-        return { err: (error as Error).message }
+        return errorResponse(error, set);
       }
     },
-    { params: z.object({ id: z.string() }) }
+    { params: z.object({ id: z.uuid() }) }
   )
   .post(
-    "projects/",
-    ({ body }) => projectsService.create(body),
-    { body: ProjectSchema }
+    "/projects",
+    async ({ body, set }) => {
+      try {
+        const [project] = await projectsService.create(body);
+        set.status = 201;
+        return project;
+      } catch (error) {
+        return errorResponse(error, set);
+      }
+    },
+    { body: projectSchema }
   )
   .patch(
-    "projects/:id",
+    "/projects/:id",
     async ({ params, body, set }) => {
       try {
-        return await projectsService.update(params.id, body);
+        const [project] = await projectsService.update(params.id, body);
+        return project;
       } catch (error) {
-        set.status = 404;
-        return { err: (error as Error).message }
+        return errorResponse(error, set);
       }
     },
-    { params: z.object({ id: z.string() }), body: updateProjectSchema }
+    { params: z.object({ id: z.uuid() }), body: updateProjectSchema }
   )
   .delete(
-    "projects/:id",
+    "/projects/:id",
     async ({ params, set }) => {
       try {
-        await projectsService.delete(params.id);
+        const [project] = await projectsService.delete(params.id);
+        return project;
       } catch (error) {
-        set.status = 404;
-        return { err: (error as Error).message };
+        return errorResponse(error, set);
       }
     },
-    { params: z.object({ id: z.string() }) }
+    { params: z.object({ id: z.uuid() }) }
   );

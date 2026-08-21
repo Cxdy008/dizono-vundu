@@ -2,47 +2,55 @@ import { categoriesService } from "@/services/categoriesService";
 import { categorySchema, updateCategorySchema } from "@/models/categories";
 import Elysia from "elysia";
 import z from "zod";
+import { errorResponse } from "./http";
 
 export const categoriesController = new Elysia()
-  .get("categories/", () => categoriesService.list())
+  .get("/categories", () => categoriesService.list())
   .get(
-    "categories/:id",
+    "/categories/:id",
     async ({ params, set }) => {
       try {
         return await categoriesService.get(params.id);
       } catch (error) {
-        set.status = 404;
-        return { err: (error as Error).message };
+        return errorResponse(error, set);
       }
     },
-    { params: z.object({ id: z.string() })}
+    { params: z.object({ id: z.uuid() })}
   )
   .post(
-    "categories/",
-    ({ body }) => categoriesService.create(body),
+    "/categories",
+    async ({ body, set }) => {
+      try {
+        const [category] = await categoriesService.create(body);
+        set.status = 201;
+        return category;
+      } catch (error) {
+        return errorResponse(error, set);
+      }
+    },
     { body: categorySchema }
   )
   .patch(
-    "categories/:id",
+    "/categories/:id",
     async ({ params, body, set }) => {
       try {
-        return await categoriesService.update(params.id, body);
+        const [category] = await categoriesService.update(params.id, body);
+        return category;
       } catch (error) {
-        set.status = 404;
-        return { err: (error as Error).message };
+        return errorResponse(error, set);
       }
     },
-    { params: z.object({ id: z.string()}), body: updateCategorySchema }
+    { params: z.object({ id: z.uuid()}), body: updateCategorySchema }
   )
   .delete(
-    "categories/:id",
+    "/categories/:id",
     async ({ params, set }) => {
       try {
-        return await categoriesService.delete(params.id);
+        const [category] = await categoriesService.delete(params.id);
+        return category;
       } catch (error) {
-        set.status = 404;
-        return { err: (error as Error).message };
+        return errorResponse(error, set);
       }
     },
-    { params: z.object({ id: z.string() }) }
+    { params: z.object({ id: z.uuid() }) }
   )

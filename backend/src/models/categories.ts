@@ -1,8 +1,8 @@
 import z from "zod";
 
 export const categorySchema = z.object({
-  name: z.string(),
-  slug: z.string(),
+  name: z.string().trim().min(1),
+  slug: z.string().trim().min(1),
 })
 
 export const updateCategorySchema = categorySchema.partial()
