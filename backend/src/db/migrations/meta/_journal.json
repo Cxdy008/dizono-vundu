@@ -22,6 +22,13 @@
       "when": 1787321113226,
       "tag": "0002_curly_microchip",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1787330021795,
+      "tag": "0003_even_steve_rogers",
+      "breakpoints": true
     }
   ]
 }
