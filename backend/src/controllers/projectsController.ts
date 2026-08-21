@@ -4,9 +4,9 @@ import Elysia from "elysia";
 import z from "zod";
 
 export const projectsController = new Elysia()
-  .get("/", () => projectsService.list())
+  .get("projects/", () => projectsService.list())
   .get(
-    "/:id",
+    "projects/:id",
     async ({ params, set }) => {
       try {
         return await projectsService.get(params.id);
@@ -18,12 +18,12 @@ export const projectsController = new Elysia()
     { params: z.object({ id: z.string() }) }
   )
   .post(
-    "/",
+    "projects/",
     ({ body }) => projectsService.create(body),
     { body: ProjectSchema }
   )
   .patch(
-    "/:id",
+    "projects/:id",
     async ({ params, body, set }) => {
       try {
         return await projectsService.update(params.id, body);
@@ -35,7 +35,7 @@ export const projectsController = new Elysia()
     { params: z.object({ id: z.string() }), body: updateProjectSchema }
   )
   .delete(
-    "/:id",
+    "projects/:id",
     async ({ params, set }) => {
       try {
         await projectsService.delete(params.id);

@@ -11,6 +11,9 @@ export const projectsService = {
   },
 
   create: async (project: createProject) => {
+    const existing = await projectsRepository.findBySlug(project.slug)
+    if (existing.length > 0) throw new Error("Project already exists")
+
     const created = await projectsRepository.create(project);
     return created;
   },
