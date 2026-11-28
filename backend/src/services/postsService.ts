@@ -1,8 +1,10 @@
 import { ConflictError, NotFoundError } from "@/errors";
-import type { CreatePost, UpdatePost } from "@/models/posts";
+import type { CreatePost, ListPostsQuery, UpdatePost } from "@/models/posts";
 import { categoriesRepository } from "@/repositories/categoriesRepository";
 import { postsRepository } from "@/repositories/postsRepository";
 import { tagsRepository } from "@/repositories/tagsRepository";
+
+export type Visibility = { includeDrafts: boolean };
 
 const validateReferences = async (categoryId: string | undefined, tagIds: string[] | undefined) => {
   if (categoryId && !await categoriesRepository.findById(categoryId)) {
@@ -17,12 +19,36 @@ const validateReferences = async (categoryId: string | undefined, tagIds: string
   }
 };
 
+const ensureVisible = <T extends { published: boolean }>(post: T | undefined, { includeDrafts }: Visibility) => {
+  if (!post || (!post.published && !includeDrafts)) throw new NotFoundError("Post not found");
+  return post;
+};
+
 export const postsService = {
-  list: () => postsRepository.findAll(),
-  async get(id: string) {
-    const post = await postsRepository.findById(id);
-    if (!post) throw new NotFoundError("Post not found");
-    return post;
+  async list({ page, limit, category, tag }: ListPostsQuery, { includeDrafts }: Visibility) {
+    const [categoryRow, tagRow] = await Promise.all([
+      category ? categoriesRepository.findBySlug(category) : undefined,
+      tag ? tagsRepository.findBySlug(tag) : undefined,
+    ]);
+
+    // An unknown filter slug matches nothing, rather than being ignored.
+    const { items, total } = (category && !categoryRow) || (tag && !tagRow)
+      ? { items: [], total: 0 }
+      : await postsRepository.findPage(
+        { publishedOnly: !includeDrafts, categoryId: categoryRow?.id, tagId: tagRow?.id },
+        { page, limit },
+      );
+
+    return {
+      data: items,
+      meta: { page, limit, total, totalPages: Math.ceil(total / limit) },
+    };
+  },
+  async get(id: string, visibility: Visibility) {
+    return ensureVisible(await postsRepository.findById(id), visibility);
+  },
+  async getBySlug(slug: string, visibility: Visibility) {
+    return ensureVisible(await postsRepository.findBySlug(slug), visibility);
   },
   async create({ tagIds, ...post }: CreatePost) {
     const normalizedTagIds = await validateReferences(post.categoryId, tagIds) ?? [];
@@ -32,7 +58,7 @@ export const postsService = {
       ...post,
       publishedAt: post.published && !post.publishedAt ? new Date() : post.publishedAt,
     }, normalizedTagIds);
-    return this.get(created.id);
+    return this.get(created.id, { includeDrafts: true });
   },
   async update(id: string, { tagIds, ...post }: UpdatePost) {
     const existing = await postsRepository.findById(id);
@@ -49,10 +75,11 @@ export const postsService = {
         ? new Date()
         : post.publishedAt,
     }, normalizedTagIds);
-    return this.get(id);
+    return this.get(id, { includeDrafts: true });
   },
   async delete(id: string) {
     if (!await postsRepository.findById(id)) throw new NotFoundError("Post not found");
-    return postsRepository.delete(id);
+    const [deleted] = await postsRepository.delete(id);
+    return deleted;
   },
 };

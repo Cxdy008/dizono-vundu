@@ -1,65 +1,48 @@
 import Elysia from "elysia";
 import z from "zod";
-import { postSchema, updatePostSchema } from "@/models/posts";
+import { listPostsQuerySchema, postSchema, updatePostSchema } from "@/models/posts";
+import { auth } from "@/plugins/auth";
 import { postTagsService } from "@/services/postTagsService";
 import { postsService } from "@/services/postsService";
-import { errorResponse } from "./http";
 
-const postIdParams = z.object({ postId: z.uuid() });
+const idParams = z.object({ id: z.uuid() });
 
 export const postsController = new Elysia()
-  .get("/posts", () => postsService.list())
-  .get("/posts/:id", async ({ params, set }) => {
-    try {
-      return await postsService.get(params.id);
-    } catch (error) {
-      return errorResponse(error, set);
-    }
-  }, { params: z.object({ id: z.uuid() }) })
+  .use(auth)
+  // Public reads: drafts are only visible to an authenticated session.
+  .get("/posts", ({ query, userId }) => postsService.list(query, { includeDrafts: !!userId }), {
+    query: listPostsQuerySchema,
+    optionalAuth: true,
+  })
+  .get("/posts/slug/:slug", ({ params, userId }) => postsService.getBySlug(params.slug, { includeDrafts: !!userId }), {
+    params: z.object({ slug: z.string().min(1) }),
+    optionalAuth: true,
+  })
+  .get("/posts/:id", ({ params, userId }) => postsService.get(params.id, { includeDrafts: !!userId }), {
+    params: idParams,
+    optionalAuth: true,
+  })
+  .get("/posts/:id/tags", ({ params, userId }) => postTagsService.list(params.id, { includeDrafts: !!userId }), {
+    params: idParams,
+    optionalAuth: true,
+  })
   .post("/posts", async ({ body, set }) => {
-    try {
-      const post = await postsService.create(body);
-      set.status = 201;
-      return post;
-    } catch (error) {
-      return errorResponse(error, set);
-    }
-  }, { body: postSchema })
-  .patch("/posts/:id", async ({ params, body, set }) => {
-    try {
-      return await postsService.update(params.id, body);
-    } catch (error) {
-      return errorResponse(error, set);
-    }
-  }, { params: z.object({ id: z.uuid() }), body: updatePostSchema })
-  .delete("/posts/:id", async ({ params, set }) => {
-    try {
-      const [post] = await postsService.delete(params.id);
-      return post;
-    } catch (error) {
-      return errorResponse(error, set);
-    }
-  }, { params: z.object({ id: z.uuid() }) })
-  .get("/posts/:postId/tags", async ({ params, set }) => {
-    try {
-      return await postTagsService.list(params.postId);
-    } catch (error) {
-      return errorResponse(error, set);
-    }
-  }, { params: postIdParams })
-  .post("/posts/:postId/tags", async ({ params, body, set }) => {
-    try {
-      const [postTag] = await postTagsService.create(params.postId, body.tagId);
-      set.status = 201;
-      return postTag;
-    } catch (error) {
-      return errorResponse(error, set);
-    }
-  }, { params: postIdParams, body: z.object({ tagId: z.uuid() }) })
-  .delete("/posts/:postId/tags/:tagId", async ({ params, set }) => {
-    try {
-      return await postTagsService.delete(params.postId, params.tagId);
-    } catch (error) {
-      return errorResponse(error, set);
-    }
-  }, { params: postIdParams.extend({ tagId: z.uuid() }) });
+    const post = await postsService.create(body);
+    set.status = 201;
+    return post;
+  }, { body: postSchema, auth: true })
+  .patch("/posts/:id", ({ params, body }) => postsService.update(params.id, body), {
+    params: idParams,
+    body: updatePostSchema,
+    auth: true,
+  })
+  .delete("/posts/:id", ({ params }) => postsService.delete(params.id), { params: idParams, auth: true })
+  .post("/posts/:id/tags", async ({ params, body, set }) => {
+    const postTag = await postTagsService.create(params.id, body.tagId);
+    set.status = 201;
+    return postTag;
+  }, { params: idParams, body: z.object({ tagId: z.uuid() }), auth: true })
+  .delete("/posts/:id/tags/:tagId", ({ params }) => postTagsService.delete(params.id, params.tagId), {
+    params: idParams.extend({ tagId: z.uuid() }),
+    auth: true,
+  });

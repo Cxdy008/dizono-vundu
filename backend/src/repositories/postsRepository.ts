@@ -1,29 +1,59 @@
 import { db } from "@/db/client";
 import { postTags, posts } from "@/db/schema";
-import { eq } from "drizzle-orm";
+import { hasChanges } from "@/lib/hasChanges";
+import { and, desc, eq, inArray, sql, type SQL } from "drizzle-orm";
+
+const withRelations = { category: true, tags: { with: { tag: true } } } as const;
+
+export type PostFilters = {
+  publishedOnly: boolean;
+  categoryId?: string;
+  tagId?: string;
+};
+
+const filtersToWhere = ({ publishedOnly, categoryId, tagId }: PostFilters): SQL | undefined => and(
+  publishedOnly ? eq(posts.published, true) : undefined,
+  categoryId ? eq(posts.categoryId, categoryId) : undefined,
+  tagId
+    ? inArray(posts.id, db.select({ id: postTags.postId }).from(postTags).where(eq(postTags.tagId, tagId)))
+    : undefined,
+);
 
 export const postsRepository = {
-  findAll: () => db.query.posts.findMany({
-    with: { category: true, tags: { with: { tag: true } } },
-  }),
+  /** Paginated listing; omits `content` to keep list payloads small. */
+  async findPage(filters: PostFilters, { page, limit }: { page: number; limit: number }) {
+    const where = filtersToWhere(filters);
+    const [items, total] = await Promise.all([
+      db.query.posts.findMany({
+        where,
+        columns: { content: false },
+        with: withRelations,
+        orderBy: [sql`${posts.publishedAt} desc nulls last`, desc(posts.createdAt)],
+        limit,
+        offset: (page - 1) * limit,
+      }),
+      db.$count(posts, where),
+    ]);
+    return { items, total };
+  },
   findById: (id: string) => db.query.posts.findFirst({
     where: (posts, { eq }) => eq(posts.id, id),
-    with: { category: true, tags: { with: { tag: true } } },
+    with: withRelations,
   }),
   findBySlug: (slug: string) => db.query.posts.findFirst({
     where: (posts, { eq }) => eq(posts.slug, slug),
+    with: withRelations,
   }),
-  create: (post: typeof posts.$inferInsert) => db.insert(posts).values(post).returning(),
   createWithTags: (post: typeof posts.$inferInsert, tagIds: string[]) => db.transaction(async (tx) => {
     const [created] = await tx.insert(posts).values(post).returning();
     if (tagIds.length) await tx.insert(postTags).values(tagIds.map((tagId) => ({ postId: created.id, tagId })));
     return created;
   }),
-  update: (id: string, post: Partial<typeof posts.$inferInsert>) =>
-    db.update(posts).set(post).where(eq(posts.id, id)).returning(),
   updateWithTags: (id: string, post: Partial<typeof posts.$inferInsert>, tagIds: string[] | undefined) =>
     db.transaction(async (tx) => {
-      const [updated] = await tx.update(posts).set(post).where(eq(posts.id, id)).returning();
+      const [updated] = hasChanges(post)
+        ? await tx.update(posts).set(post).where(eq(posts.id, id)).returning()
+        : [];
       if (tagIds) {
         await tx.delete(postTags).where(eq(postTags.postId, id));
         if (tagIds.length) await tx.insert(postTags).values(tagIds.map((tagId) => ({ postId: id, tagId })));

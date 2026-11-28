@@ -1,12 +1,14 @@
 import { defineConfig } from "drizzle-kit"
-import { env } from "@/env"
+
+// Only the database URL is needed here, so this does not go through the full
+// app env validation in src/env.ts.
+const url = Bun.env.DATABASE_URL
+if (!url) throw new Error("DATABASE_URL is not set")
 
 export default defineConfig({
   schema: "./src/db/schema/**",
   out: "./src/db/migrations",
   dialect: "postgresql",
-  dbCredentials: {
-    url: env.DATABASE_URL,
-  },
+  dbCredentials: { url },
   casing: "snake_case",
 })

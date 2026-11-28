@@ -1,56 +1,26 @@
-import { projectsService } from "@/services/projectsService";
-import { projectSchema, updateProjectSchema } from "@/models/projects";
 import Elysia from "elysia";
 import z from "zod";
-import { errorResponse } from "./http";
+import { listProjectsQuerySchema, projectSchema, updateProjectSchema } from "@/models/projects";
+import { auth } from "@/plugins/auth";
+import { projectsService } from "@/services/projectsService";
+
+const idParams = z.object({ id: z.uuid() });
 
 export const projectsController = new Elysia()
-  .get("/projects", () => projectsService.list())
-  .get(
-    "/projects/:id",
-    async ({ params, set }) => {
-      try {
-        return await projectsService.get(params.id);
-      } catch (error) {
-        return errorResponse(error, set);
-      }
-    },
-    { params: z.object({ id: z.uuid() }) }
-  )
-  .post(
-    "/projects",
-    async ({ body, set }) => {
-      try {
-        const [project] = await projectsService.create(body);
-        set.status = 201;
-        return project;
-      } catch (error) {
-        return errorResponse(error, set);
-      }
-    },
-    { body: projectSchema }
-  )
-  .patch(
-    "/projects/:id",
-    async ({ params, body, set }) => {
-      try {
-        const [project] = await projectsService.update(params.id, body);
-        return project;
-      } catch (error) {
-        return errorResponse(error, set);
-      }
-    },
-    { params: z.object({ id: z.uuid() }), body: updateProjectSchema }
-  )
-  .delete(
-    "/projects/:id",
-    async ({ params, set }) => {
-      try {
-        const [project] = await projectsService.delete(params.id);
-        return project;
-      } catch (error) {
-        return errorResponse(error, set);
-      }
-    },
-    { params: z.object({ id: z.uuid() }) }
-  );
+  .use(auth)
+  .get("/projects", ({ query }) => projectsService.list(query), { query: listProjectsQuerySchema })
+  .get("/projects/slug/:slug", ({ params }) => projectsService.getBySlug(params.slug), {
+    params: z.object({ slug: z.string().min(1) }),
+  })
+  .get("/projects/:id", ({ params }) => projectsService.get(params.id), { params: idParams })
+  .post("/projects", async ({ body, set }) => {
+    const project = await projectsService.create(body);
+    set.status = 201;
+    return project;
+  }, { body: projectSchema, auth: true })
+  .patch("/projects/:id", ({ params, body }) => projectsService.update(params.id, body), {
+    params: idParams,
+    body: updateProjectSchema,
+    auth: true,
+  })
+  .delete("/projects/:id", ({ params }) => projectsService.delete(params.id), { params: idParams, auth: true });

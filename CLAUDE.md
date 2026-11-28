@@ -9,7 +9,7 @@ Personal website / blog monorepo with two independent packages, each with its ow
 - `backend/` — REST API: Bun + Elysia + Drizzle ORM (PostgreSQL) + Zod.
 - `frontend/` — React 19 + Vite + TypeScript. Currently still the Vite starter template.
 
-The data model (users, categories, tags, posts, projects, post_tags) is documented as a Mermaid ER diagram in `docs/erm.md`. `USER` is in the diagram but not implemented yet. Both Dockerfiles are empty placeholders.
+The data model (users, categories, tags, posts, projects, post_tags) is documented as a Mermaid ER diagram in `docs/erm.md`; the auth design is in `docs/auth.md`. The repository is public: keep docs high-level and never commit secrets or account details. The frontend Dockerfile is still an empty placeholder.
 
 ## Commands
 
@@ -19,14 +19,20 @@ Run the database first (Postgres 18, exposed on host port **5435**, credentials 
 docker compose up -d db
 ```
 
-Backend (run from `backend/`; requires `backend/.env` with `DATABASE_URL=postgresql://...`, validated by Zod in `src/env.ts`):
+Backend (run from `backend/`; requires `backend/.env` — see `.env.example` — validated by Zod in `src/env.ts`; `JWT_SECRET` must be ≥ 32 chars):
 
 ```sh
 bun install
-bun run dev          # watch mode, serves on :3000 (OpenAPI docs via @elysia/openapi at /openapi)
-bun run db:generate  # generate a migration from schema changes into src/db/migrations
-bun run db:migrate   # apply migrations
+bun run dev                     # watch mode, serves on :3000 (OpenAPI at /openapi, disabled in production)
+bun run db:generate             # generate a migration from schema changes into src/db/migrations
+bun run db:migrate              # apply migrations (runtime migrator, same one the Docker image runs on start)
+bun run user:set <email> <name> # create/update the admin account; prompts for the password
+bun test                        # all tests (no database needed)
+bun test tests/http.test.ts     # one file; add -t "<name>" to filter by test name
+bun run typecheck
 ```
+
+`docker compose up api` builds and runs the API container against the `db` service.
 
 Frontend (run from `frontend/`):
 
@@ -37,7 +43,7 @@ bun run build        # tsc -b && vite build
 bun run lint
 ```
 
-There is no test suite in either package yet.
+The frontend has no tests yet.
 
 ## Backend architecture
 
@@ -45,15 +51,23 @@ Strict layering per entity, each layer exported as a plain object literal (no cl
 
 `controllers/` → `services/` → `repositories/` → `db/`
 
-- **controllers/** — Elysia instances defining routes; each is `.use()`d in `src/index.ts`. Request validation uses Zod schemas directly in Elysia route options (`params`, `body`). Every handler wraps its service call in `try/catch` and returns `errorResponse(error, set)` from `controllers/http.ts`.
-- **services/** — business rules: existence checks, slug uniqueness, reference validation. They signal failure by throwing `NotFoundError` / `ConflictError` from `src/errors.ts`; `errorResponse` maps these to 404 / 409, and also maps Postgres codes `23505` (unique) and `23503` (FK) to 409. Anything else becomes 500.
+- **app.ts / index.ts** — `app.ts` composes the app (error handler, CORS, OpenAPI, controllers) without listening, so tests call `app.handle(new Request(...))`; `index.ts` only calls `listen`.
+- **controllers/** — Elysia instances defining routes, `.use()`d in `app.ts`. Validation uses Zod schemas directly in route options (`params`, `query`, `body`). Handlers have no `try/catch`: they just return the service result.
+- **services/** — business rules: existence checks, slug uniqueness, reference validation, draft visibility. They return single rows (not `.returning()` arrays) and signal failure by throwing errors from `src/errors.ts`. The global `plugins/errorHandler.ts` maps them to 404/409/401/429, maps Postgres `23505`/`23503` to 409 (also when wrapped in Drizzle's `DrizzleQueryError.cause`), leaves Elysia's own validation (422) and routing errors alone, and turns the rest into a generic 500.
 - **repositories/** — only layer that touches `db`. Uses the Drizzle relational query API (`db.query.x.findFirst/findMany` with `with:`) for reads, and the query builder for writes with `.returning()` (so writes return arrays — callers destructure `[row]`). Multi-table writes (e.g. post + tags) use `db.transaction`.
 - **models/** — Zod input schemas (`xSchema` for create, `updateXSchema` = partial) and inferred types.
 - **db/schema/** — one file per table plus its `relations()`. New tables must be added to both the `schema` object and the re-exports in `db/schema/index.ts`; the relational query API depends on the `schema` object passed to `drizzle()` in `db/client.ts`.
+
+Auth (`plugins/auth.ts`): a JWT in an `httpOnly` `session` cookie. Every controller `.use(auth)` and opts in per route with the macros `auth: true` (401 unless logged in; `userId: string` in context) or `optionalAuth: true` (`userId: string | null`). Writes use `auth`; public reads of posts use `optionalAuth` and pass `{ includeDrafts: !!userId }` to the service, so drafts only reach a session. There is no sign-up route; `user:set` is the only way to create accounts. The login rate limiter (`lib/rateLimiter.ts`) is in-memory and per process.
+
+Tests (`backend/tests/`): `bunfig.toml` preloads `tests/setup.ts`, which sets test env vars and replaces every repository module with the mocks in `tests/fakes.ts` (reset before each test, default "nothing found"). Stub per test, e.g. `fakes.posts.findById.mockResolvedValue(...)`. When adding a repository or repository method, add it to `fakes.ts` and `setup.ts`.
 
 Conventions:
 - Path alias `@/*` → `backend/src/*`.
 - Primary keys are UUIDv7 generated app-side (`$defaultFn(() => randomUUIDv7())` from `bun`); route `:id` params are validated with `z.uuid()`.
 - Drizzle `casing: "snake_case"` is set in both `drizzle.config.ts` and `db/client.ts` — keep them in sync.
-- Post tags can be managed two ways: via `tagIds` on post create/update (replaces the full set in a transaction), or via the nested `/posts/:postId/tags` routes handled by `postTagsService`.
+- Each entity has `GET /<entity>/slug/:slug` next to `/:id`. Sibling routes must use the same param name at the same position (`/posts/:id` and `/posts/:id/tags`); Elysia's router refuses to start otherwise.
+- Partial updates with no defined fields skip the DB update (`lib/hasChanges.ts`), because Drizzle throws on an empty `.set()`.
+- `GET /posts` is paginated (`page`, `limit` ≤ 50, `category`/`tag` slugs) and returns `{ data, meta }` without `content`. `GET /projects` is ordered featured → `order` → newest and accepts `?featured=true`.
+- Post tags can be managed two ways: via `tagIds` on post create/update (replaces the full set in a transaction), or via the nested `/posts/:id/tags` routes handled by `postTagsService`.
 - Posts: `publishedAt` is auto-set to now when a post is created/updated to `published: true` without an explicit `publishedAt`. Deleting a category with posts is blocked (`onDelete: "restrict"`).

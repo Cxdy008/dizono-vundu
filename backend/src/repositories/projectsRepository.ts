@@ -1,10 +1,13 @@
 import { db } from "@/db/client"
-import { eq } from "drizzle-orm"
+import { asc, desc, eq } from "drizzle-orm"
 import { projects } from "@/db/schema"
-import type { createProject, updateProject } from "@/models/projects"
+import type { createProject, ListProjectsQuery, updateProject } from "@/models/projects"
 
 export const projectsRepository = {
-  findAll: () => db.select().from(projects),
+  // Featured first, then by manual `order` (unset last), then newest.
+  findAll: ({ featured }: ListProjectsQuery = {}) => db.select().from(projects)
+    .where(featured === undefined ? undefined : eq(projects.featured, featured))
+    .orderBy(desc(projects.featured), asc(projects.order), desc(projects.createdAt)),
   findById: (id: string) => db.query.projects.findFirst({
     where: (projects, { eq }) => eq(projects.id, id),
   }),

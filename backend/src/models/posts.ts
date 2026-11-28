@@ -21,3 +21,12 @@ export const updatePostSchema = postFieldsSchema.partial().extend({
 
 export type CreatePost = z.infer<typeof postSchema>;
 export type UpdatePost = z.infer<typeof updatePostSchema>;
+
+export const listPostsQuerySchema = z.object({
+  page: z.coerce.number().int().min(1).default(1),
+  limit: z.coerce.number().int().min(1).max(50).default(10),
+  category: z.string().trim().min(1).optional(),
+  tag: z.string().trim().min(1).optional(),
+});
+
+export type ListPostsQuery = z.infer<typeof listPostsQuerySchema>;

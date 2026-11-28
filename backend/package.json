@@ -2,12 +2,17 @@
   "name": "backend",
   "version": "1.0.50",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "bun run --watch src/index.ts",
+    "start": "bun run src/index.ts",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit",
     "db:generate": "bun --env-file .env --bun drizzle-kit generate",
-    "db:migrate": "bun --env-file .env --bun drizzle-kit migrate",
-    "dev": "bun run --watch src/index.ts"
+    "db:migrate": "bun --env-file .env src/db/migrate.ts",
+    "user:set": "bun --env-file .env src/scripts/setUser.ts"
   },
   "dependencies": {
+    "@elysia/cors": "^1.4.3",
+    "@elysia/jwt": "^1.4.2",
     "@elysia/openapi": "^1.4.15",
     "drizzle-orm": "^0.45.2",
     "elysia": "latest",
@@ -16,7 +21,8 @@
   },
   "devDependencies": {
     "bun-types": "latest",
-    "drizzle-kit": "^0.31.10"
+    "drizzle-kit": "^0.31.10",
+    "typescript": "^7.0.2"
   },
-  "module": "src/index.js"
+  "module": "src/index.ts"
 }

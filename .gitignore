@@ -28,6 +28,7 @@ report.[0-9]_.[0-9]_.[0-9]_.[0-9]_.json
 # environment files
 .env
 .env.*
+!.env.example
 *.local
 .env.local
 .env.development.local
