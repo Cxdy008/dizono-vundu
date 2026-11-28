@@ -8,17 +8,24 @@
   "vars": {
     "NODE_ENV": "production",
     "CLIENT_IP_HEADER": "cf-connecting-ip",
-    "CORS_ORIGIN": "http://localhost:5173"
+    // The frontend is served from the same origin, so this only matters for other origins.
+    "CORS_ORIGIN": "https://cxdy.me"
   },
-  // Secrets (not in this file): JWT_SECRET — `wrangler secret put JWT_SECRET`, or .dev.vars locally.
+  // Secrets (never in this file): JWT_SECRET and the Neon storage credentials
+  // (AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_ENDPOINT_URL_S3, AWS_REGION).
+  // Set with `wrangler secret put` / `wrangler deploy --secrets-file`; locally via .dev.vars.
   "hyperdrive": [
     {
       "binding": "HYPERDRIVE",
-      // Placeholder until the Hyperdrive config is created; local dev uses
-      // CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE instead.
-      "id": "00000000000000000000000000000000"
+      // "blog-db": Neon production over its direct (unpooled) connection, query
+      // caching disabled so reads right after writes are never stale. Local dev
+      // uses CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE instead.
+      "id": "71b1b9fa254445ceb153d6d7effbda45"
     }
   ],
+  // Run next to the Neon database (aws-us-east-1): each request makes several
+  // sequential queries, so this beats running at the edge near the visitor.
+  "placement": { "region": "aws:us-east-1" },
   "observability": {
     "enabled": true,
     "logs": { "enabled": true, "head_sampling_rate": 1 },
