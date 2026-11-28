@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>cxdy.me · Foundations</title>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<main class="guide">
+  <header>
+    <span class="meta">cxdy.me / design system / foundations · approved 2026-11-29</span>
+    <h1>Foundations</h1>
+    <p class="lede">Sober, near-monochrome, technical. One quiet accent — <em>signal</em> green — kept for small details: the focus ring, live marks and the agent nod. Everything below is a token in <span class="code">src/styles/tokens.css</span>.</p>
+  </header>
+
+  <section>
+    <span class="meta">01 · colour</span>
+    <h2>Colour roles</h2>
+    <p class="lede">Warm paper instead of pure white, near-black text, greys for structure. Contrast is measured on <span class="code">surface</span>.</p>
+
+    <h3>Text</h3>
+    <div class="swatches">
+      <div class="swatch"><div class="chip" style="background:var(--color-text)"></div><div class="label"><div class="role">text</div><div class="meta">#1c1b18 · 16.5:1</div></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--color-text-muted)"></div><div class="label"><div class="role">text-muted</div><div class="meta">#5f5c55 · 6.4:1</div></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--color-text-placeholder)"></div><div class="label"><div class="role">text-placeholder</div><div class="meta">#77736a · 4.5:1</div></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--color-text-disabled)"></div><div class="label"><div class="role">text-disabled</div><div class="meta">#a8a49b · unavailable only</div></div></div>
+    </div>
+
+    <h3>Grounds and lines</h3>
+    <div class="swatches">
+      <div class="swatch"><div class="chip" style="background:var(--color-surface)"></div><div class="label"><div class="role">surface</div><div class="meta">#fbfaf7</div></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--color-fill-1)"></div><div class="label"><div class="role">fill-1</div><div class="meta">#f4f2ed · inputs, code</div></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--color-fill-2)"></div><div class="label"><div class="role">fill-2</div><div class="meta">#ebe8e1 · secondary</div></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--color-border)"></div><div class="label"><div class="role">border</div><div class="meta">#e3e0d8 · cards</div></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--color-border-field)"></div><div class="label"><div class="role">border-field</div><div class="meta">#8e8a81 · 3.3:1 fields</div></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--color-divider)"></div><div class="label"><div class="role">divider</div><div class="meta">#ece9e2 · rows</div></div></div>
+    </div>
+
+    <h3>Action and accent</h3>
+    <div class="swatches">
+      <div class="swatch"><div class="chip" style="background:var(--color-primary)"></div><div class="label"><div class="role">primary</div><div class="meta">#1c1b18 · one per screen</div></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--color-primary-hover)"></div><div class="label"><div class="role">primary-hover</div><div class="meta">#33312c</div></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--color-signal)"></div><div class="label"><div class="role">signal · focus</div><div class="meta">#2f6b4f · 6.0:1 · details only</div></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--color-signal-soft)"></div><div class="label"><div class="role">signal-soft</div><div class="meta">signal at 10%</div></div></div>
+    </div>
+
+    <h3>Status (admin, forms)</h3>
+    <div class="swatches">
+      <div class="swatch"><div class="chip" style="background:var(--color-success-bg)"></div><div class="label"><div class="role" style="color:var(--color-success-text)">success</div><div class="meta">text 6.0:1</div></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--color-warn-bg)"></div><div class="label"><div class="role" style="color:var(--color-warn-text)">warn</div><div class="meta">text 6.1:1</div></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--color-danger-bg)"></div><div class="label"><div class="role" style="color:var(--color-danger-text)">danger</div><div class="meta">text 6.3:1</div></div></div>
+    </div>
+  </section>
+
+  <section>
+    <span class="meta">02 · type</span>
+    <h2>Type</h2>
+    <p class="lede"><strong>Instrument Sans</strong> for everything you read; <strong>JetBrains Mono</strong> only for metadata and code — the technical layer. Both self-hosted. No Geist.</p>
+    <div class="type-row"><span class="meta">display · 44/48 · 600</span><span style="font-size:var(--text-display);line-height:var(--leading-display);letter-spacing:var(--tracking-display);font-weight:var(--weight-semibold)">I build web apps that hold up.</span></div>
+    <div class="type-row"><span class="meta">title · 28/34 · 600</span><span style="font-size:var(--text-title);line-height:var(--leading-title);font-weight:var(--weight-semibold)">Selected work</span></div>
+    <div class="type-row"><span class="meta">title-s · 20/28 · 500</span><span style="font-size:var(--text-title-s);line-height:var(--leading-title-s);font-weight:var(--weight-medium)">Moving a Bun API to Cloudflare Workers</span></div>
+    <div class="type-row"><span class="meta">reading · 18/30</span><span style="font-size:var(--text-reading);line-height:var(--leading-reading)">The first deploy failed before it served a single request. Drizzle inspects its client at module load, and in a Worker there is no request yet.</span></div>
+    <div class="type-row"><span class="meta">body · 16/24</span><span>Full-stack developer. I write about what breaks and how I fixed it.</span></div>
+    <div class="type-row"><span class="meta">small · 14/20</span><span style="font-size:var(--text-small);line-height:var(--leading-small);color:var(--color-text-muted)">Bun · Elysia · Postgres · Cloudflare Workers</span></div>
+    <div class="type-row"><span class="meta">meta · 12/16 · mono</span><span class="meta">29 nov 2026 · backend · 6 min read</span></div>
+    <p class="lede" style="margin-top:var(--space-4)">Phone (≤640px): display 34/38, title 24/30, reading 17/28.</p>
+  </section>
+
+  <section>
+    <span class="meta">03 · space, radius, shadow, layout</span>
+    <h2>Space, shape and layout</h2>
+
+    <h3>Spacing · 4px base</h3>
+    <div class="scale">
+      <div><div class="bar" style="width:4px"></div><span class="meta">4</span></div>
+      <div><div class="bar" style="width:8px"></div><span class="meta">8</span></div>
+      <div><div class="bar" style="width:12px"></div><span class="meta">12</span></div>
+      <div><div class="bar" style="width:16px"></div><span class="meta">16</span></div>
+      <div><div class="bar" style="width:24px"></div><span class="meta">24</span></div>
+      <div><div class="bar" style="width:32px"></div><span class="meta">32</span></div>
+      <div><div class="bar" style="width:48px"></div><span class="meta">48</span></div>
+      <div><div class="bar" style="width:64px"></div><span class="meta">64</span></div>
+      <div><div class="bar" style="width:96px"></div><span class="meta">96</span></div>
+    </div>
+
+    <h3>Radius · small and precise</h3>
+    <div class="scale">
+      <div><div class="radius-box" style="border-radius:var(--radius-xs)"></div><span class="meta">xs 2 · tags, code</span></div>
+      <div><div class="radius-box" style="border-radius:var(--radius-sm)"></div><span class="meta">sm 4 · buttons, fields, cards</span></div>
+      <div><div class="radius-box" style="border-radius:var(--radius-md)"></div><span class="meta">md 6 · menus, palette</span></div>
+      <div><div class="radius-box" style="border-radius:var(--radius-full);width:56px"></div><span class="meta">full · dots</span></div>
+    </div>
+
+    <h3>Shadow · floating pieces only</h3>
+    <div class="scale">
+      <div><div class="shadow-box" style="box-shadow:var(--shadow)"></div><span class="meta">shadow · menus, popovers</span></div>
+      <div><div class="shadow-box" style="box-shadow:var(--shadow-strong)"></div><span class="meta">shadow-strong · palette, dialogs</span></div>
+    </div>
+    <p class="lede" style="margin-top:var(--space-4)">Cards and project rows have no shadow — a 1px <span class="code">border</span> or nothing.</p>
+
+    <h3>Layout</h3>
+    <table>
+      <tr><th>token</th><th>value</th><th>use</th></tr>
+      <tr><td><span class="code">width-page</span></td><td>1080px</td><td>outer frame of every page</td></tr>
+      <tr><td><span class="code">width-reading</span></td><td>680px</td><td>article column, ≈ 70 characters</td></tr>
+      <tr><td><span class="code">width-palette</span></td><td>560px</td><td>command palette</td></tr>
+      <tr><td><span class="code">gutter</span></td><td>24px · 20px on phone</td><td>page side padding</td></tr>
+    </table>
+
+    <h3>Motion · minimal</h3>
+    <table>
+      <tr><th>token</th><th>value</th><th>use</th></tr>
+      <tr><td><span class="code">duration-quick</span></td><td>120ms</td><td>hover colour changes (in and out); pressed has no transition — feedback is instant</td></tr>
+      <tr><td><span class="code">duration-fast</span></td><td>180ms</td><td>palette and menus opening (opacity + 4px)</td></tr>
+      <tr><td><span class="code">duration-close</span></td><td>120ms</td><td>closing is quicker than opening</td></tr>
+      <tr><td><span class="code">ease</span></td><td>cubic-bezier(0.2, 0, 0, 1)</td><td>one easing for everything</td></tr>
+    </table>
+    <p class="lede" style="margin-top:var(--space-4)">Only colour and opacity change. No entrance animations, parallax or scroll effects. <span class="code">prefers-reduced-motion</span> sets every duration to 0.</p>
+  </section>
+
+  <section>
+    <span class="meta">04 · interaction rules</span>
+    <h2>Interaction rules</h2>
+    <p class="lede">Defined once. Every component follows these instead of inventing its own states. Focus rings appear from the keyboard only (<span class="code">:focus-visible</span>), 2px <span class="code">focus</span> with a 2px offset. Cursor: the hand only on things that navigate (links, rows that are links); buttons keep the arrow.</p>
+
+    <h3>Bordered pieces — fields, bordered rows</h3>
+    <div class="states">
+      <div><span class="meta">rest</span><div class="demo-field placeholder">Search posts</div></div>
+      <div><span class="meta">hover</span><div class="demo-field placeholder is-hover">Search posts</div></div>
+      <div><span class="meta">pressed</span><span class="na">— same as focus</span></div>
+      <div><span class="meta">focus</span><div class="demo-field is-focus">workers</div></div>
+      <div><span class="meta">disabled</span><div class="demo-field is-disabled">Search posts</div></div>
+      <div><span class="meta">loading</span><div class="demo-field">workers <span class="meta" style="margin-left:auto">…</span></div></div>
+      <div><span class="meta">selected</span><span class="na">— n/a</span></div>
+    </div>
+    <p class="lede" style="margin-top:var(--space-3)">Hover only darkens the border; the background never changes.</p>
+
+    <h3>Borderless pieces — nav links, list rows, palette items</h3>
+    <div class="states">
+      <div><span class="meta">rest</span><div class="demo-row">Projects</div></div>
+      <div><span class="meta">hover</span><div class="demo-row is-hover">Projects</div></div>
+      <div><span class="meta">pressed</span><div class="demo-row is-pressed">Projects</div></div>
+      <div><span class="meta">focus</span><div class="demo-row is-focus">Projects</div></div>
+      <div><span class="meta">disabled</span><div class="demo-row is-disabled">Projects</div></div>
+      <div><span class="meta">loading</span><span class="na">— n/a</span></div>
+      <div><span class="meta">selected</span><div class="demo-row is-selected">Projects</div></div>
+    </div>
+    <p class="lede" style="margin-top:var(--space-3)">Translucent tints, so they work on any ground. Hover is softer than selected; selected adds a 2px line on the left and never changes the font weight. Stacked items keep a 2px gap.</p>
+
+    <h3>Primary action — at most one per screen</h3>
+    <div class="states">
+      <div><span class="meta">rest</span><button class="demo-btn">Get in touch</button></div>
+      <div><span class="meta">hover</span><button class="demo-btn is-hover">Get in touch</button></div>
+      <div><span class="meta">pressed</span><button class="demo-btn is-pressed">Get in touch</button></div>
+      <div><span class="meta">focus</span><button class="demo-btn is-focus">Get in touch</button></div>
+      <div><span class="meta">disabled</span><button class="demo-btn is-disabled">Get in touch</button></div>
+      <div><span class="meta">loading</span><button class="demo-btn"><span class="dots">· · ·</span></button></div>
+      <div><span class="meta">selected</span><span class="na">— n/a</span></div>
+    </div>
+    <p class="lede" style="margin-top:var(--space-3)">Loading keeps the exact size; the label is replaced, never the box.</p>
+
+    <h3>Inline links</h3>
+    <div class="states">
+      <div><span class="meta">rest</span><a class="demo-link">GitHub</a></div>
+      <div><span class="meta">hover</span><a class="demo-link is-hover">GitHub</a></div>
+      <div><span class="meta">pressed</span><span class="na">— as hover</span></div>
+      <div><span class="meta">focus</span><a class="demo-link is-focus">GitHub</a></div>
+      <div><span class="meta">disabled</span><a class="demo-link is-disabled">GitHub</a></div>
+      <div><span class="meta">loading</span><span class="na">— n/a</span></div>
+      <div><span class="meta">visited</span><span class="na">— not styled</span></div>
+    </div>
+    <p class="lede" style="margin-top:var(--space-3)">Links are text-coloured with a quiet underline that darkens on hover — never accent-coloured blocks.</p>
+  </section>
+
+  <section>
+    <span class="meta">05 · how we write</span>
+    <h2>How we write</h2>
+    <table>
+      <tr><th>rule</th><th>example</th></tr>
+      <tr><td>First person, short sentences, no marketing words.</td><td>“I build web apps that hold up.” — not “Passionate full-stack ninja”.</td></tr>
+      <tr><td>Sentence case for titles, buttons and nav.</td><td>“Selected work”, “Get in touch”.</td></tr>
+      <tr><td>No exclamation marks, no emoji.</td><td>“Message sent.” not “Message sent! 🎉”.</td></tr>
+      <tr><td>Metadata in mono, lowercase, separated by “·”.</td><td><span class="meta">29 nov 2026 · backend · 6 min read</span></td></tr>
+      <tr><td>Numbers as digits; dates as day month year.</td><td>“3 projects”, “29 Nov 2026” / “29 nov 2026”.</td></tr>
+      <tr><td>Errors say what happened and what to do.</td><td>“Couldn’t send. Check your connection and try again.”</td></tr>
+      <tr><td>Both languages read as written, not translated word by word.</td><td>EN “Selected work” · PT “Trabalho selecionado”.</td></tr>
+    </table>
+  </section>
+</main>
+</body>
+</html>
