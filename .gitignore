@@ -26,6 +26,8 @@ lerna-debug.log*
 report.[0-9]_.[0-9]_.[0-9]_.[0-9]_.json
 
 # environment files
+.dev.vars
+.dev.vars.*
 .env
 .env.*
 !.env.example
@@ -69,3 +71,6 @@ package-lock.json
 # generated files
 **/*.log
 docker-compose.yml
+
+# cloudflare
+.wrangler

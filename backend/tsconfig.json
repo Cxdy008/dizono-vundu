@@ -101,5 +101,8 @@
     /* Completeness */
     // "skipDefaultLibCheck": true,                      /* Skip type checking .d.ts files that are included with TypeScript. */
     "skipLibCheck": true                                 /* Skip type checking all .d.ts files. */
-  }
+  },
+  // The Worker entry point and its generated runtime types are checked by tsconfig.worker.json:
+  // Workers globals (Request/Response) clash with bun-types.
+  "exclude": ["node_modules", "src/worker.ts", "worker-configuration.d.ts"]
 }

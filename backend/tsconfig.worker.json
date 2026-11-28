@@ -1,0 +1,9 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "types": ["./worker-configuration.d.ts"]
+  },
+  // Bun-only code (CLI scripts, runtime migrator, tests) is not part of the Worker.
+  "include": ["src/**/*.ts", "worker-configuration.d.ts"],
+  "exclude": ["node_modules", "src/scripts", "src/db/migrate.ts", "src/index.ts"]
+}

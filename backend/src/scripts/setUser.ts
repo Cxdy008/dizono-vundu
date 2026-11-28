@@ -3,9 +3,7 @@
 import z from "zod";
 import { db } from "@/db/client";
 import { usersRepository } from "@/repositories/usersRepository";
-import { authService } from "@/services/authService";
-
-const MIN_PASSWORD_LENGTH = 12;
+import { hashPassword, MIN_PASSWORD_LENGTH } from "@/lib/password";
 
 const [email, ...nameParts] = Bun.argv.slice(2);
 const parsedEmail = z.email().safeParse(email?.trim().toLowerCase());
@@ -34,7 +32,7 @@ const readPassword = async (label: string) => {
 
 const password = await readPassword("Password: ");
 if (password.length < MIN_PASSWORD_LENGTH) {
-  console.error(`Password must have at least ${MIN_PASSWORD_LENGTH} characters`);
+  console.error(`Password must have at least ${MIN_PASSWORD_LENGTH} characters; use a randomly generated one`);
   process.exit(1);
 }
 if (process.stdin.isTTY && await readPassword("Confirm password: ") !== password) {
@@ -45,7 +43,7 @@ if (process.stdin.isTTY && await readPassword("Confirm password: ") !== password
 const [user] = await usersRepository.upsert({
   email: parsedEmail.data,
   name,
-  passwordHash: await authService.hashPassword(password),
+  passwordHash: await hashPassword(password),
 });
 console.log(`Saved user ${user.email}`);
 await db.$client.end();

@@ -29,8 +29,12 @@ bun run db:migrate              # apply migrations (runtime migrator, same one t
 bun run user:set <email> <name> # create/update the admin account; prompts for the password
 bun test                        # all tests (no database needed)
 bun test tests/http.test.ts     # one file; add -t "<name>" to filter by test name
-bun run typecheck
+bun run typecheck               # two passes: Bun code (tsconfig.json) and the Worker (tsconfig.worker.json)
+bun run worker:dev              # run the Cloudflare Worker locally (workerd) on :8787
+bun run worker:types            # regenerate worker-configuration.d.ts after changing wrangler.jsonc
 ```
+
+`wrangler dev` reads secrets from `.dev.vars` or `.env`, and the database from `CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE=postgresql://...` (local dev bypasses Hyperdrive).
 
 `docker compose up api` builds and runs the API container against the `db` service.
 
@@ -51,14 +55,15 @@ Strict layering per entity, each layer exported as a plain object literal (no cl
 
 `controllers/` → `services/` → `repositories/` → `db/`
 
-- **app.ts / index.ts** — `app.ts` composes the app (error handler, CORS, OpenAPI, controllers) without listening, so tests call `app.handle(new Request(...))`; `index.ts` only calls `listen`.
+- **Two runtimes, one app** — `app.ts` exports `createApp(config)`, which composes the app (error handler, CORS, OpenAPI, controllers) without listening. `index.ts` is the Bun entry (dev server, Docker); `worker.ts` is the Cloudflare Workers entry (`CloudflareAdapter`, `.compile()`, deployed with `wrangler.jsonc`). Tests call `createApp().handle(new Request(...))`. Shared code must run in both: no `Bun.*` APIs outside `src/scripts`, `src/db/migrate.ts` and `src/index.ts` (use `process.env`, Web Crypto, `node:*` modules covered by `nodejs_compat`). The Worker typecheck excludes those Bun-only files.
+- **db/client.ts** — `db` is a Proxy. In the Worker it resolves to a per-request pool over Hyperdrive, bound with `withRequestDb` via `AsyncLocalStorage` (Workers cannot reuse connections across requests); in Bun it falls back to one process-wide pool from `DATABASE_URL`. Repositories just import `db`. Never cache request-derived objects (connections, promises) at module scope.
 - **controllers/** — Elysia instances defining routes, `.use()`d in `app.ts`. Validation uses Zod schemas directly in route options (`params`, `query`, `body`). Handlers have no `try/catch`: they just return the service result.
 - **services/** — business rules: existence checks, slug uniqueness, reference validation, draft visibility. They return single rows (not `.returning()` arrays) and signal failure by throwing errors from `src/errors.ts`. The global `plugins/errorHandler.ts` maps them to 404/409/401/429, maps Postgres `23505`/`23503` to 409 (also when wrapped in Drizzle's `DrizzleQueryError.cause`), leaves Elysia's own validation (422) and routing errors alone, and turns the rest into a generic 500.
 - **repositories/** — only layer that touches `db`. Uses the Drizzle relational query API (`db.query.x.findFirst/findMany` with `with:`) for reads, and the query builder for writes with `.returning()` (so writes return arrays — callers destructure `[row]`). Multi-table writes (e.g. post + tags) use `db.transaction`.
 - **models/** — Zod input schemas (`xSchema` for create, `updateXSchema` = partial) and inferred types.
 - **db/schema/** — one file per table plus its `relations()`. New tables must be added to both the `schema` object and the re-exports in `db/schema/index.ts`; the relational query API depends on the `schema` object passed to `drizzle()` in `db/client.ts`.
 
-Auth (`plugins/auth.ts`): a JWT in an `httpOnly` `session` cookie. Every controller `.use(auth)` and opts in per route with the macros `auth: true` (401 unless logged in; `userId: string` in context) or `optionalAuth: true` (`userId: string | null`). Writes use `auth`; public reads of posts use `optionalAuth` and pass `{ includeDrafts: !!userId }` to the service, so drafts only reach a session. There is no sign-up route; `user:set` is the only way to create accounts. The login rate limiter (`lib/rateLimiter.ts`) is in-memory and per process.
+Auth (`plugins/auth.ts`): a JWT in an `httpOnly` `session` cookie. Every controller `.use(auth)` and opts in per route with the macros `auth: true` (401 unless logged in; `userId: string` in context) or `optionalAuth: true` (`userId: string | null`). Writes use `auth`; public reads of posts use `optionalAuth` and pass `{ includeDrafts: !!userId }` to the service, so drafts only reach a session. There is no sign-up route; `user:set` is the only way to create accounts. Passwords use PBKDF2 via Web Crypto (`lib/password.ts`) with a low iteration count to fit the Workers Free 10 ms CPU budget; this relies on `MIN_PASSWORD_LENGTH` (randomly generated passwords), so do not lower that. The login rate limiter (`lib/rateLimiter.ts`) is in-memory and per process/isolate, so it is not reliable on Workers yet. The client key comes from the `CLIENT_IP_HEADER` env var (`cf-connecting-ip` on Workers).
 
 Tests (`backend/tests/`): `bunfig.toml` preloads `tests/setup.ts`, which sets test env vars and replaces every repository module with the mocks in `tests/fakes.ts` (reset before each test, default "nothing found"). Stub per test, e.g. `fakes.posts.findById.mockResolvedValue(...)`. When adding a repository or repository method, add it to `fakes.ts` and `setup.ts`.
 

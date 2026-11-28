@@ -16,7 +16,7 @@ POST /auth/logout  -> ends the session
 GET  /auth/me      -> returns the current session, if any
 ```
 
-- Passwords are stored only as hashes (`Bun.password`).
+- Passwords are stored only as salted hashes.
 - The session is a signed token delivered in an `httpOnly`, `secure` cookie. It is never exposed to client-side JavaScript.
 - Configuration such as signing secrets lives in environment variables and is never committed.
 

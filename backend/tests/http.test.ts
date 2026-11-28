@@ -1,12 +1,15 @@
 import { beforeEach, describe, expect, test } from "bun:test";
-import { app } from "@/app";
+import { createApp } from "@/app";
+
+const app = createApp();
+import { hashPassword } from "@/lib/password";
 import { loginLimiter } from "@/services/authService";
 import { fakes } from "./fakes";
 
 const BASE = "http://localhost";
 const USER = { id: "0190a0a0-0000-7000-8000-0000000000aa", name: "Admin", email: "admin@example.com" };
 const PASSWORD = "correct horse battery staple";
-const passwordHash = await Bun.password.hash(PASSWORD);
+const passwordHash = await hashPassword(PASSWORD);
 
 const request = (method: string, path: string, { body, cookie }: { body?: unknown; cookie?: string } = {}) =>
   app.handle(new Request(BASE + path, {
