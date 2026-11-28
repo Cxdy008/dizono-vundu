@@ -17,6 +17,20 @@ export const fakes = {
   loginAttempts: fakeRepo("retryAfterSeconds", "recordFailure", "clear", "purgeExpired"),
 };
 
+/** In-memory object storage: key -> stored bytes and content type. */
+export const storedObjects = new Map<string, { body: Uint8Array<ArrayBuffer>; contentType: string }>();
+export const fakeStorage = {
+  put: mock(async (key: string, body: ArrayBuffer, contentType: string) => {
+    storedObjects.set(key, { body: new Uint8Array(body), contentType });
+  }),
+  get: mock(async (key: string) => {
+    const object = storedObjects.get(key);
+    return object
+      ? new Response(object.body, { headers: { "content-length": String(object.body.byteLength), etag: '"fake"' } })
+      : null;
+  }),
+};
+
 /** Stateful stand-in for login_attempts, following the same fixed-window rules. */
 const loginAttemptRows = new Map<string, { failures: number; resetAt: number }>();
 const live = (key: string) => {
@@ -46,4 +60,7 @@ export const resetFakes = () => {
   fakes.tags.findByIds.mockImplementation(async () => []);
   fakes.postTags.findByPostId.mockImplementation(async () => []);
   useInMemoryLoginAttempts();
+  storedObjects.clear();
+  fakeStorage.put.mockClear();
+  fakeStorage.get.mockClear();
 };

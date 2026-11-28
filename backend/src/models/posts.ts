@@ -1,11 +1,12 @@
 import z from "zod";
+import { imageRefSchema } from "./uploads";
 
 const postFieldsSchema = z.object({
   title: z.string().trim().min(1),
   slug: z.string().trim().min(1),
   summary: z.string().trim().min(1),
   content: z.string().min(1),
-  coverImage: z.url().nullable().optional(),
+  coverImage: imageRefSchema.nullable().optional(),
   published: z.boolean().optional(),
   publishedAt: z.coerce.date().nullable().optional(),
   categoryId: z.uuid(),

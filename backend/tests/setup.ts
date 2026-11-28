@@ -1,5 +1,5 @@
 import { beforeEach, mock } from "bun:test";
-import { fakes, resetFakes } from "./fakes";
+import { fakeStorage, fakes, resetFakes } from "./fakes";
 
 // Must be set before src/env.ts is first imported.
 Object.assign(Bun.env, {
@@ -20,5 +20,6 @@ const repositories = {
 };
 
 for (const [path, exports] of Object.entries(repositories)) mock.module(path, () => exports);
+mock.module("../src/lib/storage", () => ({ storage: fakeStorage }));
 
 beforeEach(resetFakes);

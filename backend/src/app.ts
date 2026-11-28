@@ -8,6 +8,7 @@ import { projectsController } from "./controllers/projectsController";
 import { categoriesController } from "./controllers/categoriesController";
 import { postsController } from "./controllers/postsController";
 import { tagsController } from "./controllers/tagsController";
+import { uploadsController } from "./controllers/uploadsController";
 
 export const API_PREFIX = "/api";
 
@@ -31,4 +32,5 @@ export const createApp = (config: Omit<ElysiaConfig<typeof API_PREFIX>, "prefix"
   .use(categoriesController)
   .use(postsController)
   .use(tagsController)
+  .use(uploadsController)
   .get("/health", () => ({ status: "ok" }));
