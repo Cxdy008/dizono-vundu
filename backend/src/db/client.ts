@@ -25,12 +25,25 @@ const currentPool = (): Pool => {
  * which profiling showed costing CPU on every request, including ones with no query.
  * It reports Pool's prototype so Drizzle's `instanceof Pool` check (used to check out
  * a dedicated client for transactions) still holds.
+ *
+ * It must not need a pool just to be inspected: drizzle() reads `constructor` at
+ * module load, when a Worker has no request and no DATABASE_URL. Outside a request,
+ * methods resolve the pool only when called.
  */
 const poolForCurrentRequest = new Proxy({} as Pool, {
   get(_, property) {
-    const pool = currentPool();
-    const value = Reflect.get(pool, property, pool);
-    return typeof value === "function" ? value.bind(pool) : value;
+    if (property === "constructor") return Pool;
+    const scoped = requestPool.getStore();
+    if (scoped) {
+      const value = Reflect.get(scoped, property, scoped);
+      return typeof value === "function" ? value.bind(scoped) : value;
+    }
+    const value = Reflect.get(Pool.prototype, property);
+    if (typeof value !== "function") return value;
+    return (...args: unknown[]) => {
+      const pool = currentPool();
+      return (Reflect.get(pool, property, pool) as (...a: unknown[]) => unknown).apply(pool, args);
+    };
   },
   getPrototypeOf: () => Pool.prototype,
 });
