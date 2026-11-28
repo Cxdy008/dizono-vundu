@@ -2,15 +2,32 @@ services:
   db:
     image: postgres:18-alpine
     container_name: cxdy_blog_db
-    restart: always
+    # restart: always
     environment:
       - POSTGRES_USER=admin
       - POSTGRES_PASSWORD=admin
       - POSTGRES_DB=blog
     ports:
-      - "5434:5432"
-    volumes:
-      - blog_data:/var/lib/postgresql
+      - "5435:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin -d blog"]
+      interval: 2s
+      retries: 15
+    #volumes:
+    #  - blog_data:/var/lib/postgresql
 
-volumes:
-  blog_data:
+  # Optional: run the API in a container (`docker compose up api`).
+  # Uses backend/.env for secrets; DATABASE_URL is overridden to reach the db service.
+  api:
+    build: ./backend
+    env_file: ./backend/.env
+    environment:
+      - DATABASE_URL=postgresql://admin:admin@db:5432/blog
+    ports:
+      - "3000:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+#volumes:
+# blog_data:

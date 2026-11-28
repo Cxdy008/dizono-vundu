@@ -1,0 +1,27 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "blog-api",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-11-28",
+  // Needed by pg, node:async_hooks and node:crypto; also populates process.env from vars/secrets.
+  "compatibility_flags": ["nodejs_compat"],
+  "vars": {
+    "NODE_ENV": "production",
+    "CLIENT_IP_HEADER": "cf-connecting-ip",
+    "CORS_ORIGIN": "http://localhost:5173"
+  },
+  // Secrets (not in this file): JWT_SECRET — `wrangler secret put JWT_SECRET`, or .dev.vars locally.
+  "hyperdrive": [
+    {
+      "binding": "HYPERDRIVE",
+      // Placeholder until the Hyperdrive config is created; local dev uses
+      // CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE instead.
+      "id": "00000000000000000000000000000000"
+    }
+  ],
+  "observability": {
+    "enabled": true,
+    "logs": { "enabled": true, "head_sampling_rate": 1 },
+    "traces": { "enabled": true, "head_sampling_rate": 0.1 }
+  }
+}

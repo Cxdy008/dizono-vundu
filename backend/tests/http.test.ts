@@ -1,0 +1,158 @@
+import { beforeEach, describe, expect, test } from "bun:test";
+import { createApp } from "@/app";
+
+const app = createApp();
+import { hashPassword } from "@/lib/password";
+import { loginLimiter } from "@/services/authService";
+import { fakes } from "./fakes";
+
+const BASE = "http://localhost";
+const USER = { id: "0190a0a0-0000-7000-8000-0000000000aa", name: "Admin", email: "admin@example.com" };
+const PASSWORD = "correct horse battery staple";
+const passwordHash = await hashPassword(PASSWORD);
+
+const request = (method: string, path: string, { body, cookie }: { body?: unknown; cookie?: string } = {}) =>
+  app.handle(new Request(BASE + path, {
+    method,
+    headers: {
+      ...(body !== undefined && { "content-type": "application/json" }),
+      ...(cookie && { cookie }),
+    },
+    body: body === undefined ? undefined : JSON.stringify(body),
+  }));
+
+const login = (password = PASSWORD) =>
+  request("POST", "/auth/login", { body: { email: USER.email, password } });
+
+const sessionCookie = async () => {
+  fakes.users.findByEmail.mockResolvedValue({ ...USER, passwordHash });
+  fakes.users.findPublicById.mockResolvedValue(USER);
+  const response = await login();
+  return response.headers.get("set-cookie")!.split(";")[0];
+};
+
+beforeEach(() => loginLimiter.reset("unknown"));
+
+describe("auth", () => {
+  test("login sets an httpOnly session cookie", async () => {
+    fakes.users.findByEmail.mockResolvedValue({ ...USER, passwordHash });
+    const response = await login();
+    expect(response.status).toBe(204);
+    const cookie = response.headers.get("set-cookie")!;
+    expect(cookie).toStartWith("session=");
+    expect(cookie).toContain("HttpOnly");
+    expect(cookie).toContain("SameSite=Lax");
+  });
+
+  test("wrong password and unknown email give the same 401", async () => {
+    fakes.users.findByEmail.mockResolvedValue({ ...USER, passwordHash });
+    const wrongPassword = await login("nope");
+    fakes.users.findByEmail.mockResolvedValue(undefined);
+    const unknownEmail = await login();
+
+    expect(wrongPassword.status).toBe(401);
+    expect(unknownEmail.status).toBe(401);
+    expect(await wrongPassword.json()).toEqual(await unknownEmail.json());
+  });
+
+  test("login is rate limited after repeated failures", async () => {
+    for (let i = 0; i < 5; i++) await login("nope");
+    const response = await login("nope");
+    expect(response.status).toBe(429);
+    expect(Number(response.headers.get("retry-after"))).toBeGreaterThan(0);
+  });
+
+  test("/auth/me requires a session", async () => {
+    expect((await request("GET", "/auth/me")).status).toBe(401);
+    const cookie = await sessionCookie();
+    const response = await request("GET", "/auth/me", { cookie });
+    expect(response.status).toBe(200);
+    expect(await response.json()).toEqual(USER);
+  });
+
+  test("a session for a user that no longer exists is rejected", async () => {
+    const cookie = await sessionCookie();
+    fakes.users.findPublicById.mockResolvedValue(undefined);
+    expect((await request("GET", "/auth/me", { cookie })).status).toBe(401);
+  });
+
+  test("a tampered token is rejected", async () => {
+    const cookie = await sessionCookie();
+    expect((await request("GET", "/auth/me", { cookie: cookie + "x" })).status).toBe(401);
+  });
+});
+
+describe("route protection", () => {
+  const category = { name: "Dev", slug: "dev" };
+
+  test("writes are rejected without a session", async () => {
+    const response = await request("POST", "/categories", { body: category });
+    expect(response.status).toBe(401);
+    expect(fakes.categories.create).not.toHaveBeenCalled();
+  });
+
+  test("writes succeed with a session", async () => {
+    const cookie = await sessionCookie();
+    fakes.categories.create.mockResolvedValue([{ id: "c1", ...category }]);
+    const response = await request("POST", "/categories", { body: category, cookie });
+    expect(response.status).toBe(201);
+    expect(await response.json()).toEqual({ id: "c1", ...category });
+  });
+
+  test("reads are public", async () => {
+    fakes.projects.findAll.mockResolvedValue([]);
+    expect((await request("GET", "/projects")).status).toBe(200);
+  });
+
+  test("anonymous post listing only requests published posts", async () => {
+    fakes.posts.findPage.mockResolvedValue({ items: [], total: 0 });
+    await request("GET", "/posts?page=2&limit=5");
+    expect(fakes.posts.findPage).toHaveBeenCalledWith({ publishedOnly: true }, { page: 2, limit: 5 });
+  });
+
+  test("authenticated post listing includes drafts", async () => {
+    const cookie = await sessionCookie();
+    fakes.posts.findPage.mockResolvedValue({ items: [], total: 0 });
+    await request("GET", "/posts", { cookie });
+    expect(fakes.posts.findPage).toHaveBeenCalledWith({ publishedOnly: false }, { page: 1, limit: 10 });
+  });
+});
+
+describe("routing and errors", () => {
+  test("slug routes take precedence over id routes", async () => {
+    fakes.tags.findBySlug.mockResolvedValue({ id: "t1", name: "Bun", slug: "bun" });
+    const response = await request("GET", "/tags/slug/bun");
+    expect(response.status).toBe(200);
+    expect(fakes.tags.findBySlug).toHaveBeenCalledWith("bun");
+  });
+
+  test("domain errors become JSON responses", async () => {
+    const response = await request("GET", "/tags/0190a0a0-0000-7000-8000-000000000999");
+    expect(response.status).toBe(404);
+    expect(await response.json()).toEqual({ error: "Tag not found" });
+  });
+
+  test("invalid ids are rejected before reaching the service", async () => {
+    const response = await request("GET", "/tags/not-a-uuid");
+    expect(response.status).toBe(422);
+    expect(fakes.tags.findById).not.toHaveBeenCalled();
+  });
+
+  test("project fields can be cleared with null", async () => {
+    const cookie = await sessionCookie();
+    const project = { id: "0190a0a0-0000-7000-8000-000000000010", slug: "p" };
+    fakes.projects.findById.mockResolvedValue(project);
+    fakes.projects.update.mockResolvedValue([{ ...project, deployUrl: null }]);
+    const response = await request("PATCH", `/projects/${project.id}`, { body: { deployUrl: null }, cookie });
+    expect(response.status).toBe(200);
+    expect(fakes.projects.update).toHaveBeenCalledWith(project.id, { deployUrl: null });
+  });
+
+  test("CORS allows the configured origin with credentials", async () => {
+    const response = await app.handle(new Request(BASE + "/health", {
+      headers: { origin: "http://localhost:5173" },
+    }));
+    expect(response.headers.get("access-control-allow-origin")).toBe("http://localhost:5173");
+    expect(response.headers.get("access-control-allow-credentials")).toBe("true");
+  });
+});

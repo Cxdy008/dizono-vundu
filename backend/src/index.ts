@@ -1,31 +1,7 @@
-/*import { prisma } from "../db";
+// Bun entry point (local development and the Docker image).
+import { createApp } from "./app";
+import { env } from "./env";
 
-const server = Bun.serve({
-  port: 3000,
-  async fetch(req) {
-    const { pathname } = new URL(req.url);
+const app = createApp().listen(env.PORT);
 
-    // Skip favicon route
-    if (pathname === "/favicon.ico") {
-      return new Response(null, { status: 204 }); // or serve an icon if you have one
-    }
-
-    // Return all users
-    const users = await prisma.user.findMany();
-
-    // Count all users
-    const count = await prisma.user.count();
-
-    // Format the response with JSON
-    return new Response(
-      JSON.stringify({
-        users: users,
-        totalUsers: count,
-      }),
-      { headers: { "Content-Type": "application/json" } },
-    );
-  },
-});
-
-console.log(`Listening on http://localhost:${server.port}`);
-*/
+console.log(`🦊 Elysia is running at ${app.server?.hostname}:${app.server?.port}`);

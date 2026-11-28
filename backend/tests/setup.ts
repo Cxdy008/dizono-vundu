@@ -1,0 +1,23 @@
+import { beforeEach, mock } from "bun:test";
+import { fakes, resetFakes } from "./fakes";
+
+// Must be set before src/env.ts is first imported.
+Object.assign(Bun.env, {
+  NODE_ENV: "test",
+  DATABASE_URL: "postgresql://test:test@localhost:1/test",
+  JWT_SECRET: "test-secret-that-is-at-least-32-characters-long",
+  CORS_ORIGIN: "http://localhost:5173",
+});
+
+const repositories = {
+  "../src/repositories/postsRepository": { postsRepository: fakes.posts },
+  "../src/repositories/postTagsRepository": { postTagsRepository: fakes.postTags },
+  "../src/repositories/categoriesRepository": { categoriesRepository: fakes.categories },
+  "../src/repositories/tagsRepository": { tagsRepository: fakes.tags },
+  "../src/repositories/projectsRepository": { projectsRepository: fakes.projects },
+  "../src/repositories/usersRepository": { usersRepository: fakes.users },
+};
+
+for (const [path, exports] of Object.entries(repositories)) mock.module(path, () => exports);
+
+beforeEach(resetFakes);
