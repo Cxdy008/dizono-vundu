@@ -1,12 +1,12 @@
-import { beforeEach, describe, expect, test } from "bun:test";
+import { describe, expect, test } from "bun:test";
 import { createApp } from "@/app";
 
 const app = createApp();
 import { hashPassword } from "@/lib/password";
-import { loginLimiter } from "@/services/authService";
+import { LOGIN_MAX_FAILURES, LOGIN_WINDOW_SECONDS } from "@/services/authService";
 import { fakes } from "./fakes";
 
-const BASE = "http://localhost";
+const BASE = "http://localhost/api";
 const USER = { id: "0190a0a0-0000-7000-8000-0000000000aa", name: "Admin", email: "admin@example.com" };
 const PASSWORD = "correct horse battery staple";
 const passwordHash = await hashPassword(PASSWORD);
@@ -31,7 +31,6 @@ const sessionCookie = async () => {
   return response.headers.get("set-cookie")!.split(";")[0];
 };
 
-beforeEach(() => loginLimiter.reset("unknown"));
 
 describe("auth", () => {
   test("login sets an httpOnly session cookie", async () => {
@@ -42,6 +41,7 @@ describe("auth", () => {
     expect(cookie).toStartWith("session=");
     expect(cookie).toContain("HttpOnly");
     expect(cookie).toContain("SameSite=Lax");
+    expect(cookie).toContain("Path=/api");
   });
 
   test("wrong password and unknown email give the same 401", async () => {
@@ -56,10 +56,27 @@ describe("auth", () => {
   });
 
   test("login is rate limited after repeated failures", async () => {
-    for (let i = 0; i < 5; i++) await login("nope");
+    for (let i = 0; i < LOGIN_MAX_FAILURES; i++) expect((await login("nope")).status).toBe(401);
     const response = await login("nope");
     expect(response.status).toBe(429);
     expect(Number(response.headers.get("retry-after"))).toBeGreaterThan(0);
+    expect(Number(response.headers.get("retry-after"))).toBeLessThanOrEqual(LOGIN_WINDOW_SECONDS);
+  });
+
+  test("a blocked client is not let in even with the right password", async () => {
+    for (let i = 0; i < LOGIN_MAX_FAILURES; i++) await login("nope");
+    fakes.users.findByEmail.mockResolvedValue({ ...USER, passwordHash });
+    expect((await login()).status).toBe(429);
+  });
+
+  test("a successful login clears the failure count", async () => {
+    fakes.users.findByEmail.mockResolvedValue({ ...USER, passwordHash });
+    for (let i = 0; i < LOGIN_MAX_FAILURES - 1; i++) await login("nope");
+    expect((await login()).status).toBe(204);
+    expect(fakes.loginAttempts.clear).toHaveBeenCalled();
+    expect(fakes.loginAttempts.purgeExpired).toHaveBeenCalled();
+    for (let i = 0; i < LOGIN_MAX_FAILURES - 1; i++) await login("nope");
+    expect((await login()).status).toBe(204);
   });
 
   test("/auth/me requires a session", async () => {
@@ -119,6 +136,12 @@ describe("route protection", () => {
 });
 
 describe("routing and errors", () => {
+  test("routes only exist under /api, leaving the rest of the origin to the frontend", async () => {
+    fakes.projects.findAll.mockResolvedValue([]);
+    expect((await app.handle(new Request("http://localhost/projects"))).status).toBe(404);
+    expect((await request("GET", "/projects")).status).toBe(200);
+  });
+
   test("slug routes take precedence over id routes", async () => {
     fakes.tags.findBySlug.mockResolvedValue({ id: "t1", name: "Bun", slug: "bun" });
     const response = await request("GET", "/tags/slug/bun");

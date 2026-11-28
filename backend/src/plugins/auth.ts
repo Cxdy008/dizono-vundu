@@ -10,7 +10,8 @@ export const sessionCookieOptions = {
   httpOnly: true,
   secure: env.NODE_ENV === "production",
   sameSite: "lax",
-  path: "/",
+  // Only API requests need the session; pages and assets never receive it.
+  path: "/api",
 } as const;
 
 type Verifier = { verify: (token?: string) => Promise<false | { sub?: string }> };

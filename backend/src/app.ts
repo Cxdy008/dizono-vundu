@@ -9,8 +9,14 @@ import { categoriesController } from "./controllers/categoriesController";
 import { postsController } from "./controllers/postsController";
 import { tagsController } from "./controllers/tagsController";
 
-/** Builds the app; each entry point passes its own adapter (Bun or Cloudflare). */
-export const createApp = (config: ElysiaConfig<""> = {}) => new Elysia(config)
+export const API_PREFIX = "/api";
+
+/**
+ * Builds the app; each entry point passes its own adapter (Bun or Cloudflare).
+ * Every route lives under /api so the same origin can serve the frontend.
+ */
+export const createApp = (config: Omit<ElysiaConfig<typeof API_PREFIX>, "prefix"> = {}) =>
+  new Elysia({ ...config, prefix: API_PREFIX })
   .use(errorHandler)
   .use(cors({
     origin: env.CORS_ORIGIN.split(",").map((origin) => origin.trim()),
