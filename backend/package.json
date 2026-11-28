@@ -17,6 +17,7 @@
     "@elysia/cors": "^1.4.3",
     "@elysia/jwt": "^1.4.2",
     "@elysia/openapi": "^1.4.15",
+    "aws4fetch": "^1.0.20",
     "drizzle-orm": "^0.45.2",
     "elysia": "latest",
     "pg": "^8.23.0",
@@ -24,6 +25,8 @@
     "zod": "^4.4.3"
   },
   "devDependencies": {
+    "@neon/config": "^1.14.8",
+    "@neon/env": "^2.1.11",
     "@types/pg": "^8.23.1",
     "bun-types": "latest",
     "drizzle-kit": "^0.31.10",

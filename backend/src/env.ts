@@ -11,6 +11,13 @@ const envSchema = z.object({
   // (e.g. "cf-connecting-ip" on Cloudflare, "x-forwarded-for" behind nginx).
   // Leave unset when clients connect directly, so the header cannot be spoofed.
   CLIENT_IP_HEADER: z.string().toLowerCase().optional(),
+  // Neon Object Storage (S3-compatible), injected by `neon env pull` under AWS-standard names.
+  // Optional so the API still starts without it; uploads then fail with a clear error.
+  AWS_ACCESS_KEY_ID: z.string().min(1).optional(),
+  AWS_SECRET_ACCESS_KEY: z.string().min(1).optional(),
+  AWS_ENDPOINT_URL_S3: z.url().optional(),
+  AWS_REGION: z.string().min(1).optional(),
+  STORAGE_BUCKET: z.string().min(1).default("uploads"),
 });
 
 // process.env works in Bun and in Workers (nodejs_compat populates it from vars and secrets).

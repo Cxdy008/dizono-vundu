@@ -2,7 +2,9 @@
 import { drizzle } from "drizzle-orm/node-postgres";
 import { migrate } from "drizzle-orm/node-postgres/migrator";
 
-const url = Bun.env.DATABASE_URL;
+// Migrations need a direct connection: Neon's pooled one (PgBouncer, transaction
+// mode) breaks session-level statements. Fall back to DATABASE_URL elsewhere.
+const url = Bun.env.DATABASE_URL_UNPOOLED ?? Bun.env.DATABASE_URL;
 if (!url) throw new Error("DATABASE_URL is not set");
 
 const db = drizzle(url);

@@ -1,13 +1,14 @@
 import { z } from "zod";
+import { httpUrlSchema, imageRefSchema } from "./uploads";
 
 export const projectSchema = z.object({
   title: z.string().trim().min(1),
   slug: z.string().trim().min(1),
   description: z.string().trim().min(1),
   technologies: z.array(z.string().trim().min(1)).min(1),
-  githubUrl: z.url(),
-  deployUrl: z.url().nullable().optional(),
-  imageUrl: z.url().nullable().optional(),
+  githubUrl: httpUrlSchema,
+  deployUrl: httpUrlSchema.nullable().optional(),
+  imageUrl: imageRefSchema.nullable().optional(),
   featured: z.boolean().optional(),
   order: z.number().int().nullable().optional(),
 })

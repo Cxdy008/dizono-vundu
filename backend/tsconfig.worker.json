@@ -1,7 +1,9 @@
 {
   "extends": "./tsconfig.json",
   "compilerOptions": {
-    "types": ["./worker-configuration.d.ts"]
+    "types": ["./worker-configuration.d.ts"],
+    // No DOM lib: Workers' own globals (e.g. caches.default) come from the generated types.
+    "lib": ["ES2022"]
   },
   // Bun-only code (CLI scripts, runtime migrator, tests) is not part of the Worker.
   "include": ["src/**/*.ts", "worker-configuration.d.ts"],

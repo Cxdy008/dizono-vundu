@@ -1,5 +1,5 @@
 import { Elysia } from "elysia";
-import { ConflictError, NotFoundError, TooManyRequestsError, UnauthorizedError } from "@/errors";
+import { ConflictError, NotFoundError, TooManyRequestsError, UnauthorizedError, UnsupportedMediaTypeError } from "@/errors";
 
 const PG_UNIQUE_VIOLATION = "23505";
 const PG_FOREIGN_KEY_VIOLATION = "23503";
@@ -23,6 +23,7 @@ export const toErrorResponse = (error: unknown, code: string | number) => {
   if (error instanceof NotFoundError) return { status: 404, body: { error: error.message } };
   if (error instanceof ConflictError) return { status: 409, body: { error: error.message } };
   if (error instanceof UnauthorizedError) return { status: 401, body: { error: error.message } };
+  if (error instanceof UnsupportedMediaTypeError) return { status: 415, body: { error: error.message } };
   if (error instanceof TooManyRequestsError) {
     return {
       status: 429,

@@ -38,6 +38,11 @@ bun run worker:types            # regenerate worker-configuration.d.ts after cha
 
 `docker compose up api` builds and runs the API container against the `db` service.
 
+Neon (production database and object storage, project linked in `backend/.neon`, services declared in `backend/neon.ts`):
+- Neon's vars live in `backend/.env.neon` (gitignored), **not** `.env`, which stays pointed at the local Docker database. Never let a `neon` command write to `.env`: pass `--no-env-pull` to `neon deploy` / `neon checkout`, and `neon env pull --file .env.neon`.
+- Migrations: `bun --env-file .env.neon src/db/migrate.ts`. `migrate.ts` and `drizzle.config.ts` prefer `DATABASE_URL_UNPOOLED`, because Neon's pooled URL (PgBouncer, transaction mode) breaks schema work.
+- For throwaway testing, use a Neon branch (`neon checkout <name> --create --no-env-pull`, then `neon env pull --file .env.neon.<name>`) rather than production, then `neon branches delete <name>` and `neon checkout production --no-env-pull`.
+
 Frontend (run from `frontend/`):
 
 ```sh
@@ -65,7 +70,9 @@ Strict layering per entity, each layer exported as a plain object literal (no cl
 
 Auth (`plugins/auth.ts`): a JWT in an `httpOnly` `session` cookie. Every controller `.use(auth)` and opts in per route with the macros `auth: true` (401 unless logged in; `userId: string` in context) or `optionalAuth: true` (`userId: string | null`). Writes use `auth`; public reads of posts use `optionalAuth` and pass `{ includeDrafts: !!userId }` to the service, so drafts only reach a session. There is no sign-up route; `user:set` is the only way to create accounts. Passwords use PBKDF2 via Web Crypto (`lib/password.ts`) with a low iteration count to fit the Workers Free 10 ms CPU budget; this relies on `MIN_PASSWORD_LENGTH` (randomly generated passwords), so do not lower that. Failed logins are rate limited per client in the `login_attempts` table (fixed window computed with Postgres `now()`, so it holds across isolates and processes); a successful login clears that client's row and purges expired ones. The session cookie is scoped to `Path=/api`. The client key comes from the `CLIENT_IP_HEADER` env var (`cf-connecting-ip` on Workers).
 
-Tests (`backend/tests/`): `bunfig.toml` preloads `tests/setup.ts`, which sets test env vars and replaces every repository module with the mocks in `tests/fakes.ts` (reset before each test, default "nothing found"; `loginAttempts` is a stateful in-memory fake with the same window rules). Stub per test, e.g. `fakes.posts.findById.mockResolvedValue(...)`. When adding a repository or repository method, add it to `fakes.ts` and `setup.ts`.
+Uploads (`/api/uploads`): `POST` (session required, multipart `file`) stores an image in Neon Object Storage under a generated, never-reused key `images/<uuidv7>.<ext>` and returns `{ key, url }`; `GET /api/uploads/<key>` streams it publicly with immutable caching, and the Worker also keeps it in Cloudflare's edge cache (`caches.default`, a no-op on `*.workers.dev`). The bucket stays private; `lib/storage.ts` signs requests with `aws4fetch` (path-style URLs, as Neon requires). The format comes from the file's magic bytes, never from the client; SVG is rejected. Posts' `coverImage` and projects' `imageUrl` accept either an `/api/uploads/...` path or an http(s) URL (`imageRefSchema`). URL fields use `httpUrlSchema`, never bare `z.url()`, which also accepts `javascript:`.
+
+Tests (`backend/tests/`): `bunfig.toml` preloads `tests/setup.ts`, which sets test env vars and replaces every repository module with the mocks in `tests/fakes.ts` (reset before each test, default "nothing found"; `loginAttempts` is a stateful in-memory fake with the same window rules). Stub per test, e.g. `fakes.posts.findById.mockResolvedValue(...)`. `lib/storage` is replaced by an in-memory `fakeStorage`. When adding a repository or repository method, add it to `fakes.ts` and `setup.ts`.
 
 Conventions:
 - Path alias `@/*` → `backend/src/*`.
