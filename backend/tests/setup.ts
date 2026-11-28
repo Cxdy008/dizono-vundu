@@ -16,6 +16,7 @@ const repositories = {
   "../src/repositories/tagsRepository": { tagsRepository: fakes.tags },
   "../src/repositories/projectsRepository": { projectsRepository: fakes.projects },
   "../src/repositories/usersRepository": { usersRepository: fakes.users },
+  "../src/repositories/loginAttemptsRepository": { loginAttemptsRepository: fakes.loginAttempts },
 };
 
 for (const [path, exports] of Object.entries(repositories)) mock.module(path, () => exports);

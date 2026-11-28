@@ -14,6 +14,27 @@ export const fakes = {
   tags: fakeRepo("findAll", "findById", "findBySlug", "findByIds", "create", "update", "delete"),
   projects: fakeRepo("findAll", "findById", "findBySlug", "create", "update", "delete"),
   users: fakeRepo("findByEmail", "findPublicById", "upsert"),
+  loginAttempts: fakeRepo("retryAfterSeconds", "recordFailure", "clear", "purgeExpired"),
+};
+
+/** Stateful stand-in for login_attempts, following the same fixed-window rules. */
+const loginAttemptRows = new Map<string, { failures: number; resetAt: number }>();
+const live = (key: string) => {
+  const row = loginAttemptRows.get(key);
+  return row && row.resetAt > Date.now() ? row : undefined;
+};
+const useInMemoryLoginAttempts = () => {
+  loginAttemptRows.clear();
+  fakes.loginAttempts.retryAfterSeconds.mockImplementation(async (key: string, limit: number) => {
+    const row = live(key);
+    return row && row.failures >= limit ? Math.ceil((row.resetAt - Date.now()) / 1000) : 0;
+  });
+  fakes.loginAttempts.recordFailure.mockImplementation(async (key: string, windowSeconds: number) => {
+    const row = live(key);
+    if (row) row.failures++;
+    else loginAttemptRows.set(key, { failures: 1, resetAt: Date.now() + windowSeconds * 1000 });
+  });
+  fakes.loginAttempts.clear.mockImplementation(async (key: string) => { loginAttemptRows.delete(key); });
 };
 
 /** Restores every fake to "returns undefined" between tests. */
@@ -24,4 +45,5 @@ export const resetFakes = () => {
   // List-returning lookups default to "nothing found", like the real ones.
   fakes.tags.findByIds.mockImplementation(async () => []);
   fakes.postTags.findByPostId.mockImplementation(async () => []);
+  useInMemoryLoginAttempts();
 };
