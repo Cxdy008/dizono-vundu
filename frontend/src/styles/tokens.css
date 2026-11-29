@@ -1,0 +1,113 @@
+/*
+ * cxdy.me design tokens — the single source for colour, type, space, radius,
+ * shadow, layout and motion. Components use these roles only, never raw values.
+ * Brief: /DESIGN.md · Guide: /frontend/design/guide-foundations.html
+ *
+ * Fonts (self-hosted, OFL): Instrument Sans Variable, JetBrains Mono Variable.
+ * The app imports them from @fontsource-variable/*; the guide links the same CSS.
+ */
+:root {
+  color-scheme: light;
+
+  /* ── Colour · text ─────────────────────────────────────────────── */
+  --color-text: #1c1b18;             /* 16.5:1 on surface */
+  --color-text-muted: #5f5c55;       /* 6.4:1  — captions, metadata */
+  --color-text-placeholder: #77736a; /* 4.5:1  — lighter than muted, still legible */
+  --color-text-disabled: #a8a49b;    /* unavailable pieces only */
+  --color-on-dark: #fbfaf7;          /* text on primary / dark fills */
+  --color-on-dark-muted: #b9b5ab;    /* 8.4:1 on primary */
+
+  /* ── Colour · grounds ──────────────────────────────────────────── */
+  --color-surface: #fbfaf7;          /* warm paper, not pure white */
+  --color-fill-1: #f4f2ed;           /* inputs, inset areas, code */
+  --color-fill-2: #ebe8e1;           /* secondary buttons, disabled fills */
+
+  /* ── Colour · lines ────────────────────────────────────────────── */
+  --color-border: #e3e0d8;           /* cards, panels — decorative boundary */
+  --color-border-hover: #b9b5ab;     /* bordered pieces on hover */
+  --color-border-field: #8e8a81;     /* 3.3:1 — field boundaries (WCAG 1.4.11) */
+  --color-border-field-hover: #5f5c55;
+  --color-divider: #ece9e2;          /* between rows; lighter than border */
+
+  /* ── Colour · overlays for borderless pieces (translucent text colour) ── */
+  --color-tint-hover-soft: #1c1b180a;
+  --color-tint-hover: #1c1b1812;
+  --color-tint-selected: #1c1b1814;
+  --color-tint-pressed: #1c1b1820;
+
+  /* ── Colour · the one primary action (near-black, sober) ───────── */
+  --color-primary: #1c1b18;
+  --color-primary-hover: #33312c;
+  --color-primary-pressed: #000000;
+
+  /* ── Colour · signal: the single accent, used only in small details
+        (focus ring, live/status marks, the agent nod). Never large areas. ── */
+  --color-signal: #2f6b4f;           /* 6.0:1 — safe as text too */
+  --color-signal-soft: #2f6b4f1a;
+  --color-focus: #2f6b4f;
+
+  /* ── Colour · status (admin, forms) ────────────────────────────── */
+  --color-success-text: #2f6b4f;  --color-success-bg: #e9f1ec;
+  --color-warn-text: #7a5a12;     --color-warn-bg: #f7f0dc;
+  --color-danger-text: #a33a2a;   --color-danger-bg: #f8e9e5;
+  --color-danger-action: #a33a2a; --color-danger-action-hover: #8c3022;
+
+  --color-overlay: #1c1b1866;
+
+  /* ── Shadows: floating pieces only, two strengths ──────────────── */
+  --shadow: 0 1px 2px #1c1b1814, 0 4px 12px #1c1b1814;
+  --shadow-strong: 0 2px 6px #1c1b181f, 0 16px 40px #1c1b1829;
+
+  /* ── Type ──────────────────────────────────────────────────────── */
+  --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --text-meta: 12px;    --leading-meta: 16px;     /* mono: dates, tags, reading time */
+  --text-small: 14px;   --leading-small: 20px;    /* captions, secondary UI */
+  --text-body: 16px;    --leading-body: 24px;     /* UI and short copy */
+  --text-reading: 18px; --leading-reading: 30px;  /* article body */
+  --text-title-s: 20px; --leading-title-s: 28px;  /* list item titles */
+  --text-title: 28px;   --leading-title: 34px;    /* page and section titles */
+  --text-display: 44px; --leading-display: 48px;  /* the hero line, once per page */
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --tracking-display: -0.02em;
+  --tracking-meta: 0.02em;
+
+  /* ── Spacing (4px base; values actually used) ──────────────────── */
+  --space-1: 4px;  --space-2: 8px;   --space-3: 12px; --space-4: 16px;
+  --space-6: 24px; --space-8: 32px;  --space-12: 48px; --space-16: 64px; --space-24: 96px;
+
+  /* ── Radius: small and precise, never the soft 12px default ───── */
+  --radius-xs: 2px;   /* tags, inline code */
+  --radius-sm: 4px;   /* buttons, fields, cards */
+  --radius-md: 6px;   /* menus, the command palette, dialogs */
+  --radius-full: 999px;
+
+  /* ── Layout ────────────────────────────────────────────────────── */
+  --width-page: 1080px;     /* outer frame */
+  --width-reading: 680px;   /* article column ≈ 70 characters at 18px */
+  --width-palette: 560px;   /* command palette */
+  --gutter: 24px;           /* page side padding, desktop */
+
+  /* ── Motion: minimal. Colour/opacity only; opening slower than closing ── */
+  --duration-quick: 120ms;  /* hover in/out; pressed has no transition */
+  --duration-fast: 180ms;   /* palette / menu open */
+  --duration-close: 120ms;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@media (max-width: 640px) {
+  :root {
+    --text-display: 34px; --leading-display: 38px;
+    --text-title: 24px;   --leading-title: 30px;
+    --text-reading: 17px; --leading-reading: 28px;
+    --gutter: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --duration-quick: 0ms; --duration-fast: 0ms; --duration-close: 0ms; }
+}

@@ -1,0 +1,88 @@
+/* Guide chrome only (layout of the guide pages). Every value comes from tokens.css. */
+@import "../node_modules/@fontsource-variable/instrument-sans/index.css";
+@import "../node_modules/@fontsource-variable/jetbrains-mono/index.css";
+@import "../src/styles/tokens.css";
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: var(--weight-regular) var(--text-body) / var(--leading-body) var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+.guide { max-width: var(--width-page); margin: 0 auto; padding: var(--space-16) var(--gutter) var(--space-24); }
+.guide > header { margin-bottom: var(--space-16); }
+.meta {
+  font: var(--weight-regular) var(--text-meta) / var(--leading-meta) var(--font-mono);
+  letter-spacing: var(--tracking-meta);
+  color: var(--color-text-muted);
+}
+h1 { font-size: var(--text-display); line-height: var(--leading-display); letter-spacing: var(--tracking-display); font-weight: var(--weight-semibold); margin: var(--space-2) 0 var(--space-4); }
+h2 { font-size: var(--text-title); line-height: var(--leading-title); font-weight: var(--weight-semibold); margin: 0 0 var(--space-2); }
+h3 { font-size: var(--text-title-s); line-height: var(--leading-title-s); font-weight: var(--weight-medium); margin: var(--space-8) 0 var(--space-3); }
+p { margin: 0 0 var(--space-4); max-width: var(--width-reading); }
+.lede { color: var(--color-text-muted); }
+section { padding: var(--space-12) 0; border-top: 1px solid var(--color-divider); }
+section > .meta { display: block; margin-bottom: var(--space-2); }
+
+/* Swatches */
+.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--space-3); }
+.swatch { border: 1px solid var(--color-border); border-radius: var(--radius-sm); overflow: hidden; }
+.swatch .chip { height: 56px; border-bottom: 1px solid var(--color-border); }
+.swatch .label { padding: var(--space-2) var(--space-3); }
+.swatch .role { font-size: var(--text-small); line-height: var(--leading-small); font-weight: var(--weight-medium); }
+
+/* Type specimen */
+.type-row { display: grid; grid-template-columns: 180px 1fr; gap: var(--space-6); align-items: baseline; padding: var(--space-4) 0; border-bottom: 1px solid var(--color-divider); }
+
+/* Scales */
+.scale { display: flex; flex-wrap: wrap; gap: var(--space-6); align-items: flex-end; }
+.scale .bar { background: var(--color-text); height: 12px; }
+.radius-box { width: 88px; height: 56px; border: 1px solid var(--color-border-field); background: var(--color-fill-1); }
+.shadow-box { width: 200px; height: 88px; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); }
+
+/* Rules table */
+table { width: 100%; border-collapse: collapse; font-size: var(--text-small); line-height: var(--leading-small); }
+th, td { text-align: left; vertical-align: top; padding: var(--space-3) var(--space-3) var(--space-3) 0; border-bottom: 1px solid var(--color-divider); }
+th { font: var(--weight-regular) var(--text-meta) / var(--leading-meta) var(--font-mono); letter-spacing: var(--tracking-meta); color: var(--color-text-muted); }
+.states { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--space-3); align-items: center; }
+.states .meta { display: block; margin-bottom: var(--space-2); }
+
+/* Demo pieces that illustrate the interaction rules (not components yet) */
+.demo-field {
+  width: 100%; height: 40px; padding: 0 var(--space-3);
+  background: var(--color-surface); color: var(--color-text);
+  border: 1px solid var(--color-border-field); border-radius: var(--radius-sm);
+  font: inherit; font-size: var(--text-small); display: flex; align-items: center;
+}
+.demo-field.placeholder { color: var(--color-text-placeholder); }
+.demo-field.is-hover { border-color: var(--color-border-field-hover); }
+.demo-field.is-focus { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.demo-field.is-disabled { background: var(--color-fill-1); color: var(--color-text-disabled); border-color: var(--color-border); }
+.demo-row {
+  padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm);
+  font-size: var(--text-small); line-height: var(--leading-small); color: var(--color-text);
+}
+.demo-row.is-hover { background: var(--color-tint-hover-soft); }
+.demo-row.is-pressed { background: var(--color-tint-pressed); }
+.demo-row.is-selected { background: var(--color-tint-selected); box-shadow: inset 2px 0 0 var(--color-text); }
+.demo-row.is-focus { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.demo-row.is-disabled { color: var(--color-text-disabled); }
+.demo-btn {
+  height: 40px; padding: 0 var(--space-4); border: 0; border-radius: var(--radius-sm);
+  background: var(--color-primary); color: var(--color-on-dark);
+  font: var(--weight-medium) var(--text-small) / 1 var(--font-sans);
+  display: inline-flex; align-items: center; justify-content: center; min-width: 112px; gap: var(--space-2);
+}
+.demo-btn.is-hover { background: var(--color-primary-hover); }
+.demo-btn.is-pressed { background: var(--color-primary-pressed); }
+.demo-btn.is-focus { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.demo-btn.is-disabled { background: var(--color-fill-2); color: var(--color-text-disabled); }
+.demo-btn .dots { font-family: var(--font-mono); letter-spacing: 0.1em; }
+.demo-link { color: var(--color-text); text-decoration: underline; text-decoration-color: var(--color-border-hover); text-underline-offset: 3px; font-size: var(--text-small); }
+.demo-link.is-hover { text-decoration-color: var(--color-text); }
+.demo-link.is-focus { outline: 2px solid var(--color-focus); outline-offset: 2px; border-radius: var(--radius-xs); }
+.demo-link.is-disabled { color: var(--color-text-disabled); text-decoration: none; }
+.na { color: var(--color-text-disabled); font-family: var(--font-mono); font-size: var(--text-meta); }
+.code { white-space: nowrap; font-family: var(--font-mono); font-size: 13px; background: var(--color-fill-1); padding: 1px 4px; border-radius: var(--radius-xs); }
