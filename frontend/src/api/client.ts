@@ -1,4 +1,4 @@
-import type { Page, PostSummary, Project } from "./types";
+import type { Adjacent, Category, Page, PostDetail, PostSummary, Project, ProjectDetail, Tag } from "./types";
 
 export class ApiError extends Error {
   readonly status: number;
@@ -22,10 +22,27 @@ async function getJson<T>(path: string, signal?: AbortSignal): Promise<T> {
   return response.json() as Promise<T>;
 }
 
+export const isNotFound = (error: unknown) => error instanceof ApiError && error.status === 404;
+
+export type PostsQuery = { page?: number; limit?: number; category?: string; tag?: string };
+const toSearch = (query: PostsQuery) => {
+  const params = new URLSearchParams();
+  for (const [key, value] of Object.entries(query)) if (value !== undefined && value !== "") params.set(key, String(value));
+  return params.toString();
+};
+
 export const api = {
   /** Ordered by the API: featured first, then `order`, then newest. */
   projects: (signal?: AbortSignal) => getJson<Project[]>("/projects", signal),
   /** Published posts only: the public site never asks for drafts. */
   latestPosts: (limit: number, signal?: AbortSignal) =>
     getJson<Page<PostSummary>>(`/posts?limit=${limit}`, signal).then((page) => page.data),
+  /** One page of published posts, optionally filtered by category or tag slug. */
+  posts: (query: PostsQuery, signal?: AbortSignal) => getJson<Page<PostSummary>>(`/posts?${toSearch(query)}`, signal),
+  project: (slug: string, signal?: AbortSignal) => getJson<ProjectDetail>(`/projects/slug/${encodeURIComponent(slug)}`, signal),
+  /** A post by slug. With a session the API also returns drafts (shown as a preview). */
+  post: (slug: string, signal?: AbortSignal) => getJson<PostDetail>(`/posts/slug/${encodeURIComponent(slug)}`, signal),
+  adjacent: (id: string, signal?: AbortSignal) => getJson<Adjacent>(`/posts/${id}/adjacent`, signal),
+  categories: (signal?: AbortSignal) => getJson<Category[]>("/categories", signal),
+  tags: (signal?: AbortSignal) => getJson<Tag[]>("/tags", signal),
 };

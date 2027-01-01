@@ -1,7 +1,7 @@
 import { db } from "@/db/client";
 import { postTags, posts } from "@/db/schema";
 import { hasChanges } from "@/lib/hasChanges";
-import { and, desc, eq, inArray, sql, type SQL } from "drizzle-orm";
+import { and, asc, desc, eq, gt, inArray, lt, or, sql, type SQL } from "drizzle-orm";
 
 const withRelations = { category: true, tags: { with: { tag: true } } } as const;
 
@@ -24,6 +24,22 @@ const filtersToWhere = ({ publishedOnly, categoryId, tagId }: PostFilters): SQL 
 );
 
 export const postsRepository = {
+  /**
+   * The published posts just before (older) and after (newer) a given one, by
+   * `publishedAt` with the id breaking ties. Only title and slug: enough for links.
+   */
+  async findAdjacent({ id, publishedAt }: { id: string; publishedAt: Date }) {
+    const columns = { title: posts.title, slug: posts.slug };
+    const [previous, next] = await Promise.all([
+      db.select(columns).from(posts)
+        .where(and(eq(posts.published, true), or(lt(posts.publishedAt, publishedAt), and(eq(posts.publishedAt, publishedAt), lt(posts.id, id)))))
+        .orderBy(desc(posts.publishedAt), desc(posts.id)).limit(1),
+      db.select(columns).from(posts)
+        .where(and(eq(posts.published, true), or(gt(posts.publishedAt, publishedAt), and(eq(posts.publishedAt, publishedAt), gt(posts.id, id)))))
+        .orderBy(asc(posts.publishedAt), asc(posts.id)).limit(1),
+    ]);
+    return { previous: previous[0] ?? null, next: next[0] ?? null };
+  },
   /**
    * Paginated listing; omits `content` to keep list payloads small, and adds
    * `readingMinutes` (words / 220, at least 1) computed in Postgres instead.

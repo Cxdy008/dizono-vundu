@@ -122,3 +122,22 @@ describe("postsService.update", () => {
     await expect(postsService.update(POST_ID, { title: "x" })).rejects.toBeInstanceOf(NotFoundError);
   });
 });
+
+describe("postsService.adjacent", () => {
+  test("returns the older and newer published posts", async () => {
+    fakes.posts.findById.mockResolvedValue(published);
+    fakes.posts.findAdjacent.mockResolvedValue({ previous: { title: "Older", slug: "older" }, next: null });
+    expect<unknown>(await postsService.adjacent(POST_ID)).toEqual({ previous: { title: "Older", slug: "older" }, next: null });
+    expect(fakes.posts.findAdjacent).toHaveBeenCalledWith({ id: POST_ID, publishedAt: published.publishedAt });
+  });
+
+  test("a draft has no neighbours, even for a session: 404", async () => {
+    fakes.posts.findById.mockResolvedValue(draft);
+    await expect(postsService.adjacent(POST_ID)).rejects.toBeInstanceOf(NotFoundError);
+    expect(fakes.posts.findAdjacent).not.toHaveBeenCalled();
+  });
+
+  test("404 for a missing post", async () => {
+    await expect(postsService.adjacent(POST_ID)).rejects.toBeInstanceOf(NotFoundError);
+  });
+});

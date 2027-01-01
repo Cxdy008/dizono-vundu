@@ -8,7 +8,7 @@ const fakeRepo = <K extends string>(...methods: K[]) =>
 
 /** In-memory stand-ins for the repositories; tests stub what they need. */
 export const fakes = {
-  posts: fakeRepo("findPage", "findById", "findBySlug", "createWithTags", "updateWithTags", "delete"),
+  posts: fakeRepo("findPage", "findById", "findBySlug", "findAdjacent", "createWithTags", "updateWithTags", "delete"),
   postTags: fakeRepo("findByPostId", "create", "delete", "replaceForPost"),
   categories: fakeRepo("findAll", "findById", "findBySlug", "hasPosts", "create", "update", "delete"),
   tags: fakeRepo("findAll", "findById", "findBySlug", "findByIds", "create", "update", "delete"),

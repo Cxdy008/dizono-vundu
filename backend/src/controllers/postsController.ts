@@ -23,6 +23,7 @@ export const postsController = new Elysia()
     params: idParams,
     optionalAuth: true,
   })
+  .get("/posts/:id/adjacent", ({ params }) => postsService.adjacent(params.id), { params: idParams })
   .get("/posts/:id/tags", ({ params, userId }) => postTagsService.list(params.id, { includeDrafts: !!userId }), {
     params: idParams,
     optionalAuth: true,

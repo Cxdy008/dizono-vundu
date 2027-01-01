@@ -14,6 +14,8 @@ export const projects = pgTable("projects", {
   title: varchar().notNull(),
   slug: varchar().notNull().unique(),
   description: text().notNull(),
+  /** Optional long write-up in Markdown (problem, decisions, what I'd change). */
+  content: text(),
   technologies: varchar().array().notNull(),
   githubUrl: text("github_url").notNull(),
   deployUrl: text("deploy_url"),

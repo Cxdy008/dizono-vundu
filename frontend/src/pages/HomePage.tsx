@@ -5,6 +5,7 @@ import { Hero } from "../components/Hero";
 import { InlineError, Section, SkeletonList } from "../components/Section";
 import { TechStrip } from "../components/TechStrip";
 import { HOME_POSTS, HOME_PROJECTS } from "../content/site";
+import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { localePath, useLang, useStrings } from "../i18n/language";
 
 const loadProjects = (signal: AbortSignal) => api.projects(signal).then((all) => all.slice(0, HOME_PROJECTS));
@@ -20,6 +21,7 @@ export function HomePage() {
   const t = useStrings();
   const projects = useResource(loadProjects);
   const posts = useResource(loadPosts);
+  useDocumentTitle(null, t.hero.pitch);
 
   return (
     <>

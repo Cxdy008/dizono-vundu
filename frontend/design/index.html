@@ -19,7 +19,7 @@
     <table>
       <tr><th>page</th><th>status</th></tr>
       <tr><td><a class="demo-link" href="guide-foundations.html">Foundations</a> — colour, type, space, shape, motion, interaction rules, writing</td><td>approved 2026-11-29</td></tr>
-      <tr><td><a class="demo-link" href="guide-components.html">Components</a> — the pieces the home page uses, with their states</td><td>approved 2027-01-01</td></tr>
+      <tr><td><a class="demo-link" href="guide-components.html">Components</a> — the pieces the pages use, with their states (01–12 home, 13–20 inner pages)</td><td>approved 2027-01-01</td></tr>
     </table>
   </section>
   <section>
@@ -27,12 +27,32 @@
     <h2>Screens</h2>
     <table>
       <tr><th>board</th><th>status</th></tr>
-      <tr><td><a class="demo-link" href="1.1-home-default.html">1.1 · Home · default</a></td><td>draft</td></tr>
-      <tr><td><a class="demo-link" href="1.1-home-loading.html">1.1 · Home · loading</a></td><td>draft</td></tr>
-      <tr><td><a class="demo-link" href="1.1-home-error.html">1.1 · Home · couldn't load</a></td><td>draft</td></tr>
-      <tr><td><a class="demo-link" href="1.1-home-no-posts.html">1.1 · Home · no posts yet</a></td><td>draft</td></tr>
-      <tr><td><a class="demo-link" href="1.1-home-states.html">1.1 · Home · states (parts)</a></td><td>draft</td></tr>
-      <tr><td><a class="demo-link" href="1.1-home-palette.html">1.1 · Home · palette open</a></td><td>draft</td></tr>
+      <tr><td><a class="demo-link" href="1.1-home-default.html">1.1 · Home · default</a></td><td>implemented (React)</td></tr>
+      <tr><td><a class="demo-link" href="1.1-home-loading.html">1.1 · Home · loading</a></td><td>implemented (React)</td></tr>
+      <tr><td><a class="demo-link" href="1.1-home-error.html">1.1 · Home · couldn't load</a></td><td>implemented (React)</td></tr>
+      <tr><td><a class="demo-link" href="1.1-home-no-posts.html">1.1 · Home · no posts yet</a></td><td>implemented (React)</td></tr>
+      <tr><td><a class="demo-link" href="1.1-home-states.html">1.1 · Home · states (parts)</a></td><td>implemented (React)</td></tr>
+      <tr><td><a class="demo-link" href="1.1-home-palette.html">1.1 · Home · palette open</a></td><td>implemented (React)</td></tr>
+      <tr><td><a class="demo-link" href="2.1-projects-default.html">2.1 · Projects · default</a></td><td>implemented (React)</td></tr>
+      <tr><td><a class="demo-link" href="2.1-projects-empty.html">2.1 · Projects · none yet</a></td><td>implemented (React)</td></tr>
+      <tr><td><a class="demo-link" href="2.1-projects-error.html">2.1 · Projects · couldn't load</a></td><td>implemented (React)</td></tr>
+      <tr><td><a class="demo-link" href="2.1-projects-loading.html">2.1 · Projects · loading</a></td><td>implemented (React)</td></tr>
+      <tr><td><a class="demo-link" href="2.2-project-default.html">2.2 · Project · default</a></td><td>implemented (React)</td></tr>
+      <tr><td><a class="demo-link" href="2.2-project-error.html">2.2 · Project · couldn't load</a></td><td>implemented (React)</td></tr>
+      <tr><td><a class="demo-link" href="2.2-project-loading.html">2.2 · Project · loading</a></td><td>implemented (React)</td></tr>
+      <tr><td><a class="demo-link" href="2.2-project-minimal.html">2.2 · Project · no image, no write-up, no live link</a></td><td>implemented (React)</td></tr>
+      <tr><td><a class="demo-link" href="2.2-project-not-found.html">2.2 · Project · not found</a></td><td>implemented (React)</td></tr>
+      <tr><td><a class="demo-link" href="3.1-writing-default.html">3.1 · Writing · default</a></td><td>implemented (React)</td></tr>
+      <tr><td><a class="demo-link" href="3.1-writing-empty.html">3.1 · Writing · nothing published</a></td><td>implemented (React)</td></tr>
+      <tr><td><a class="demo-link" href="3.1-writing-error.html">3.1 · Writing · couldn't load</a></td><td>implemented (React)</td></tr>
+      <tr><td><a class="demo-link" href="3.1-writing-filter-empty.html">3.1 · Writing · filter with no posts</a></td><td>implemented (React)</td></tr>
+      <tr><td><a class="demo-link" href="3.1-writing-filtered.html">3.1 · Writing · filtered (and paging)</a></td><td>implemented (React)</td></tr>
+      <tr><td><a class="demo-link" href="3.1-writing-loading.html">3.1 · Writing · loading</a></td><td>implemented (React)</td></tr>
+      <tr><td><a class="demo-link" href="3.2-post-default.html">3.2 · Post · default</a></td><td>implemented (React)</td></tr>
+      <tr><td><a class="demo-link" href="3.2-post-draft.html">3.2 · Post · draft preview</a></td><td>implemented (React)</td></tr>
+      <tr><td><a class="demo-link" href="3.2-post-error.html">3.2 · Post · couldn't load</a></td><td>implemented (React)</td></tr>
+      <tr><td><a class="demo-link" href="3.2-post-loading.html">3.2 · Post · loading</a></td><td>implemented (React)</td></tr>
+      <tr><td><a class="demo-link" href="3.2-post-not-found.html">3.2 · Post · not found</a></td><td>implemented (React)</td></tr>
     </table>
   </section>
   <section>
@@ -40,19 +60,27 @@
     <h2>Component index</h2>
     <table>
       <tr><th>piece</th><th>states drawn</th><th>code location</th><th>status</th></tr>
-      <tr><td>Wordmark (with caret)</td><td>Components › 01</td><td><span class="code">src/styles/components.css</span> (CSS only; no React yet)</td><td>design + CSS</td></tr>
-      <tr><td>Nav link</td><td>Components › 02</td><td><span class="code">src/styles/components.css</span> (CSS only; no React yet)</td><td>design + CSS</td></tr>
-      <tr><td>Language switch</td><td>Components › 03</td><td><span class="code">src/styles/components.css</span> (CSS only; no React yet)</td><td>design + CSS</td></tr>
-      <tr><td>Command trigger</td><td>Components › 04</td><td><span class="code">src/styles/components.css</span> (CSS only; no React yet)</td><td>design + CSS</td></tr>
-      <tr><td>Status line</td><td>Components › 05 (data states)</td><td><span class="code">src/styles/components.css</span> (CSS only; no React yet)</td><td>design + CSS</td></tr>
-      <tr><td>Trace list · project and post entry</td><td>Components › 06</td><td><span class="code">src/styles/components.css</span> (CSS only; no React yet)</td><td>design + CSS</td></tr>
-      <tr><td>Skeleton</td><td>Components › 07</td><td><span class="code">src/styles/components.css</span> (CSS only; no React yet)</td><td>design + CSS</td></tr>
-      <tr><td>Secondary button · inline error</td><td>Components › 08</td><td><span class="code">src/styles/components.css</span> (CSS only; no React yet)</td><td>design + CSS</td></tr>
-      <tr><td>Site header · hero · section · footer</td><td>Components › 09</td><td><span class="code">src/styles/components.css</span> (CSS only; no React yet)</td><td>design + CSS</td></tr>
-      <tr><td>Link</td><td>Foundations › interaction rules</td><td><span class="code">src/styles/components.css</span> (CSS only; no React yet)</td><td>design + CSS</td></tr>
+      <tr><td>Wordmark (with caret)</td><td>Components › 01</td><td><span class="code">src/styles/components.css</span> (CSS · React components in <span class="code">src/components</span>)</td><td>design + CSS</td></tr>
+      <tr><td>Nav link</td><td>Components › 02</td><td><span class="code">src/styles/components.css</span> (CSS · React components in <span class="code">src/components</span>)</td><td>design + CSS</td></tr>
+      <tr><td>Language switch</td><td>Components › 03</td><td><span class="code">src/styles/components.css</span> (CSS · React components in <span class="code">src/components</span>)</td><td>design + CSS</td></tr>
+      <tr><td>Command trigger</td><td>Components › 04</td><td><span class="code">src/styles/components.css</span> (CSS · React components in <span class="code">src/components</span>)</td><td>design + CSS</td></tr>
+      <tr><td>Status line</td><td>Components › 05 (data states)</td><td><span class="code">src/styles/components.css</span> (CSS · React components in <span class="code">src/components</span>)</td><td>design + CSS</td></tr>
+      <tr><td>Trace list · project and post entry</td><td>Components › 06</td><td><span class="code">src/styles/components.css</span> (CSS · React components in <span class="code">src/components</span>)</td><td>design + CSS</td></tr>
+      <tr><td>Skeleton</td><td>Components › 07</td><td><span class="code">src/styles/components.css</span> (CSS · React components in <span class="code">src/components</span>)</td><td>design + CSS</td></tr>
+      <tr><td>Secondary button · inline error</td><td>Components › 08</td><td><span class="code">src/styles/components.css</span> (CSS · React components in <span class="code">src/components</span>)</td><td>design + CSS</td></tr>
+      <tr><td>Site header · hero · section · footer</td><td>Components › 09</td><td><span class="code">src/styles/components.css</span> (CSS · React components in <span class="code">src/components</span>)</td><td>design + CSS</td></tr>
+      <tr><td>Link</td><td>Foundations › interaction rules</td><td><span class="code">src/styles/components.css</span> (CSS · React components in <span class="code">src/components</span>)</td><td>design + CSS</td></tr>
       <tr><td>Technology strip</td><td>Components › 11 (motion states)</td><td><span class="code">src/styles/components.css</span> · <span class="code">design/behaviours.js</span></td><td>design + CSS</td></tr>
       <tr><td>Graph band</td><td>Components › 12</td><td><span class="code">src/styles/components.css</span> · <span class="code">design/behaviours.js</span></td><td>design + CSS</td></tr>
-      <tr><td>Command palette</td><td>Components › 10</td><td><span class="code">src/styles/components.css</span> (CSS only; no React yet)</td><td>design + CSS</td></tr>
+      <tr><td>Command palette</td><td>Components › 10</td><td><span class="code">src/styles/components.css</span> (CSS · React components in <span class="code">src/components</span>)</td><td>design + CSS</td></tr>
+      <tr><td>Page head</td><td>Components › 13</td><td><span class="code">src/styles/components.css</span></td><td>design + CSS</td></tr>
+      <tr><td>Filters</td><td>Components › 14</td><td><span class="code">src/styles/components.css</span></td><td>design + CSS</td></tr>
+      <tr><td>Pager · stale list</td><td>Components › 15</td><td><span class="code">src/styles/components.css</span></td><td>design + CSS</td></tr>
+      <tr><td>Prose (Markdown)</td><td>Components › 16 · <span class="code">src/content/markdown.ts</span></td><td><span class="code">src/styles/components.css</span></td><td>design + CSS</td></tr>
+      <tr><td>Code block · copy button</td><td>Components › 17</td><td><span class="code">src/styles/components.css</span></td><td>design + CSS</td></tr>
+      <tr><td>Media (cover / project image)</td><td>Components › 18</td><td><span class="code">src/styles/components.css</span></td><td>design + CSS</td></tr>
+      <tr><td>Article foot · tags · previous / next</td><td>Components › 19</td><td><span class="code">src/styles/components.css</span></td><td>design + CSS</td></tr>
+      <tr><td>Full-page state · draft banner</td><td>Components › 20</td><td><span class="code">src/styles/components.css</span></td><td>design + CSS</td></tr>
     </table>
   </section>
 </main>
