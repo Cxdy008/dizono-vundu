@@ -171,6 +171,25 @@ describe("posts and projects reads", () => {
   });
 });
 
+describe("translations over HTTP", () => {
+  test("reads accept ?lang and reject unknown languages", async () => {
+    fakes.projects.findAll.mockResolvedValue([]);
+    expect((await request("GET", "/projects?lang=pt")).status).toBe(200);
+    expect((await request("GET", "/projects?lang=fr")).status).toBe(422);
+  });
+
+  test("writing a translation needs a session", async () => {
+    const id = "0190a0a0-0000-7000-8000-000000000003";
+    const body = { title: "Título", summary: "Resumo", content: "Texto" };
+    expect((await request("PUT", `/posts/${id}/translations/pt`, { body })).status).toBe(401);
+    const cookie = await sessionCookie();
+    fakes.posts.findById.mockResolvedValue({ id, lang: "en" });
+    fakes.translations.upsertPost.mockResolvedValue([{ postId: id, lang: "pt", ...body }]);
+    expect((await request("PUT", `/posts/${id}/translations/pt`, { body, cookie })).status).toBe(200);
+    expect((await request("PUT", `/posts/${id}/translations/fr`, { body, cookie })).status).toBe(422);
+  });
+});
+
 describe("routing and errors", () => {
   test("routes only exist under /api, leaving the rest of the origin to the frontend", async () => {
     fakes.projects.findAll.mockResolvedValue([]);

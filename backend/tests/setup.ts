@@ -15,6 +15,7 @@ const repositories = {
   "../src/repositories/categoriesRepository": { categoriesRepository: fakes.categories },
   "../src/repositories/tagsRepository": { tagsRepository: fakes.tags },
   "../src/repositories/projectsRepository": { projectsRepository: fakes.projects },
+  "../src/repositories/translationsRepository": { translationsRepository: fakes.translations },
   "../src/repositories/usersRepository": { usersRepository: fakes.users },
   "../src/repositories/loginAttemptsRepository": { loginAttemptsRepository: fakes.loginAttempts },
 };

@@ -82,10 +82,10 @@ There was no prior brand (no logo, colours or fonts); everything below was propo
 - 2027-01-01 — Inner pages are one left-aligned reading column (680px) under a page head with the page's one display title, lined up with the home hero.
 - 2027-01-01 — The page frame fills at least the screen height: on short pages the content area stretches, so the graph band and footer always sit at the bottom (asked for by the owner).
 - 2027-01-01 — Bilingual content: each post and project has an original language and an optional translation (title, summary, text; description and write-up for projects). The site shows the page's language and, without a translation, the original with a quiet "only in English / só em português" note. Why: nothing is hidden from either audience, and only what's worth translating gets translated. Built in its own PR after the inner pages.
+- 2027-01-01 — Language note (guide 21) on detail pages and the existing language mark (06) in lists, shown only when the original comes back on a page in the other language; the original text carries `lang`. Why: the switch of language is announced, quietly, instead of surprising the reader.
 
 ## Open questions
 - A CV / résumé download, and in which languages?
 - Is there an "About" page? The home has no About block for now.
 - Admin area: same visual language as the public site, or a plainer utilitarian UI?
 - Desktop-first priority and the 390 px / 1280 px widths (assumed).
-- Language marks ("PT" on content in the other language) need a language field on posts and projects in the backend.

@@ -8,8 +8,6 @@ import { HOME_POSTS, HOME_PROJECTS } from "../content/site";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { localePath, useLang, useStrings } from "../i18n/language";
 
-const loadProjects = (signal: AbortSignal) => api.projects(signal).then((all) => all.slice(0, HOME_PROJECTS));
-const loadPosts = (signal: AbortSignal) => api.latestPosts(HOME_POSTS, signal);
 
 /**
  * Home (boards 1.1): hero, technology strip, featured projects and latest posts.
@@ -19,8 +17,8 @@ const loadPosts = (signal: AbortSignal) => api.latestPosts(HOME_POSTS, signal);
 export function HomePage() {
   const lang = useLang();
   const t = useStrings();
-  const projects = useResource(loadProjects);
-  const posts = useResource(loadPosts);
+  const projects = useResource((signal) => api.projects(lang, signal).then((all) => all.slice(0, HOME_PROJECTS)), [lang]);
+  const posts = useResource((signal) => api.latestPosts(HOME_POSTS, lang, signal), [lang]);
   useDocumentTitle(null, t.hero.pitch);
 
   return (

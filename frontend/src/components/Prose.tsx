@@ -10,7 +10,7 @@ import { useStrings } from "../i18n/language";
  * "Copied" for 2 s; images that fail to load are removed; links inside the site navigate
  * without a full reload.
  */
-export function Prose({ source }: { source: string }) {
+export function Prose({ source, lang }: { source: string; lang?: string }) {
   const t = useStrings();
   const navigate = useNavigate();
   const ref = useRef<HTMLDivElement>(null);
@@ -50,5 +50,5 @@ export function Prose({ source }: { source: string }) {
     }
   };
 
-  return <div className="prose" ref={ref} onClick={onClick} dangerouslySetInnerHTML={{ __html: html }} />;
+  return <div className="prose" lang={lang} ref={ref} onClick={onClick} dangerouslySetInnerHTML={{ __html: html }} />;
 }

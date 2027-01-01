@@ -414,3 +414,9 @@ kbd, .kbd {
 
 /* Inner pages end with room before the graph band (home sections bring their own padding). */
 main:has(> .page-head, > .full-state, > .draft-banner) { padding-bottom: var(--space-16); }
+
+/* 21 · Language note: content shown in its original language because there is no translation
+   into the page's. Quiet, muted, under the lede or above a write-up; the mark names the language. */
+.lang-note { display: flex; align-items: baseline; gap: var(--space-2); margin: var(--space-4) 0 0; color: var(--color-text-muted); font-size: var(--text-small); line-height: var(--leading-small); }
+.lang-note .lang-mark { margin-left: 0; vertical-align: 0; flex: none; }
+.prose-note { max-width: var(--width-reading); margin: 0 0 var(--space-6); }

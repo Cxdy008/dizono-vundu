@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } fro
 import { api } from "../api/client";
 import type { PostSummary, Project } from "../api/types";
 import { readToken } from "../hooks/motion";
+import { useLang } from "../i18n/language";
 import { CommandPalette } from "./CommandPalette";
 import { PaletteContext } from "./paletteContext";
 
@@ -22,6 +23,7 @@ export function PaletteProvider({ children }: { children: ReactNode }) {
   const [isOpen, setOpen] = useState(false);
   const [closing, setClosing] = useState(false);
   const closeTimer = useRef<number | undefined>(undefined);
+  const lang = useLang();
   const [content, setContent] = useState<PaletteContent>({ status: "idle" });
   const returnFocus = useRef<HTMLElement | null>(null);
   const isOpenRef = useRef(false);
@@ -32,11 +34,11 @@ export function PaletteProvider({ children }: { children: ReactNode }) {
     if (status.current === "loading") return;
     status.current = "loading";
     setContent({ status: "loading" });
-    Promise.all([api.projects(), api.latestPosts(50)]).then(
+    Promise.all([api.projects(lang), api.latestPosts(50, lang)]).then(
       ([projects, posts]) => { status.current = "ok"; setContent({ status: "ok", projects, posts }); },
       () => { status.current = "error"; setContent({ status: "error" }); },
     );
-  }, []);
+  }, [lang]);
 
   const open = useCallback((from?: HTMLElement) => {
     window.clearTimeout(closeTimer.current);

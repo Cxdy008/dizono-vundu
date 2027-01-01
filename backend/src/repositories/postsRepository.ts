@@ -1,13 +1,11 @@
 import { db } from "@/db/client";
 import { postTags, posts } from "@/db/schema";
 import { hasChanges } from "@/lib/hasChanges";
+import { readingMinutes } from "@/db/readingMinutes";
 import { and, asc, desc, eq, gt, inArray, lt, or, sql, type SQL } from "drizzle-orm";
 
 const withRelations = { category: true, tags: { with: { tag: true } } } as const;
 
-const WORDS_PER_MINUTE = 220;
-const readingMinutes = (content: typeof posts.content) =>
-  sql<number>`greatest(1, ceil(coalesce(array_length(regexp_split_to_array(trim(${content}), '\\s+'), 1), 0) / ${WORDS_PER_MINUTE}::numeric))::int`;
 
 export type PostFilters = {
   publishedOnly: boolean;
@@ -26,10 +24,10 @@ const filtersToWhere = ({ publishedOnly, categoryId, tagId }: PostFilters): SQL 
 export const postsRepository = {
   /**
    * The published posts just before (older) and after (newer) a given one, by
-   * `publishedAt` with the id breaking ties. Only title and slug: enough for links.
+   * `publishedAt` with the id breaking ties. Only what links need (plus id and lang, to swap in a translated title).
    */
   async findAdjacent({ id, publishedAt }: { id: string; publishedAt: Date }) {
-    const columns = { title: posts.title, slug: posts.slug };
+    const columns = { id: posts.id, lang: posts.lang, title: posts.title, slug: posts.slug };
     const [previous, next] = await Promise.all([
       db.select(columns).from(posts)
         .where(and(eq(posts.published, true), or(lt(posts.publishedAt, publishedAt), and(eq(posts.publishedAt, publishedAt), lt(posts.id, id)))))

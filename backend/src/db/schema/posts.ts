@@ -18,6 +18,8 @@ export const posts = pgTable("posts", {
   summary: text("summary").notNull(),
   content: text("content").notNull(),
   coverImage: text("cover_image"),
+  /** Original language ("en" | "pt"); translations live in the translations tables. */
+  lang: varchar("lang", { length: 2 }).default("en").notNull(),
   published: boolean("published").default(false).notNull(),
   publishedAt: timestamp("published_at"),
   createdAt: timestamp("created_at").defaultNow().notNull(),

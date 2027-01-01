@@ -26,7 +26,7 @@ export function WritingPage() {
   const page = Math.max(1, Number.parseInt(params.get("page") ?? "1", 10) || 1);
   useDocumentTitle(w.title, w.lede);
 
-  const posts = useResource((signal) => api.posts({ page, limit: PAGE_SIZE, category, tag }, signal), [page, category, tag]);
+  const posts = useResource((signal) => api.posts({ page, limit: PAGE_SIZE, category, tag, lang }, signal), [page, category, tag, lang]);
   const taxonomy = useResource(loadTaxonomy);
   const listRef = useRef<HTMLDivElement>(null);
   const base = localePath(lang, "/writing");

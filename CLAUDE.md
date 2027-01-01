@@ -9,7 +9,7 @@ Personal website / blog monorepo with two independent packages, each with its ow
 - `backend/` — REST API: Bun + Elysia + Drizzle ORM (PostgreSQL) + Zod.
 - `frontend/` — React 19 + Vite + TypeScript + React Router. The public site (home, projects, writing, and their detail pages) is implemented; there is no admin UI yet. Design brief in `DESIGN.md`, design system and screen boards in `frontend/design/`.
 
-The data model (users, categories, tags, posts, projects, post_tags) is documented as a Mermaid ER diagram in `docs/erm.md`; the auth design is in `docs/auth.md`. The repository is public: keep docs high-level and never commit secrets or account details. The frontend Dockerfile is still an empty placeholder.
+The data model (users, categories, tags, posts, projects, post_tags, post_translations, project_translations) is documented as a Mermaid ER diagram in `docs/erm.md`; the auth design is in `docs/auth.md`. The repository is public: keep docs high-level and never commit secrets or account details. The frontend Dockerfile is still an empty placeholder.
 
 ## Commands
 
@@ -91,6 +91,7 @@ Conventions:
 - Path alias `@/*` → `backend/src/*`.
 - Primary keys are UUIDv7 generated app-side (`$defaultFn(() => randomUUIDv7())` from `bun`); route `:id` params are validated with `z.uuid()`.
 - Drizzle `casing: "snake_case"` is set in both `drizzle.config.ts` and `db/client.ts` — keep them in sync.
+- Bilingual content: posts and projects have an original `lang` (`en` | `pt`) and optional rows in `post_translations` / `project_translations` (managed with `PUT`/`DELETE /api/<entity>/:id/translations/:lang`, listed with `GET …/translations`, all session-only). Public reads take `?lang=`; `services/localize.ts` swaps in the translation when it exists and sets `lang` to the language actually served (project detail also has `contentLang`, since a translation may leave the write-up out). A translation into the original language, or changing `lang` onto an existing translation, is a 409. The frontend always passes the page's language and shows a language mark / note when the original comes back.
 - Projects have an optional Markdown `content` write-up, left out of `GET /api/projects`. `GET /api/posts/:id/adjacent` returns the previous (older) and next (newer) published posts as `{ title, slug }` (404 for drafts).
 - Each entity has `GET /api/<entity>/slug/:slug` next to `/:id`. Sibling routes must use the same param name at the same position (`/api/posts/:id` and `/api/posts/:id/tags`); Elysia's router refuses to start otherwise.
 - Partial updates with no defined fields skip the DB update (`lib/hasChanges.ts`), because Drizzle throws on an empty `.set()`.

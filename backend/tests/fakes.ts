@@ -13,6 +13,7 @@ export const fakes = {
   categories: fakeRepo("findAll", "findById", "findBySlug", "hasPosts", "create", "update", "delete"),
   tags: fakeRepo("findAll", "findById", "findBySlug", "findByIds", "create", "update", "delete"),
   projects: fakeRepo("findAll", "findById", "findBySlug", "create", "update", "delete"),
+  translations: fakeRepo("postsIn", "findPost", "listForPost", "upsertPost", "deletePost", "projectsIn", "findProject", "listForProject", "upsertProject", "deleteProject"),
   users: fakeRepo("findByEmail", "findPublicById", "upsert"),
   loginAttempts: fakeRepo("retryAfterSeconds", "recordFailure", "clear", "purgeExpired"),
 };
@@ -59,6 +60,9 @@ export const resetFakes = () => {
   // List-returning lookups default to "nothing found", like the real ones.
   fakes.tags.findByIds.mockImplementation(async () => []);
   fakes.postTags.findByPostId.mockImplementation(async () => []);
+  for (const fn of ["postsIn", "projectsIn", "listForPost", "listForProject", "upsertPost", "upsertProject", "deletePost", "deleteProject"] as const) {
+    fakes.translations[fn].mockImplementation(async () => []);
+  }
   useInMemoryLoginAttempts();
   storedObjects.clear();
   fakeStorage.put.mockClear();

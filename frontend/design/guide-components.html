@@ -13,7 +13,7 @@
 <header>
 <span class="meta">cxdy.me / design system / components</span>
 <h1>Components</h1>
-<p class="lede">The pieces the pages need, in the order they use them: the home (01–12), then the inner pages (13–20). Agent nod: option A (caret and prompt trigger) with B's trace rail and status line, picked 2027-01-01. States follow the <a class="link" href="guide-foundations.html">interaction rules</a>; CSS: <span class="code">src/styles/components.css</span>. Approved 2027-01-01.</p>
+<p class="lede">The pieces the pages need, in the order they use them: the home (01–12), then the inner pages (13–21). Agent nod: option A (caret and prompt trigger) with B's trace rail and status line, picked 2027-01-01. States follow the <a class="link" href="guide-foundations.html">interaction rules</a>; CSS: <span class="code">src/styles/components.css</span>. Approved 2027-01-01.</p>
 </header>
 <!-- 1 · Wordmark -->
 <section class="component">
@@ -332,6 +332,28 @@
 </div>
 <div>
 <div class="example"><span class="meta">not found</span><div class="full-state"><h1 class="full-state__title">This post isn't here.</h1><p class="full-state__body">It may have been renamed or taken down. The rest of the writing is still there.</p><div class="full-state__actions"><a class="link" href="#">See all posts</a></div></div></div><div class="example"><span class="meta">couldn't load</span><div class="full-state"><h1 class="full-state__title">Couldn't load this post.</h1><p class="full-state__body">Check your connection and try again.</p><div class="full-state__actions"><button class="btn-secondary">Try again</button><a class="link" href="#">See all posts</a></div></div></div><div class="example"><span class="meta">draft preview</span><p class="draft-banner" role="note"><strong>Draft</strong> — only you can see this. It isn't listed anywhere until it's published.</p></div>
+</div>
+</section>
+<!-- 21 · Language note -->
+<section class="component" id="lang-note">
+<div class="legend">
+<span class="meta">21</span><h2>Language note</h2>
+<p>Each post and project has an original language and may have a translation. When the page's language has no translation, the original is shown with this note, so a reader isn't surprised by the switch. It sits under the lede (or above a project's write-up, when only the write-up is untranslated), in muted small text, led by the same language mark the lists use. The content below it carries <span class="code">lang</span> for screen readers and browser translation. Not interactive: no states beyond normal.</p>
+</div>
+<div>
+<div class="example"><span class="meta">post, pt page, English original</span>
+<header class="page-head" style="margin:0"><span class="page-head__meta meta">29 nov 2026 · 9 min de leitura · Backend</span><h1 class="page-head__title" lang="en">Fitting a Postgres API into 10 ms of CPU on Cloudflare Workers</h1><p class="page-head__lede" lang="en">What profiling a Bun + Drizzle API on Cloudflare Workers showed, and the one change that removed the biggest cost.</p><p class="lang-note"><span class="lang-mark">EN</span>Este post só está em inglês.</p></header>
+</div>
+<div class="example"><span class="meta">post, en page, Portuguese original</span>
+<p class="lang-note" style="margin:0"><span class="lang-mark">PT</span>This post is only in Portuguese.</p>
+</div>
+<div class="example"><span class="meta">project, pt page: description translated, write-up only in English</span>
+<p class="lang-note prose-note" style="margin-top:0"><span class="lang-mark">EN</span>O texto sobre este projeto só está em inglês.</p>
+<div class="prose" lang="en"><p>I wanted one place to show what I build, and to keep it cheap enough to leave running.</p></div>
+</div>
+<div class="example"><span class="meta">list entry (existing mark, 06)</span>
+<ul class="trace trace--posts"><li><article class="entry"><span class="entry__meta meta">14 nov 2026 · 6 min read</span><h3 class="entry__title"><a class="entry__link" href="#" lang="pt">Porque deixei de usar ORMs em projetos pequenos — e porque voltei</a><span class="lang-mark" title="Only in Portuguese">PT</span></h3><p class="entry__text" lang="pt">Três projetos com SQL puro, um com Drizzle, e o que cada um me custou em manutenção.</p></article></li></ul>
+</div>
 </div>
 </section>
 </main>
