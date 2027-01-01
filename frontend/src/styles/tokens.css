@@ -53,6 +53,8 @@
   --color-danger-action: #a33a2a; --color-danger-action-hover: #8c3022;
 
   --color-overlay: #1c1b1866;
+  --color-backdrop: #fbfaf7b3;       /* frosted paper behind the command palette */
+  --blur-backdrop: 8px;
 
   /* ── Shadows: floating pieces only, two strengths ──────────────── */
   --shadow: 0 1px 2px #1c1b1814, 0 4px 12px #1c1b1814;
@@ -90,6 +92,7 @@
   --width-page: 1080px;     /* outer frame */
   --width-reading: 680px;   /* article column ≈ 70 characters at 18px */
   --width-palette: 560px;   /* command palette */
+  --width-aside: 200px;     /* section label column beside a list (home sections) */
   --gutter: 24px;           /* page side padding, desktop */
 
   /* ── Motion: minimal. Colour/opacity only; opening slower than closing ── */
@@ -97,6 +100,9 @@
   --duration-fast: 180ms;   /* palette / menu open */
   --duration-close: 120ms;
   --ease: cubic-bezier(0.2, 0, 0, 1);
+  /* The two exceptions to minimal motion (DESIGN.md): the technology strip and the graph band. */
+  --marquee-speed: 24;      /* px per second; unitless, read by the strip's script */
+  --duration-draw: 1200ms;  /* the graph band drawing itself in */
 }
 
 @media (max-width: 640px) {
@@ -108,6 +114,10 @@
   }
 }
 
+@media (prefers-reduced-transparency: reduce) {
+  :root { --color-backdrop: #ebe8e1f2; --blur-backdrop: 0px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  :root { --duration-quick: 0ms; --duration-fast: 0ms; --duration-close: 0ms; }
+  :root { --duration-quick: 0ms; --duration-fast: 0ms; --duration-close: 0ms; --marquee-speed: 0; --duration-draw: 0ms; }
 }

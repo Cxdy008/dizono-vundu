@@ -30,7 +30,7 @@ There was no prior brand (no logo, colours or fonts); everything below was propo
 - Type (approved): **Instrument Sans** for reading and UI; **JetBrains Mono** only for metadata and code. Both self-hosted (OFL); no Geist.
 - Shape: small radii (2/4/6 px); shadows only on floating pieces.
 - Wordmark: a simple type treatment of "cxdy" (assumed). No logo.
-- Design system source: `frontend/src/styles/tokens.css` (tokens) and `frontend/design/` (guide: `guide-foundations.html`, component index in `index.html`).
+- Design system source: `frontend/src/styles/tokens.css` (tokens), `frontend/src/styles/components.css` (components) and `frontend/design/` (guide: `guide-foundations.html`, `guide-components.html`; screen boards `1.1-home-*.html`; index in `index.html`). View the guide through a local server from `frontend/` (e.g. `python3 -m http.server 4173`): a sandboxed browser opening the file directly can't load the CSS and fonts beside it.
 
 ## References
 - **augustogalego.com** (Next.js, Tailwind, shadcn/ui; Geist Sans and Geist Mono; neutral palette, light only)
@@ -41,7 +41,8 @@ There was no prior brand (no logo, colours or fonts); everything below was propo
 - Light theme only.
 - Phone (390 px) to desktop (1280 px+), with a readable article column for long posts (assumed).
 - WCAG AA contrast and visible keyboard focus (assumed).
-- Motion: minimal. Small colour and opacity changes only; no entrance animations, parallax or heavy transitions.
+- Motion: minimal. Small colour and opacity changes only; no entrance animations, parallax or heavy transitions. Two exceptions on the home page, asked for by the owner: the technology strip (slow, pauses on hover or focus, still under reduced motion) and the graph band before the footer (draws in once, then reacts to the pointer; already drawn under reduced motion).
+- Colour: full brand colour only at the centre of the technology strip; everywhere else the accent stays in small details.
 - Command palette: ⌘K / Ctrl+K opens a text command box to navigate and search the site (pages, posts, projects, language). It must be fully keyboard-operable, with an equivalent visible way in for touch and for people who don't know the shortcut.
 - One outline icon set (assumed).
 - The frontend is React 19 with Vite, served from the same Cloudflare Worker as the API (same origin, under `/api`).
@@ -57,16 +58,23 @@ There was no prior brand (no logo, colours or fonts); everything below was propo
 - 2026-11-29 — A subtle nod to AI agents, plus a ⌘K command palette — the portfolio should show the agentic era without making it the theme.
 - 2026-11-29 — Hero is text only; contact is the personal email plus LinkedIn — no photo for now, no form to build or moderate.
 - 2026-11-29 — Foundations approved (tokens, type, space, radius, shadow, motion, interaction rules, writing) — a sober, technical base distinct from the default shadcn look; the guide lives in HTML in the repo so design and code share one token file.
+- 2027-01-01 — Home content: header (wordmark, Projects, Writing, EN/PT, ⌘K), text hero with a GitHub link, a technology strip, up to 4 featured projects, the 3 latest posts, footer with email, LinkedIn and GitHub — who he is and what he built first, the blog as proof.
+- 2027-01-01 — Agent nod: a static green caret after the wordmark and a ⌘K trigger written as a prompt (“› Jump to…”), plus a trace rail on project and post lists and a status line above the name — picked from three options (cursor, trace, session); quiet enough for a recruiter's first read, noticeable to a developer. The caret never blinks (minimal motion).
+- 2027-01-01 — Status line text is fixed in the frontend's content (EN and PT), changed by commit; it is hidden when there is nothing true to say — no backend field needed, and a stale claim is worse than none.
+- 2027-01-01 — With no published posts, the home hides the writing section — a recruiter never sees an empty block.
+- 2027-01-01 — The public site never shows drafts, even with a session — the home shows what any visitor sees; drafts stay in the admin area. Needs the frontend to request published posts only (or a backend flag).
+- 2027-01-01 — Project entries on the home are text only (no images) — sober, fast, and avoids the template card grid; images belong on the project page.
+- 2027-01-01 — A section that fails to load says so in place with “Try again”; the rest of the page keeps working — one failing request shouldn't blank the page.
+- 2027-01-01 — Home components approved (wordmark, nav link, language switch, command trigger, status line, trace list and entries, skeleton, secondary button and inline error, page frame); new token `width-aside` (200px).
+- 2027-01-01 — Technology strip before the projects: logos only (TypeScript, Python, Kotlin, Node.js, Bun, React, PostgreSQL, Docker, Git, Linux, Java, Go, NumPy, pandas), the projects' own full-colour marks from Devicon (MIT) — Simple Icons was tried and dropped because it flattens multi-colour logos like NumPy and Python into one colour; sliding slowly, each logo is greyscale at the edges and gains its real colours towards the centre — inspired by the customer strip on thinkingmachines.ai/tinker, with the colour shift as its own twist.
+- 2027-01-01 — The technology strip has no rules above or below (48px of space instead), and the projects section after it drops its top rule — it reads as part of the hero rather than a separate band.
+- 2027-01-01 — Graph band before the footer: nodes and links that draw in like an agent's run and light the node nearest the pointer — inspired by the TinkerToy pattern on the same page, redrawn as a graph to fit the agent nod.
+- 2027-01-01 — Command palette: a dialog near the top centre, like Spotlight, over the page blurred under translucent paper (tokens `color-backdrop`, `blur-backdrop`; solid when reduced transparency is asked for); fade only. It searches project and post titles and technologies in the browser (the API has no search), and jumps to pages, contact links and the other language — the page stays visible behind, so it's clear where you are.
 
 ## Open questions
 - Bilingual: how are languages addressed (e.g. `/en/...` and `/pt/...`, or a switcher)? Does each post or project carry a language, or translations of each other? This needs backend changes: posts and projects have no language field today.
 - A CV / résumé download, and in which languages?
-- Is there an "About" page, or does the home page carry it?
-- Which links go in the hero (GitHub, LinkedIn, others)?
+- Is there an "About" page? The home has no About block for now.
 - Admin area: same visual language as the public site, or a plainer utilitarian UI?
 - Desktop-first priority and the 390 px / 1280 px widths (assumed).
-- What form the agent nod takes is still open, to be explored as options when designing. Ideas, none decided:
-  - a status or "thinking" cue;
-  - a cursor or prompt mark next to the wordmark;
-  - trace-style lines on metadata;
-  - the palette styled like an agent prompt.
+- Language marks ("PT" on content in the other language) need a language field on posts and projects in the backend.

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>cxdy.me · Components</title>
+<link href="guide.css" rel="stylesheet"/>
+<link href="../src/styles/components.css" rel="stylesheet"/>
+</head>
+<body>
+<main class="guide">
+<header>
+<span class="meta">cxdy.me / design system / components</span>
+<h1>Components</h1>
+<p class="lede">The pieces the home page needs, in the order it uses them. Agent nod: option A (caret and prompt trigger) with B's trace rail and status line, picked 2027-01-01. States follow the <a class="link" href="guide-foundations.html">interaction rules</a>; CSS: <span class="code">src/styles/components.css</span>. Approved 2027-01-01.</p>
+</header>
+<!-- 1 · Wordmark -->
+<section class="component">
+<div class="legend">
+<span class="meta">01</span><h2>Wordmark</h2>
+<p>“cxdy” in the sans, semibold, followed by a green caret: the quiet agent nod, on every page. The caret never blinks, because the brief asks for minimal motion and a blinking mark pulls the eye from the content. It links home.</p>
+</div>
+<div>
+<div class="example"><span class="meta">example</span><a class="wordmark" href="#">cxdy</a></div>
+<div class="matrix"><div class="matrix-row"><span class="meta matrix-variant">link</span><div class="states"><div><span class="meta">normal</span><a class="wordmark">cxdy</a></div><div><span class="meta">hover</span><a class="wordmark is-hover">cxdy</a></div><div><span class="meta">pressed</span><span class="na">— as hover</span></div><div><span class="meta">focus</span><a class="wordmark is-focus">cxdy</a></div><div><span class="meta">disabled</span><span class="na">— n/a, always available</span></div><div><span class="meta">loading</span><span class="na">— n/a</span></div><div><span class="meta">selected</span><span class="na">— n/a, home shows no “current” mark</span></div></div></div></div>
+</div>
+</section>
+<!-- 2 · Nav link -->
+<section class="component">
+<div class="legend">
+<span class="meta">02</span><h2>Nav link</h2>
+<p>Header links to Projects and Writing, muted until hovered. The current section is selected: the selected tint plus a 2px line. The foundations put that line on the left for stacked rows; in a horizontal nav it sits underneath, the same marker on the edge that faces the content.</p>
+</div>
+<div>
+<div class="example"><span class="meta">example</span><nav class="site-header__nav" style="margin:0"><a class="nav-link" href="#">Projects</a><a aria-current="page" class="nav-link" href="#">Writing</a></nav></div>
+<div class="matrix"><div class="matrix-row"><span class="meta matrix-variant">nav link</span><div class="states"><div><span class="meta">normal</span><span><a class="nav-link">Projects</a></span></div><div><span class="meta">hover</span><span><a class="nav-link is-hover">Projects</a></span></div><div><span class="meta">pressed</span><span><a class="nav-link is-pressed">Projects</a></span></div><div><span class="meta">focus</span><span><a class="nav-link is-focus">Projects</a></span></div><div><span class="meta">disabled</span><span class="na">— n/a</span></div><div><span class="meta">loading</span><span class="na">— n/a</span></div><div><span class="meta">selected</span><span><a class="nav-link is-selected">Projects</a></span></div></div></div></div>
+</div>
+</section>
+<!-- 3 · Language switch -->
+<section class="component">
+<div class="legend">
+<span class="meta">03</span><h2>Language switch</h2>
+<p>EN / PT in mono. Each is a link to the same page in the other language, so the choice lives in the URL and can be shared. The current language is selected; hover is softer, so the two never look both chosen.</p>
+</div>
+<div>
+<div class="example"><span class="meta">example</span><div aria-label="Language" class="lang-switch"><a aria-current="true" href="#">EN</a><a href="#">PT</a></div></div>
+<div class="matrix"><div class="matrix-row"><span class="meta matrix-variant">option</span><div class="states"><div><span class="meta">normal</span><span class="lang-switch"><a>PT</a></span></div><div><span class="meta">hover</span><span class="lang-switch"><a class="is-hover">PT</a></span></div><div><span class="meta">pressed</span><span class="lang-switch"><a class="is-pressed">PT</a></span></div><div><span class="meta">focus</span><span class="lang-switch"><a class="is-focus">PT</a></span></div><div><span class="meta">disabled</span><span class="na">— n/a, both languages always exist</span></div><div><span class="meta">loading</span><span class="na">— n/a</span></div><div><span class="meta">selected</span><span class="lang-switch"><a class="is-selected">EN</a></span></div></div></div></div>
+</div>
+</section>
+<!-- 4 · Command trigger -->
+<section class="component">
+<div class="legend">
+<span class="meta">04</span><h2>Command trigger</h2>
+<p>The visible way into the ⌘K palette, written as a prompt: a green “›”, “Jump to…” and the shortcut. It is a button (arrow cursor), bordered, so hover only darkens the border. On phones the shortcut hint is hidden and the trigger replaces the nav links. “Selected” is the palette being open.</p>
+</div>
+<div>
+<div class="example"><span class="meta">example</span><button aria-haspopup="dialog" class="cmd-trigger"><span aria-hidden="true" class="cmd-trigger__prompt">›</span>Jump to…<kbd>⌘K</kbd></button></div>
+<div class="matrix"><div class="matrix-row"><span class="meta matrix-variant">desktop</span><div class="states"><div><span class="meta">normal</span><span><button class="cmd-trigger"><span class="cmd-trigger__prompt">›</span>Jump to…<kbd>⌘K</kbd></button></span></div><div><span class="meta">hover</span><span><button class="cmd-trigger is-hover"><span class="cmd-trigger__prompt">›</span>Jump to…<kbd>⌘K</kbd></button></span></div><div><span class="meta">pressed</span><span><button class="cmd-trigger is-pressed"><span class="cmd-trigger__prompt">›</span>Jump to…<kbd>⌘K</kbd></button></span></div><div><span class="meta">focus</span><span><button class="cmd-trigger is-focus"><span class="cmd-trigger__prompt">›</span>Jump to…<kbd>⌘K</kbd></button></span></div><div><span class="meta">disabled</span><span class="na">— n/a, the palette works offline too</span></div><div><span class="meta">loading</span><span class="na">— n/a, opens at once</span></div><div><span class="meta">selected</span><span><button class="cmd-trigger is-selected"><span class="cmd-trigger__prompt">›</span>Jump to…<kbd>⌘K</kbd></button></span></div></div></div><div class="matrix-row"><span class="meta matrix-variant">phone</span><div class="states"><div><span class="meta">normal</span><span><button class="cmd-trigger"><span class="cmd-trigger__prompt">›</span>Jump to…</button></span></div><div><span class="meta">hover</span><span><span class="na">— no hover on touch</span></span></div><div><span class="meta">pressed</span><span><button class="cmd-trigger is-pressed"><span class="cmd-trigger__prompt">›</span>Jump to…</button></span></div><div><span class="meta">focus</span><span class="na">— as desktop</span></div><div><span class="meta">disabled</span><span class="na">— n/a</span></div><div><span class="meta">loading</span><span class="na">— n/a</span></div><div><span class="meta">selected</span><span><button class="cmd-trigger is-selected"><span class="cmd-trigger__prompt">›</span>Jump to…</button></span></div></div></div></div>
+<p class="lede" style="margin-top:var(--space-4)">The palette itself is the next component; it is not on the home page's list.</p>
+</div>
+</section>
+<!-- 5 · Status line -->
+<section class="component">
+<div class="legend">
+<span class="meta">05</span><h2>Status line</h2>
+<p>One line of mono above the name saying what I am doing now, with a dot. It is information, not a control, so it has data states. It goes stale if nobody updates it, so when there is nothing true to say it is hidden, never left with an old claim.</p>
+</div>
+<div>
+<div class="data-states">
+<div class="example"><span class="meta">active</span><span class="status meta">building cxdy.me · front end in progress</span></div>
+<div class="example"><span class="meta">idle</span><span class="status status--idle meta">between projects · open to work</span></div>
+<div class="example"><span class="meta">none</span><span class="na">— the line is not rendered; the hero starts at the name</span></div>
+<div class="example"><span class="meta">long text</span><span class="status meta">migrating the blog API from Postgres on Neon to D1 and R2 · notes in progress</span></div>
+</div>
+</div>
+</section>
+<!-- 6 · Trace list and entries -->
+<section class="component">
+<div class="legend">
+<span class="meta">06</span><h2>Trace list · entry</h2>
+<p>Projects and posts sit on a thin rail, like the steps of an agent's run. The newest mark is green; the rest are hollow. Each entry's title is its link and covers the whole row, so the row highlights as one piece; GitHub and Live are separate links on top, never links inside a link.</p>
+<p>Descriptions stop at 3 lines. Technologies are plain mono text, not chips. Content in the other language gets a small language mark.</p>
+</div>
+<div>
+<div class="example"><span class="meta">project entries</span>
+<ul class="trace">
+<li><article class="entry">
+<h3 class="entry__title"><a class="entry__link" href="#">cxdy.me — portfolio and technical blog</a></h3>
+<p class="entry__text">The site you're on. A Bun + Elysia API on Cloudflare Workers, Postgres on Neon through Hyperdrive, and a React front end. Single-admin auth, rate-limited login, image uploads with edge caching.</p>
+<div class="entry__foot"><ul class="tech meta"><li>TypeScript</li><li>Bun</li><li>Elysia</li><li>Drizzle</li><li>PostgreSQL</li><li>Cloudflare Workers</li><li>React</li></ul>
+<span class="entry__actions"><a class="link" href="#">GitHub</a><a class="link" href="#">Live ↗</a></span></div>
+</article></li>
+<li><article class="entry">
+<h3 class="entry__title"><a class="entry__link" href="#">Registo de despesas partilhadas para colegas de casa e grupos de viagem</a><span class="lang-mark" title="Written in Portuguese">PT</span></h3>
+<p class="entry__text">Aplicação Android para dividir despesas em grupo: cada pessoa regista o que pagou, a app calcula quem deve a quem com o menor número de transferências e envia um lembrete mensal. Funciona offline e sincroniza quando volta a haver rede, resolvendo conflitos por registo e não por ficheiro inteiro.</p>
+<div class="entry__foot"><ul class="tech meta"><li>Kotlin</li><li>Jetpack Compose</li><li>Room</li><li>Ktor</li><li>PostgreSQL</li><li>Docker</li><li>GitHub Actions</li><li>Firebase</li></ul>
+<span class="entry__actions"><a class="link" href="#">GitHub</a></span></div>
+</article></li>
+</ul>
+</div>
+<div class="example"><span class="meta">post entries</span>
+<ul class="trace trace--posts">
+<li><article class="entry"><span class="entry__meta meta">29 nov 2026 · 9 min read</span>
+<h3 class="entry__title"><a class="entry__link" href="#">Fitting a Postgres API into 10 ms of CPU on Cloudflare Workers</a></h3>
+<p class="entry__text">Profiling showed the ORM rebuilding its schema map on every request. What I changed, what I measured, and what is still over budget.</p></article></li>
+<li><article class="entry"><span class="entry__meta meta">14 nov 2026 · 6 min read</span>
+<h3 class="entry__title"><a class="entry__link" href="#">Porque deixei de usar ORMs em projetos pequenos — e porque voltei</a><span class="lang-mark" title="Written in Portuguese">PT</span></h3>
+<p class="entry__text">Três projetos com SQL puro, um com Drizzle, e o que cada um me custou em manutenção.</p></article></li>
+</ul>
+</div>
+<div class="matrix"><div class="matrix-row"><span class="meta matrix-variant">entry</span><div class="states"><div><span class="meta">normal</span><article class="entry"><h3 class="entry__title">pgwatch-lite</h3><p class="entry__text">A tiny Postgres health page.</p></article></div><div><span class="meta">hover</span><article class="entry is-hover"><h3 class="entry__title">pgwatch-lite</h3><p class="entry__text">A tiny Postgres health page.</p></article></div><div><span class="meta">pressed</span><article class="entry is-pressed"><h3 class="entry__title">pgwatch-lite</h3><p class="entry__text">A tiny Postgres health page.</p></article></div><div><span class="meta">focus</span><article class="entry is-focus"><h3 class="entry__title">pgwatch-lite</h3><p class="entry__text">A tiny Postgres health page.</p></article></div></div></div></div>
+<p class="lede" style="margin-top:var(--space-3)">Disabled: n/a, an entry either exists or isn't listed. Selected: n/a, the list navigates away. Loading: the skeleton below.</p>
+</div>
+</section>
+<!-- 7 · Skeleton -->
+<section class="component">
+<div class="legend">
+<span class="meta">07</span><h2>Skeleton</h2>
+<p>While a list loads, static grey blocks sit in the final layout, on the same rail, so nothing jumps when the content arrives. No shimmer: motion stays minimal. The list is marked <span class="code">aria-busy</span> for screen readers.</p>
+</div>
+<div>
+<div class="example"><span class="meta">loading · project entries</span>
+<ul aria-busy="true" class="trace">
+<li class="is-loading"><div class="entry"><span class="skeleton skeleton--title"></span><span class="skeleton skeleton--line"></span><span class="skeleton skeleton--line" style="width:80%"></span><span class="skeleton skeleton--meta"></span></div></li>
+<li class="is-loading"><div class="entry"><span class="skeleton skeleton--title" style="width:45%"></span><span class="skeleton skeleton--line"></span><span class="skeleton skeleton--line" style="width:65%"></span><span class="skeleton skeleton--meta"></span></div></li>
+</ul>
+</div>
+</div>
+</section>
+<!-- 8 · Secondary button and inline error -->
+<section class="component">
+<div class="legend">
+<span class="meta">08</span><h2>Inline error · secondary button</h2>
+<p>When one section can't load, the error sits in that section only; the rest of the page keeps working. It says what failed and offers “Try again”, a bordered secondary button. The primary (near-black) button stays free for the one main action of a screen.</p>
+</div>
+<div>
+<div class="example"><span class="meta">couldn't load</span>
+<div class="inline-error" role="alert"><p class="inline-error__text">Couldn't load the projects. Check your connection and try again.</p><button class="btn-secondary">Try again</button></div>
+</div>
+<div class="matrix"><div class="matrix-row"><span class="meta matrix-variant">secondary</span><div class="states"><div><span class="meta">normal</span><span><button class="btn-secondary">Try again</button></span></div><div><span class="meta">hover</span><span><button class="btn-secondary is-hover">Try again</button></span></div><div><span class="meta">pressed</span><span><button class="btn-secondary is-pressed">Try again</button></span></div><div><span class="meta">focus</span><span><button class="btn-secondary is-focus">Try again</button></span></div><div><span class="meta">disabled</span><span><button class="btn-secondary is-disabled">Try again</button></span></div><div><span class="meta">loading</span><span><button class="btn-secondary is-loading">Try again</button></span></div><div><span class="meta">selected</span><span class="na">— n/a</span></div></div></div></div>
+</div>
+</section>
+<!-- 9 · Header, hero, section, footer -->
+<section class="component">
+<div class="legend">
+<span class="meta">09</span><h2>Page frame</h2>
+<p>Header, hero, section and footer hold the pieces above; they aren't interactive themselves. A section has a label column (<span class="code">width-aside</span>, new) with an “All …” link, and its list beside it; on phones they stack.</p>
+</div>
+<div>
+<div class="example"><span class="meta">header</span>
+<header class="site-header"><a class="wordmark" href="#">cxdy</a><nav class="site-header__nav"><a class="nav-link" href="#">Projects</a><a class="nav-link" href="#">Writing</a></nav><div class="lang-switch"><a aria-current="true" href="#">EN</a><a href="#">PT</a></div><button class="cmd-trigger"><span class="cmd-trigger__prompt">›</span>Jump to…<kbd>⌘K</kbd></button></header>
+</div>
+<div class="example"><span class="meta">section label</span>
+<div><h2 class="section__title">Selected projects</h2><a class="link link--meta section__more" href="#">all projects →</a></div>
+</div>
+<div class="example"><span class="meta">footer</span>
+<footer class="site-footer" style="border:0;padding:0"><span class="meta">© 2026 Dizono Vundu</span><div class="site-footer__links"><a class="link" href="#">Email</a><a class="link" href="#">LinkedIn ↗</a><a class="link" href="#">GitHub ↗</a></div></footer>
+</div>
+</div>
+</section>
+
+  <!-- 10 · Command palette -->
+  <section class="component" id="palette">
+    <div class="legend">
+      <span class="meta">10</span><h2>Command palette</h2>
+      <p>Opens from the command trigger or ⌘K / Ctrl+K, near the top centre like Spotlight, over a frosted backdrop: the page stays visible but blurred, so it's clear where you are. It searches the titles and technologies of projects and posts, and jumps to pages, contact links and the other language.</p>
+      <p>The input keeps focus; ↑↓ move the selection, ↵ opens, esc or a click outside closes. Hover is a soft tint and never moves the selection, so hover and selected never look alike. It opens with a 180 ms fade and closes faster; no movement. With reduced transparency the backdrop is solid.</p>
+      <p>On phones it fills the width at the top, with a Cancel button instead of the keyboard hints.</p>
+    </div>
+    <div>
+      <div class="example" style="padding:0;overflow:hidden"><span class="meta" style="display:block;padding:var(--space-3) var(--space-4) 0">empty query — suggestions</span><div class="palette-backdrop is-static"><div class="palette" role="dialog" aria-modal="true" aria-label="Search and jump"><div class="palette__input"><span class="palette__prompt" aria-hidden="true">›</span><input type="text" aria-label="Search the site" placeholder="Search projects, posts and pages…" value=""><kbd>esc</kbd><button class="palette__close">Cancel</button></div><div class="palette__body"><div class="palette__group meta">Go to</div><ul class="palette__list" role="listbox"><li class="palette__item is-selected" role="option" aria-selected="true"><span class="palette__item-label">Projects</span><span class="meta">page</span></li><li class="palette__item" role="option"><span class="palette__item-label">Writing</span><span class="meta">page</span></li><li class="palette__item" role="option"><span class="palette__item-label">Home</span><span class="meta">page</span></li></ul><div class="palette__group meta">Contact</div><ul class="palette__list" role="listbox"><li class="palette__item" role="option"><span class="palette__item-label">Email</span><span class="meta">mail</span></li><li class="palette__item" role="option"><span class="palette__item-label">LinkedIn</span><span class="meta">↗ link</span></li><li class="palette__item" role="option"><span class="palette__item-label">GitHub</span><span class="meta">↗ link</span></li></ul><div class="palette__group meta">Language</div><ul class="palette__list" role="listbox"><li class="palette__item" role="option"><span class="palette__item-label">Ler em português</span><span class="meta">PT</span></li></ul></div><div class="palette__foot meta"><span>↑↓ move</span><span>↵ open</span><span>esc close</span></div></div></div></div>
+      <div class="example" style="padding:0;overflow:hidden"><span class="meta" style="display:block;padding:var(--space-3) var(--space-4) 0">results — grouped, matches marked</span><div class="palette-backdrop is-static"><div class="palette" role="dialog" aria-modal="true" aria-label="Search and jump"><div class="palette__input"><span class="palette__prompt" aria-hidden="true">›</span><input type="text" aria-label="Search the site" placeholder="Search projects, posts and pages…" value="postgres"><kbd>esc</kbd><button class="palette__close">Cancel</button></div><div class="palette__body"><div class="palette__group meta">Projects</div><ul class="palette__list" role="listbox"><li class="palette__item is-selected" role="option" aria-selected="true"><span class="palette__item-label">pgwatch-lite</span><span class="meta">project · <mark>Postgres</mark>QL</span></li><li class="palette__item" role="option"><span class="palette__item-label">cxdy.me — portfolio and technical blog</span><span class="meta">project · <mark>Postgres</mark>QL</span></li></ul><div class="palette__group meta">Writing</div><ul class="palette__list" role="listbox"><li class="palette__item" role="option"><span class="palette__item-label">Fitting a <mark>Postgres</mark> API into 10 ms of CPU on Cloudflare Workers</span><span class="meta">post · 29 nov 2026</span></li></ul></div><div class="palette__foot meta"><span>↑↓ move</span><span>↵ open</span><span>esc close</span></div></div></div></div>
+      <div class="example" style="padding:0;overflow:hidden"><span class="meta" style="display:block;padding:var(--space-3) var(--space-4) 0">no results — says so and offers a way on</span><div class="palette-backdrop is-static"><div class="palette" role="dialog" aria-modal="true" aria-label="Search and jump"><div class="palette__input"><span class="palette__prompt" aria-hidden="true">›</span><input type="text" aria-label="Search the site" placeholder="Search projects, posts and pages…" value="kubernetes"><kbd>esc</kbd><button class="palette__close">Cancel</button></div><div class="palette__body"><div class="palette__empty"><p>No results for “kubernetes”.</p><p class="hint">Try a technology, like “postgres”, or go to all posts.</p></div><div class="palette__group meta">Go to</div><ul class="palette__list" role="listbox"><li class="palette__item is-selected" role="option" aria-selected="true"><span class="palette__item-label">Writing</span><span class="meta">page</span></li><li class="palette__item" role="option"><span class="palette__item-label">Projects</span><span class="meta">page</span></li></ul></div><div class="palette__foot meta"><span>↑↓ move</span><span>↵ open</span><span>esc close</span></div></div></div></div>
+      <div class="example" style="padding:0;overflow:hidden"><span class="meta" style="display:block;padding:var(--space-3) var(--space-4) 0">loading — pages answer at once; projects and posts load on first open</span><div class="palette-backdrop is-static"><div class="palette" role="dialog" aria-modal="true" aria-label="Search and jump"><div class="palette__input"><span class="palette__prompt" aria-hidden="true">›</span><input type="text" aria-label="Search the site" placeholder="Search projects, posts and pages…" value="post"><kbd>esc</kbd><button class="palette__close">Cancel</button></div><div class="palette__body"><div class="palette__group meta">Go to</div><ul class="palette__list" role="listbox"><li class="palette__item is-selected" role="option" aria-selected="true"><span class="palette__item-label">Projects</span><span class="meta">page</span></li><li class="palette__item" role="option"><span class="palette__item-label">Writing</span><span class="meta">page</span></li></ul><div class="palette__group meta">Projects and posts</div><div class="palette__skeleton" aria-busy="true"><span class="skeleton" style="width:70%"></span><span class="skeleton" style="width:55%"></span><span class="skeleton" style="width:62%"></span></div></div><div class="palette__foot meta"><span>↑↓ move</span><span>↵ open</span><span>esc close</span></div></div></div></div>
+      <div class="example" style="padding:0;overflow:hidden"><span class="meta" style="display:block;padding:var(--space-3) var(--space-4) 0">couldn't load — pages still work</span><div class="palette-backdrop is-static"><div class="palette" role="dialog" aria-modal="true" aria-label="Search and jump"><div class="palette__input"><span class="palette__prompt" aria-hidden="true">›</span><input type="text" aria-label="Search the site" placeholder="Search projects, posts and pages…" value="post"><kbd>esc</kbd><button class="palette__close">Cancel</button></div><div class="palette__body"><div class="palette__group meta">Go to</div><ul class="palette__list" role="listbox"><li class="palette__item is-selected" role="option" aria-selected="true"><span class="palette__item-label">Projects</span><span class="meta">page</span></li><li class="palette__item" role="option"><span class="palette__item-label">Writing</span><span class="meta">page</span></li></ul><div class="palette__group meta">Projects and posts</div><div class="palette__notice" role="alert"><span>Couldn't load projects and posts. Pages still work.</span><button class="btn-secondary">Try again</button></div></div><div class="palette__foot meta"><span>↑↓ move</span><span>↵ open</span><span>esc close</span></div></div></div></div>
+      <div class="matrix"><div class="matrix-row"><span class="meta matrix-variant">item</span><div class="states">
+        <div><span class="meta">normal</span><div class="palette" style="width:100%"><div class="palette__body" style="padding:var(--space-1)"><ul class="palette__list"><li class="palette__item "><span class="palette__item-label">pgwatch-lite</span><span class="meta">project</span></li></ul></div></div></div>
+        <div><span class="meta">hover</span><div class="palette" style="width:100%"><div class="palette__body" style="padding:var(--space-1)"><ul class="palette__list"><li class="palette__item is-hover"><span class="palette__item-label">pgwatch-lite</span><span class="meta">project</span></li></ul></div></div></div>
+        <div><span class="meta">pressed</span><div class="palette" style="width:100%"><div class="palette__body" style="padding:var(--space-1)"><ul class="palette__list"><li class="palette__item is-pressed"><span class="palette__item-label">pgwatch-lite</span><span class="meta">project</span></li></ul></div></div></div>
+        <div><span class="meta">focus</span><span class="na">— n/a, focus stays in the input; the selection shows where ↵ goes</span></div>
+        <div><span class="meta">disabled</span><span class="na">— n/a, unavailable items aren't listed</span></div>
+        <div><span class="meta">loading</span><span class="na">— the skeleton rows above</span></div>
+        <div><span class="meta">selected</span><div class="palette" style="width:100%"><div class="palette__body" style="padding:var(--space-1)"><ul class="palette__list"><li class="palette__item is-selected"><span class="palette__item-label">pgwatch-lite</span><span class="meta">project</span></li></ul></div></div></div>
+      </div></div></div>
+    </div>
+  </section>
+
+  <!-- 11–12 · Moving pieces -->
+  <section class="component" id="tech-strip">
+    <div class="legend">
+      <span class="meta">11</span><h2>Technology strip</h2>
+      <p>The logos of the languages and tools I use, sliding slowly to the left without end. Each logo takes its brand colour as it reaches the centre, fully coloured in the middle, and fades back to grey towards the edges, where the strip itself fades out. Logos only, no names; screen readers get the names once. No rules above or below: space and the faded edges set it apart, so it reads as part of the hero, and the projects section that follows drops its top rule.</p>
+      <p>One of the two exceptions to minimal motion: it moves at <span class="code">marquee-speed</span> (24 px/s), stops while the pointer or focus is on it, and doesn't move with reduced motion, when it can still be scrolled by hand. Logo colours come from the icon set (Simple Icons), not from the tokens.</p>
+    </div>
+    <div>
+      <div class="example" style="padding:var(--space-4) 0"><span class="meta" style="padding:0 var(--space-6)">live</span><section class="tech-strip" aria-label="Technologies I use"><div class="tech-strip__window" tabindex="0"><ul class="tech-strip__track"><li><ul class="tech-strip__group"><li class="tech-strip__logo"><img src="../node_modules/devicon/icons/typescript/typescript-original.svg" alt="TypeScript" width="32" height="32" loading="lazy" draggable="false"></li><li class="tech-strip__logo"><img src="../node_modules/devicon/icons/python/python-original.svg" alt="Python" width="32" height="32" loading="lazy" draggable="false"></li><li class="tech-strip__logo"><img src="../node_modules/devicon/icons/kotlin/kotlin-original.svg" alt="Kotlin" width="32" height="32" loading="lazy" draggable="false"></li><li class="tech-strip__logo"><img src="../node_modules/devicon/icons/nodejs/nodejs-original.svg" alt="Node.js" width="32" height="32" loading="lazy" draggable="false"></li><li class="tech-strip__logo"><img src="../node_modules/devicon/icons/bun/bun-original.svg" alt="Bun" width="32" height="32" loading="lazy" draggable="false"></li><li class="tech-strip__logo"><img src="../node_modules/devicon/icons/react/react-original.svg" alt="React" width="32" height="32" loading="lazy" draggable="false"></li><li class="tech-strip__logo"><img src="../node_modules/devicon/icons/postgresql/postgresql-original.svg" alt="PostgreSQL" width="32" height="32" loading="lazy" draggable="false"></li><li class="tech-strip__logo"><img src="../node_modules/devicon/icons/docker/docker-original.svg" alt="Docker" width="32" height="32" loading="lazy" draggable="false"></li><li class="tech-strip__logo"><img src="../node_modules/devicon/icons/git/git-original.svg" alt="Git" width="32" height="32" loading="lazy" draggable="false"></li><li class="tech-strip__logo"><img src="../node_modules/devicon/icons/linux/linux-original.svg" alt="Linux" width="32" height="32" loading="lazy" draggable="false"></li><li class="tech-strip__logo"><img src="../node_modules/devicon/icons/java/java-original.svg" alt="Java" width="32" height="32" loading="lazy" draggable="false"></li><li class="tech-strip__logo"><img src="../node_modules/devicon/icons/go/go-original.svg" alt="Go" width="32" height="32" loading="lazy" draggable="false"></li><li class="tech-strip__logo"><img src="../node_modules/devicon/icons/numpy/numpy-original.svg" alt="NumPy" width="32" height="32" loading="lazy" draggable="false"></li><li class="tech-strip__logo"><img src="../node_modules/devicon/icons/pandas/pandas-original.svg" alt="pandas" width="32" height="32" loading="lazy" draggable="false"></li></ul></li><li><ul class="tech-strip__group" aria-hidden="true"><li class="tech-strip__logo"><img src="../node_modules/devicon/icons/typescript/typescript-original.svg" alt="" width="32" height="32" loading="lazy" draggable="false"></li><li class="tech-strip__logo"><img src="../node_modules/devicon/icons/python/python-original.svg" alt="" width="32" height="32" loading="lazy" draggable="false"></li><li class="tech-strip__logo"><img src="../node_modules/devicon/icons/kotlin/kotlin-original.svg" alt="" width="32" height="32" loading="lazy" draggable="false"></li><li class="tech-strip__logo"><img src="../node_modules/devicon/icons/nodejs/nodejs-original.svg" alt="" width="32" height="32" loading="lazy" draggable="false"></li><li class="tech-strip__logo"><img src="../node_modules/devicon/icons/bun/bun-original.svg" alt="" width="32" height="32" loading="lazy" draggable="false"></li><li class="tech-strip__logo"><img src="../node_modules/devicon/icons/react/react-original.svg" alt="" width="32" height="32" loading="lazy" draggable="false"></li><li class="tech-strip__logo"><img src="../node_modules/devicon/icons/postgresql/postgresql-original.svg" alt="" width="32" height="32" loading="lazy" draggable="false"></li><li class="tech-strip__logo"><img src="../node_modules/devicon/icons/docker/docker-original.svg" alt="" width="32" height="32" loading="lazy" draggable="false"></li><li class="tech-strip__logo"><img src="../node_modules/devicon/icons/git/git-original.svg" alt="" width="32" height="32" loading="lazy" draggable="false"></li><li class="tech-strip__logo"><img src="../node_modules/devicon/icons/linux/linux-original.svg" alt="" width="32" height="32" loading="lazy" draggable="false"></li><li class="tech-strip__logo"><img src="../node_modules/devicon/icons/java/java-original.svg" alt="" width="32" height="32" loading="lazy" draggable="false"></li><li class="tech-strip__logo"><img src="../node_modules/devicon/icons/go/go-original.svg" alt="" width="32" height="32" loading="lazy" draggable="false"></li><li class="tech-strip__logo"><img src="../node_modules/devicon/icons/numpy/numpy-original.svg" alt="" width="32" height="32" loading="lazy" draggable="false"></li><li class="tech-strip__logo"><img src="../node_modules/devicon/icons/pandas/pandas-original.svg" alt="" width="32" height="32" loading="lazy" draggable="false"></li></ul></li></ul></div></section></div>
+      <div class="data-states">
+        <div class="example"><span class="meta">moving</span><span class="na">— as above; centre coloured, edges grey</span></div>
+        <div class="example"><span class="meta">paused (hover, focus, touch)</span><span class="na">— stops where it is; colours stay by position</span></div>
+        <div class="example"><span class="meta">reduced motion</span><span class="na">— still; scrolls by hand, the centre still colours</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="component" id="graph-band">
+    <div class="legend">
+      <span class="meta">12</span><h2>Graph band</h2>
+      <p>A full-width band of nodes and links before the footer, like the graph of an agent's run. When it comes into view its links appear one by one from left to right over <span class="code">duration-draw</span> (1.2 s); the first node is green. Then the node nearest the pointer lights up green and its links darken. On touch screens it only draws. With reduced motion it appears already drawn. Decorative: hidden from screen readers.</p>
+    </div>
+    <div>
+      <div class="example" style="padding:0;overflow:hidden"><div class="graph-band" style="width:100%;margin:0"></div></div>
+      <p class="lede">Move the pointer over it. Reload the page to see it draw again.</p>
+    </div>
+  </section>
+</main>
+<script type="module" src="behaviours.js"></script>
+</body>
+</html>
