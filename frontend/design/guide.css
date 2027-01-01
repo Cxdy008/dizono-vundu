@@ -86,3 +86,14 @@ th { font: var(--weight-regular) var(--text-meta) / var(--leading-meta) var(--fo
 .demo-link.is-disabled { color: var(--color-text-disabled); text-decoration: none; }
 .na { color: var(--color-text-disabled); font-family: var(--font-mono); font-size: var(--text-meta); }
 .code { white-space: nowrap; font-family: var(--font-mono); font-size: 13px; background: var(--color-fill-1); padding: 1px 4px; border-radius: var(--radius-xs); }
+
+/* Component guide layout: legend column + examples */
+.component { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: var(--space-8); }
+.component .legend p { font-size: var(--text-small); line-height: var(--leading-small); color: var(--color-text-muted); }
+.component .legend h2 { margin-bottom: var(--space-3); }
+.example { border: 1px solid var(--color-border); border-radius: var(--radius-sm); padding: var(--space-6); margin-bottom: var(--space-6); }
+.example > .meta { display: block; margin-bottom: var(--space-3); }
+.matrix { display: grid; gap: var(--space-6); }
+.matrix-variant { display: block; margin-bottom: var(--space-2); color: var(--color-text); }
+.component .states { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--space-4) var(--space-3); align-items: start; }
+.data-states { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: var(--space-4); }

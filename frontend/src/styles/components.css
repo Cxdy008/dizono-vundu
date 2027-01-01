@@ -1,0 +1,290 @@
+/*
+ * cxdy.me components — shared by the design guide (frontend/design/) and the app.
+ * Every value comes from tokens.css. States follow the interaction rules in
+ * guide-foundations.html; each piece's states are drawn in guide-components.html.
+ * The `.is-*` classes only exist so the guide can draw a state statically.
+ */
+
+/* ── Link ─────────────────────────────────────────────────────────── */
+.link {
+  color: var(--color-text);
+  text-decoration: underline;
+  text-decoration-color: var(--color-border-hover);
+  text-underline-offset: 3px;
+  transition: text-decoration-color var(--duration-quick) var(--ease);
+}
+.link:hover, .link.is-hover { text-decoration-color: var(--color-text); }
+.link:focus-visible, .link.is-focus { outline: 2px solid var(--color-focus); outline-offset: 2px; border-radius: var(--radius-xs); }
+.link--small { font-size: var(--text-small); line-height: var(--leading-small); }
+.link--meta { font: var(--weight-regular) var(--text-meta) / var(--leading-meta) var(--font-mono); letter-spacing: var(--tracking-meta); color: var(--color-text-muted); }
+
+/* ── Meta text ────────────────────────────────────────────────────── */
+.meta {
+  font: var(--weight-regular) var(--text-meta) / var(--leading-meta) var(--font-mono);
+  letter-spacing: var(--tracking-meta);
+  color: var(--color-text-muted);
+}
+
+/* ── Wordmark: "cxdy" and the agent caret ─────────────────────────── */
+.wordmark {
+  display: inline-flex; align-items: center;
+  font: var(--weight-semibold) var(--text-body) / var(--leading-body) var(--font-sans);
+  letter-spacing: -0.01em; color: var(--color-text); text-decoration: none;
+  transition: color var(--duration-quick) var(--ease);
+}
+.wordmark::after {            /* the caret: static, never blinks */
+  content: ""; width: 0.5em; height: 1.05em; margin-left: 2px;
+  background: var(--color-signal); border-radius: 1px; transform: translateY(1px);
+}
+.wordmark:hover, .wordmark.is-hover { color: var(--color-text-muted); }
+.wordmark:focus-visible, .wordmark.is-focus { outline: 2px solid var(--color-focus); outline-offset: 2px; border-radius: var(--radius-xs); }
+
+/* ── Nav link (borderless; horizontal) ────────────────────────────── */
+.nav-link {
+  position: relative; display: inline-block;
+  padding: var(--space-1) var(--space-2); border-radius: var(--radius-sm);
+  font-size: var(--text-small); line-height: var(--leading-small);
+  color: var(--color-text-muted); text-decoration: none;
+  transition: background-color var(--duration-quick) var(--ease), color var(--duration-quick) var(--ease);
+}
+.nav-link:hover, .nav-link.is-hover { background: var(--color-tint-hover-soft); color: var(--color-text); }
+.nav-link:active, .nav-link.is-pressed { background: var(--color-tint-pressed); color: var(--color-text); transition: none; }
+.nav-link:focus-visible, .nav-link.is-focus { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.nav-link[aria-current="page"], .nav-link.is-selected { background: var(--color-tint-selected); color: var(--color-text); box-shadow: inset 0 -2px 0 var(--color-text); }
+
+/* ── Language switch (two links, one selected) ────────────────────── */
+.lang-switch { display: inline-flex; gap: 2px; }
+.lang-switch a {
+  padding: var(--space-1) var(--space-2); border-radius: var(--radius-xs);
+  font: var(--weight-regular) var(--text-meta) / var(--leading-meta) var(--font-mono); letter-spacing: var(--tracking-meta);
+  color: var(--color-text-muted); text-decoration: none;
+  transition: background-color var(--duration-quick) var(--ease), color var(--duration-quick) var(--ease);
+}
+.lang-switch a:hover, .lang-switch a.is-hover { background: var(--color-tint-hover-soft); color: var(--color-text); }
+.lang-switch a:active, .lang-switch a.is-pressed { background: var(--color-tint-pressed); transition: none; }
+.lang-switch a:focus-visible, .lang-switch a.is-focus { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.lang-switch a[aria-current="true"], .lang-switch a.is-selected { background: var(--color-tint-selected); color: var(--color-text); }
+
+/* ── Command trigger (bordered button that opens the ⌘K palette) ───── */
+.cmd-trigger {
+  display: inline-flex; align-items: center; gap: var(--space-3);
+  height: var(--space-8); padding: 0 var(--space-2) 0 var(--space-3);
+  border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-surface);
+  font: var(--weight-regular) var(--text-small) / 1 var(--font-sans); color: var(--color-text-muted); white-space: nowrap;
+  transition: border-color var(--duration-quick) var(--ease);
+}
+.cmd-trigger__prompt { font-family: var(--font-mono); color: var(--color-signal); }
+.cmd-trigger:hover, .cmd-trigger.is-hover { border-color: var(--color-border-hover); }
+.cmd-trigger:active, .cmd-trigger.is-pressed { border-color: var(--color-border-hover); background: var(--color-tint-hover-soft); transition: none; }
+.cmd-trigger:focus-visible, .cmd-trigger.is-focus { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.cmd-trigger[aria-expanded="true"], .cmd-trigger.is-selected { border-color: var(--color-border-field-hover); color: var(--color-text); }
+
+kbd, .kbd {
+  font: var(--weight-regular) var(--text-meta) / 1 var(--font-mono); color: var(--color-text-muted);
+  background: var(--color-fill-1); border: 1px solid var(--color-border); border-radius: var(--radius-xs); padding: 2px 4px;
+}
+
+/* ── Secondary button (bordered; e.g. "Try again") ────────────────── */
+.btn-secondary {
+  position: relative; display: inline-flex; align-items: center; justify-content: center;
+  height: var(--space-8); padding: 0 var(--space-3);
+  border: 1px solid var(--color-border-field); border-radius: var(--radius-sm); background: var(--color-surface);
+  font: var(--weight-medium) var(--text-small) / 1 var(--font-sans); color: var(--color-text); white-space: nowrap;
+  transition: border-color var(--duration-quick) var(--ease);
+}
+.btn-secondary:hover, .btn-secondary.is-hover { border-color: var(--color-border-field-hover); }
+.btn-secondary:active, .btn-secondary.is-pressed { border-color: var(--color-border-field-hover); background: var(--color-tint-hover-soft); transition: none; }
+.btn-secondary:focus-visible, .btn-secondary.is-focus { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.btn-secondary:disabled, .btn-secondary.is-disabled { border-color: var(--color-border); background: var(--color-fill-1); color: var(--color-text-disabled); }
+.btn-secondary[aria-busy="true"], .btn-secondary.is-loading { color: transparent; }     /* label keeps the width */
+.btn-secondary[aria-busy="true"]::after, .btn-secondary.is-loading::after {
+  content: "· · ·"; position: absolute; inset: 0; display: grid; place-items: center;
+  font-family: var(--font-mono); letter-spacing: 0.1em; color: var(--color-text-muted);
+}
+
+/* ── Site header and footer ───────────────────────────────────────── */
+.site-header { display: flex; align-items: center; gap: var(--space-6); height: var(--space-16); border-bottom: 1px solid var(--color-divider); }
+.site-header__nav { display: flex; gap: var(--space-1); margin-left: auto; }
+.site-footer { display: flex; align-items: baseline; gap: var(--space-6); padding: var(--space-8) 0 var(--space-12); border-top: 1px solid var(--color-divider); }
+.site-footer__links { display: flex; gap: var(--space-6); margin-left: auto; font-size: var(--text-small); line-height: var(--leading-small); }
+
+/* ── Status line (what I'm doing now) ─────────────────────────────── */
+.status { display: inline-flex; align-items: center; gap: var(--space-2); }
+.status::before {
+  content: ""; width: 6px; height: 6px; border-radius: var(--radius-full);
+  background: var(--color-signal); box-shadow: 0 0 0 3px var(--color-signal-soft);
+}
+.status--idle::before { background: var(--color-text-disabled); box-shadow: 0 0 0 3px var(--color-tint-hover); }
+
+/* ── Hero ─────────────────────────────────────────────────────────── */
+.hero { padding: var(--space-24) 0 var(--space-16); }
+.hero__status { margin-bottom: var(--space-6); }
+.hero__name { margin: 0; font: var(--weight-semibold) var(--text-display) / var(--leading-display) var(--font-sans); letter-spacing: var(--tracking-display); text-wrap: balance; }
+.hero__role { margin: var(--space-2) 0 var(--space-6); font-size: var(--text-title-s); line-height: var(--leading-title-s); color: var(--color-text-muted); }
+.hero__pitch { margin: 0 0 var(--space-6); max-width: var(--width-reading); font-size: var(--text-reading); line-height: var(--leading-reading); text-wrap: pretty; }
+.hero__links { display: flex; gap: var(--space-6); font-size: var(--text-small); line-height: var(--leading-small); }
+
+/* ── Section: label column + content ──────────────────────────────── */
+.section { display: grid; grid-template-columns: var(--width-aside) minmax(0, 1fr); gap: var(--space-8); padding: var(--space-12) 0; border-top: 1px solid var(--color-divider); }
+.section__title { margin: 0; font-size: var(--text-small); line-height: var(--leading-small); font-weight: var(--weight-medium); }
+.section__more { display: inline-block; margin-top: var(--space-2); }
+
+/* ── Trace list: entries on a thin rail; the newest mark is signal green ── */
+.trace { position: relative; list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.trace::before { content: ""; position: absolute; left: 3.5px; top: 28px; bottom: 28px; width: 1px; background: var(--color-border); }
+.trace > li { position: relative; padding-left: var(--space-6); }
+.trace > li::before {
+  content: ""; position: absolute; left: 0; top: 26px; width: var(--space-2); height: var(--space-2);
+  border-radius: var(--radius-xs); background: var(--color-surface); border: 1px solid var(--color-border-field);
+}
+.trace > li:first-child::before { background: var(--color-signal); border-color: var(--color-signal); }
+.trace > li.is-loading::before { background: var(--color-fill-2); border-color: var(--color-fill-2); }
+
+/* ── Entry: one project or post. The title is the link and stretches over
+      the whole row; GitHub / Live are separate links above it (no nested <a>). ── */
+.entry { position: relative; padding: var(--space-4); border-radius: var(--radius-sm); transition: background-color var(--duration-quick) var(--ease); }
+.entry:hover, .entry.is-hover { background: var(--color-tint-hover-soft); }
+.entry:has(.entry__link:active), .entry.is-pressed { background: var(--color-tint-pressed); transition: none; }
+.entry:has(.entry__link:focus-visible), .entry.is-focus { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.entry__title { margin: 0 0 var(--space-1); font-size: var(--text-title-s); line-height: var(--leading-title-s); font-weight: var(--weight-medium); text-wrap: balance; }
+.entry__link { color: inherit; text-decoration: none; outline: none; }
+.entry__link::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.entry__text { margin: 0; max-width: var(--width-reading); color: var(--color-text-muted); text-wrap: pretty; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.entry__meta { display: block; margin-bottom: var(--space-1); }
+.entry__foot { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2) var(--space-4); margin-top: var(--space-3); }
+.entry__actions { position: relative; z-index: 1; display: flex; gap: var(--space-4); margin-left: auto; font-size: var(--text-small); line-height: var(--leading-small); }
+
+.tech { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); margin: 0; padding: 0; list-style: none; }
+.lang-mark {
+  display: inline-block; margin-left: var(--space-2); padding: 0 var(--space-1); vertical-align: 2px;
+  font: var(--weight-medium) var(--text-meta) / var(--leading-meta) var(--font-mono); letter-spacing: var(--tracking-meta);
+  color: var(--color-text-muted); border: 1px solid var(--color-border); border-radius: var(--radius-xs);
+}
+
+/* ── Skeleton: static blocks in the final layout (no shimmer) ─────── */
+.skeleton { display: block; height: 0.75em; background: var(--color-fill-1); border-radius: var(--radius-xs); }
+.skeleton--title { height: var(--space-4); width: 60%; margin: var(--space-1) 0 var(--space-3); }
+.skeleton--line { height: var(--space-3); margin: var(--space-2) 0; }
+.skeleton--meta { height: var(--space-2); width: 40%; margin-top: var(--space-4); }
+
+/* ── Inline error: one section couldn't load ──────────────────────── */
+.inline-error { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-4); padding: var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-sm); }
+.inline-error__text { margin: 0; font-size: var(--text-small); line-height: var(--leading-small); color: var(--color-danger-text); }
+
+/* ── Page frame ───────────────────────────────────────────────────── */
+.page { max-width: var(--width-page); margin: 0 auto; padding: 0 var(--gutter); }
+
+@media (max-width: 640px) {
+  .site-header { gap: var(--space-3); }
+  .site-header__nav { display: none; }            /* the command trigger is the way in */
+  .site-header .cmd-trigger { margin-left: auto; }
+  .cmd-trigger kbd { display: none; }
+  .hero { padding: var(--space-16) 0 var(--space-12); }
+  .section { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+  .entry__actions { margin-left: 0; width: 100%; }
+  .site-footer { flex-direction: column; gap: var(--space-3); }
+  .site-footer__links { margin-left: 0; }
+}
+
+/* Posts start with a meta line, so their mark aligns with it instead of the title. */
+.trace--posts > li::before { top: 20px; }
+.trace--posts::before { top: 22px; bottom: 34px; }
+.trace:has(> li:only-child)::before { display: none; }   /* one entry: a mark, no rail */
+
+/* ── Command palette (⌘K): a dialog near the top centre over a frosted backdrop ── */
+.palette-backdrop {
+  position: fixed; inset: 0; z-index: 50;
+  background: var(--color-backdrop);
+  -webkit-backdrop-filter: blur(var(--blur-backdrop)); backdrop-filter: blur(var(--blur-backdrop));
+  display: flex; justify-content: center; align-items: flex-start; padding: 14vh var(--gutter) var(--gutter);
+  animation: palette-in var(--duration-fast) var(--ease);
+}
+.palette-backdrop.is-static { position: relative; inset: auto; z-index: auto; animation: none; padding: var(--space-8) var(--space-4); min-height: 100%; }
+@keyframes palette-in { from { opacity: 0; } }
+
+.palette {
+  width: var(--width-palette); max-width: 100%;
+  background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md);
+  box-shadow: var(--shadow-strong); overflow: hidden;
+}
+.palette__input { display: flex; align-items: center; gap: var(--space-3); height: var(--space-12); padding: 0 var(--space-3) 0 var(--space-4); border-bottom: 1px solid var(--color-divider); }
+.palette__prompt { font-family: var(--font-mono); color: var(--color-signal); }
+.palette__input input {
+  flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: transparent;
+  font: var(--weight-regular) var(--text-body) / 1 var(--font-sans); color: var(--color-text);
+}
+.palette__input input::placeholder { color: var(--color-text-placeholder); }
+.palette__close { display: none; border: 0; background: none; font: var(--weight-medium) var(--text-small) / 1 var(--font-sans); color: var(--color-text); padding: var(--space-2); border-radius: var(--radius-sm); }
+.palette__close:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+
+.palette__body { max-height: min(420px, 60vh); overflow-y: auto; padding: var(--space-2); }
+.palette__group { padding: var(--space-3) var(--space-3) var(--space-1); }
+.palette__group:first-child { padding-top: var(--space-1); }
+.palette__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; }
+.palette__item {
+  display: flex; align-items: baseline; gap: var(--space-3);
+  padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm);
+  font-size: var(--text-small); line-height: var(--leading-small); color: var(--color-text);
+  transition: background-color var(--duration-quick) var(--ease);
+}
+.palette__item-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.palette__item .meta { margin-left: auto; flex-shrink: 0; }
+.palette__item mark { background: var(--color-signal-soft); color: inherit; border-radius: var(--radius-xs); padding: 0 1px; }
+.palette__item:hover, .palette__item.is-hover { background: var(--color-tint-hover-soft); }
+.palette__item:active, .palette__item.is-pressed { background: var(--color-tint-pressed); transition: none; }
+.palette__item[aria-selected="true"], .palette__item.is-selected { background: var(--color-tint-selected); box-shadow: inset 2px 0 0 var(--color-text); }
+.palette__item.is-disabled { color: var(--color-text-disabled); }
+
+.palette__empty { padding: var(--space-6) var(--space-3); font-size: var(--text-small); line-height: var(--leading-small); }
+.palette__empty p { margin: 0 0 var(--space-1); }
+.palette__empty .hint { color: var(--color-text-muted); }
+.palette__notice { display: flex; align-items: center; gap: var(--space-3); margin: var(--space-1) var(--space-3) var(--space-2); font-size: var(--text-small); line-height: var(--leading-small); color: var(--color-danger-text); }
+.palette__notice .btn-secondary { margin-left: auto; }
+.palette__skeleton { padding: var(--space-2) var(--space-3); }
+.palette__skeleton .skeleton { height: var(--space-3); margin: var(--space-1) 0; }
+
+.palette__foot { display: flex; gap: var(--space-4); padding: var(--space-2) var(--space-4); border-top: 1px solid var(--color-divider); }
+
+@media (max-width: 640px) {
+  .palette-backdrop { padding: var(--space-2); }
+  .palette__foot { display: none; }        /* no keyboard hints on touch */
+  .palette__input kbd { display: none; }
+  .palette__close { display: inline-block; }
+  .palette__body { max-height: 70vh; }
+}
+@media (prefers-reduced-motion: reduce) { .palette-backdrop { animation: none; } }
+
+/* ── Technology strip: logos only, sliding slowly; each logo is greyscale at the
+      edges and gains its real colours towards the centre (full colour in the middle).
+      --c (0…1) is set per logo by the strip's script from its distance to the centre.
+      Logos are the projects' own full-colour marks (Devicon, MIT), not token colours. ── */
+.tech-strip { position: relative; padding: var(--space-12) 0; }   /* no rules: it reads as part of the hero */
+.tech-strip + .section { border-top: 0; }
+.tech-strip__window {
+  overflow-x: auto; scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+          mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+}
+.tech-strip__window::-webkit-scrollbar { display: none; }
+.tech-strip__window:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; -webkit-mask-image: none; mask-image: none; }
+.tech-strip__track { display: flex; width: max-content; list-style: none; margin: 0; padding: 0; }
+.tech-strip__group { display: flex; align-items: center; gap: var(--space-16); padding-right: var(--space-16); list-style: none; margin: 0; }
+.tech-strip__logo { --c: 0; display: block; width: var(--space-8); height: var(--space-8);
+  filter: grayscale(calc(1 - var(--c))); opacity: calc(0.5 + var(--c) * 0.5); }
+.tech-strip__logo img { display: block; width: 100%; height: 100%; object-fit: contain; -webkit-user-drag: none; user-select: none; }
+
+/* ── Graph band before the footer: nodes and links that draw in like an
+      agent's run, then the node nearest the cursor lights up. Decorative. ── */
+.graph-band { display: block; width: 100vw; margin-left: calc(50% - 50vw); height: calc(var(--space-12) * 4); overflow: hidden; }
+.graph-band svg { display: block; width: 100%; height: 100%; }
+.graph-band line { stroke: var(--color-border); stroke-width: 1; opacity: 0; }
+.graph-band.is-drawn line, .graph-band line.is-on { opacity: 1; }
+.graph-band rect { fill: var(--color-surface); stroke: var(--color-border-hover); stroke-width: 1; }
+.graph-band rect.is-start { fill: var(--color-signal); stroke: var(--color-signal); }
+.graph-band rect.is-near { fill: var(--color-signal); stroke: var(--color-signal); }
+.graph-band line.is-near { stroke: var(--color-text-muted); }
+@media (max-width: 640px) {
+  .tech-strip { padding: var(--space-8) 0; }
+  .tech-strip__logo { width: var(--space-6); height: var(--space-6); }
+  .tech-strip__group { gap: var(--space-12); padding-right: var(--space-12); }
+}
