@@ -32,10 +32,12 @@
   letter-spacing: -0.01em; color: var(--color-text); text-decoration: none;
   transition: color var(--duration-quick) var(--ease);
 }
-.wordmark::after {            /* the caret: static, never blinks */
+.wordmark::after {            /* the caret: blinks like a terminal cursor (hard on/off, no fade) */
   content: ""; width: 0.5em; height: 1.05em; margin-left: 2px;
   background: var(--color-signal); border-radius: 1px; transform: translateY(1px);
+  animation: caret-blink var(--duration-blink) steps(1, end) infinite;
 }
+@keyframes caret-blink { 50% { opacity: 0; } }
 .wordmark:hover, .wordmark.is-hover { color: var(--color-text-muted); }
 .wordmark:focus-visible, .wordmark.is-focus { outline: 2px solid var(--color-focus); outline-offset: 2px; border-radius: var(--radius-xs); }
 
@@ -110,11 +112,18 @@ kbd, .kbd {
 
 /* ── Status line (what I'm doing now) ─────────────────────────────── */
 .status { display: inline-flex; align-items: center; gap: var(--space-2); }
-.status::before {
+.status::before {             /* a status light: the dot glows brighter and dims, slowly */
   content: ""; width: 6px; height: 6px; border-radius: var(--radius-full);
   background: var(--color-signal); box-shadow: 0 0 0 3px var(--color-signal-soft);
+  animation: status-glow var(--duration-pulse) ease-in-out infinite;
 }
-.status--idle::before { background: var(--color-text-disabled); box-shadow: 0 0 0 3px var(--color-tint-hover); }
+@keyframes status-glow {
+  0%, 100% { opacity: 0.55; box-shadow: 0 0 0 2px var(--color-signal-soft); }
+  50%      { opacity: 1;    box-shadow: 0 0 0 4px var(--color-signal-soft), 0 0 6px 1px var(--color-signal-soft); }
+}
+.status--idle::before { background: var(--color-text-disabled); box-shadow: 0 0 0 3px var(--color-tint-hover); animation: none; }  /* paused: no light */
+/* Reduced motion: both stay on, still — the caret solid, the dot at full strength. */
+@media (prefers-reduced-motion: reduce) { .wordmark::after, .status::before { animation: none; } }
 
 /* ── Hero ─────────────────────────────────────────────────────────── */
 .hero { padding: var(--space-24) 0 var(--space-16); }
@@ -201,6 +210,9 @@ kbd, .kbd {
 }
 .palette-backdrop.is-static { position: relative; inset: auto; z-index: auto; animation: none; padding: var(--space-8) var(--space-4); min-height: 100%; }
 @keyframes palette-in { from { opacity: 0; } }
+/* Closing: the page comes back gradually too, a little quicker than opening. */
+.palette-backdrop.is-closing { animation: palette-out var(--duration-close) var(--ease) forwards; pointer-events: none; }
+@keyframes palette-out { to { opacity: 0; } }
 
 .palette {
   width: var(--width-palette); max-width: 100%;
@@ -219,7 +231,8 @@ kbd, .kbd {
 
 .palette__body { max-height: min(420px, 60vh); overflow-y: auto; padding: var(--space-2); }
 .palette__group { padding: var(--space-3) var(--space-3) var(--space-1); }
-.palette__group:first-child { padding-top: var(--space-1); }
+.palette__body > .palette__group:first-child,
+.palette__body > :first-child > .palette__group { padding-top: var(--space-1); }
 .palette__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; }
 .palette__item {
   display: flex; align-items: baseline; gap: var(--space-3);

@@ -7,7 +7,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 Personal website / blog monorepo with two independent packages, each with its own `bun.lock` and `node_modules`:
 
 - `backend/` — REST API: Bun + Elysia + Drizzle ORM (PostgreSQL) + Zod.
-- `frontend/` — React 19 + Vite + TypeScript. Currently still the Vite starter template.
+- `frontend/` — React 19 + Vite + TypeScript + React Router. The home page is implemented; other pages are placeholders. Design brief in `DESIGN.md`, design system and screen boards in `frontend/design/`.
 
 The data model (users, categories, tags, posts, projects, post_tags) is documented as a Mermaid ER diagram in `docs/erm.md`; the auth design is in `docs/auth.md`. The repository is public: keep docs high-level and never commit secrets or account details. The frontend Dockerfile is still an empty placeholder.
 
@@ -54,7 +54,16 @@ bun run build        # tsc -b && vite build
 bun run lint
 ```
 
-The frontend has no tests yet.
+The frontend has no tests yet. `bun run dev` proxies `/api` to the backend on :3000, so run both. The contact email comes from `VITE_CONTACT_EMAIL` in a gitignored `frontend/.env.local` (see `.env.example`): it ends up in the public site, never in the repo; without it the Email links are hidden.
+
+## Frontend architecture
+
+- Routes: English at `/…`, Portuguese at `/pt/…` (`app/App.tsx`). The language comes from the URL through `LanguageContext`; all interface copy lives in `i18n/strings.ts`, written per language. Fixed content (name, links, technology strip, the status line text) is in `content/site.ts` and `i18n/strings.ts`.
+- Styling uses only the classes in `src/styles/components.css` and the tokens in `tokens.css`, the same files the design boards in `frontend/design/` load. Change a piece in the guide and in `components.css` together; never add loose colours or sizes in components.
+- Each home section loads on its own through `api/useResource.ts`: skeleton, inline error with "Try again", and nothing rendered when the list is empty. API calls time out after 10 s.
+- The public site never asks for drafts (`GET /api/posts` without `drafts=true`), even with a session.
+- `palette/`: the ⌘K / Ctrl+K command palette. `search.ts` is pure (accent- and case-insensitive matching with highlight segments); projects and posts are fetched on first open.
+- `TechStrip` and `GraphBand` are the two motion exceptions in `DESIGN.md`: both read the `--marquee-speed` / `--duration-draw` tokens and stay still under reduced motion.
 
 ## Backend architecture
 
@@ -70,7 +79,7 @@ Strict layering per entity, each layer exported as a plain object literal (no cl
 - **models/** — Zod input schemas (`xSchema` for create, `updateXSchema` = partial) and inferred types.
 - **db/schema/** — one file per table plus its `relations()`. New tables must be added to both the `schema` object and the re-exports in `db/schema/index.ts`; the relational query API depends on the `schema` object passed to `drizzle()` in `db/client.ts`.
 
-Auth (`plugins/auth.ts`): a JWT in an `httpOnly` `session` cookie. Every controller `.use(auth)` and opts in per route with the macros `auth: true` (401 unless logged in; `userId: string` in context) or `optionalAuth: true` (`userId: string | null`). Writes use `auth`; public reads of posts use `optionalAuth` and pass `{ includeDrafts: !!userId }` to the service, so drafts only reach a session. There is no sign-up route; `user:set` is the only way to create accounts. Passwords use PBKDF2 via Web Crypto (`lib/password.ts`) with a low iteration count to fit the Workers Free 10 ms CPU budget; this relies on `MIN_PASSWORD_LENGTH` (randomly generated passwords), so do not lower that. Failed logins are rate limited per client in the `login_attempts` table (fixed window computed with Postgres `now()`, so it holds across isolates and processes); a successful login clears that client's row and purges expired ones. The session cookie is scoped to `Path=/api`. The client key comes from the `CLIENT_IP_HEADER` env var (`cf-connecting-ip` on Workers).
+Auth (`plugins/auth.ts`): a JWT in an `httpOnly` `session` cookie. Every controller `.use(auth)` and opts in per route with the macros `auth: true` (401 unless logged in; `userId: string` in context) or `optionalAuth: true` (`userId: string | null`). Writes use `auth`; public reads of posts use `optionalAuth` and pass `includeDrafts` to the service, so drafts only reach a session (the list additionally requires `?drafts=true`). There is no sign-up route; `user:set` is the only way to create accounts. Passwords use PBKDF2 via Web Crypto (`lib/password.ts`) with a low iteration count to fit the Workers Free 10 ms CPU budget; this relies on `MIN_PASSWORD_LENGTH` (randomly generated passwords), so do not lower that. Failed logins are rate limited per client in the `login_attempts` table (fixed window computed with Postgres `now()`, so it holds across isolates and processes); a successful login clears that client's row and purges expired ones. The session cookie is scoped to `Path=/api`. The client key comes from the `CLIENT_IP_HEADER` env var (`cf-connecting-ip` on Workers).
 
 Uploads (`/api/uploads`): `POST` (session required, multipart `file`) stores an image in Neon Object Storage under a generated, never-reused key `images/<uuidv7>.<ext>` and returns `{ key, url }`; `GET /api/uploads/<key>` streams it publicly with immutable caching, and the Worker also keeps it in Cloudflare's edge cache (`caches.default`, a no-op on `*.workers.dev`). The bucket stays private; `lib/storage.ts` signs requests with `aws4fetch` (path-style URLs, as Neon requires). The format comes from the file's magic bytes, never from the client; SVG is rejected. Posts' `coverImage` and projects' `imageUrl` accept either an `/api/uploads/...` path or an http(s) URL (`imageRefSchema`). URL fields use `httpUrlSchema`, never bare `z.url()`, which also accepts `javascript:`.
 
@@ -82,6 +91,6 @@ Conventions:
 - Drizzle `casing: "snake_case"` is set in both `drizzle.config.ts` and `db/client.ts` — keep them in sync.
 - Each entity has `GET /api/<entity>/slug/:slug` next to `/:id`. Sibling routes must use the same param name at the same position (`/api/posts/:id` and `/api/posts/:id/tags`); Elysia's router refuses to start otherwise.
 - Partial updates with no defined fields skip the DB update (`lib/hasChanges.ts`), because Drizzle throws on an empty `.set()`.
-- `GET /api/posts` is paginated (`page`, `limit` ≤ 50, `category`/`tag` slugs) and returns `{ data, meta }` without `content`. `GET /api/projects` is ordered featured → `order` → newest and accepts `?featured=true`.
+- `GET /api/posts` is paginated (`page`, `limit` ≤ 50, `category`/`tag` slugs) and returns `{ data, meta }` without `content`, with a computed `readingMinutes` (words / 220, at least 1, in SQL). Drafts are listed only for a session that also passes `?drafts=true`; single-post reads still show drafts to any session. `GET /api/projects` is ordered featured → `order` → newest and accepts `?featured=true`.
 - Post tags can be managed two ways: via `tagIds` on post create/update (replaces the full set in a transaction), or via the nested `/api/posts/:id/tags` routes handled by `postTagsService`.
 - Posts: `publishedAt` is auto-set to now when a post is created/updated to `published: true` without an explicit `publishedAt`. Deleting a category with posts is blocked (`onDelete: "restrict"`).

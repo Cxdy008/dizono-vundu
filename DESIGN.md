@@ -41,7 +41,7 @@ There was no prior brand (no logo, colours or fonts); everything below was propo
 - Light theme only.
 - Phone (390 px) to desktop (1280 px+), with a readable article column for long posts (assumed).
 - WCAG AA contrast and visible keyboard focus (assumed).
-- Motion: minimal. Small colour and opacity changes only; no entrance animations, parallax or heavy transitions. Two exceptions on the home page, asked for by the owner: the technology strip (slow, pauses on hover or focus, still under reduced motion) and the graph band before the footer (draws in once, then reacts to the pointer; already drawn under reduced motion).
+- Motion: minimal. Small colour and opacity changes only; no entrance animations, parallax or heavy transitions. Exceptions, asked for by the owner: the wordmark caret blinks (hard on/off) and the status dot slowly glows and dims, both still under reduced motion; and two on the home page: the technology strip (slow, pauses on hover or focus, still under reduced motion) and the graph band before the footer (draws in once, then reacts to the pointer; already drawn under reduced motion).
 - Colour: full brand colour only at the centre of the technology strip; everywhere else the accent stays in small details.
 - Command palette: ⌘K / Ctrl+K opens a text command box to navigate and search the site (pages, posts, projects, language). It must be fully keyboard-operable, with an equivalent visible way in for touch and for people who don't know the shortcut.
 - One outline icon set (assumed).
@@ -59,10 +59,10 @@ There was no prior brand (no logo, colours or fonts); everything below was propo
 - 2026-11-29 — Hero is text only; contact is the personal email plus LinkedIn — no photo for now, no form to build or moderate.
 - 2026-11-29 — Foundations approved (tokens, type, space, radius, shadow, motion, interaction rules, writing) — a sober, technical base distinct from the default shadcn look; the guide lives in HTML in the repo so design and code share one token file.
 - 2027-01-01 — Home content: header (wordmark, Projects, Writing, EN/PT, ⌘K), text hero with a GitHub link, a technology strip, up to 4 featured projects, the 3 latest posts, footer with email, LinkedIn and GitHub — who he is and what he built first, the blog as proof.
-- 2027-01-01 — Agent nod: a static green caret after the wordmark and a ⌘K trigger written as a prompt (“› Jump to…”), plus a trace rail on project and post lists and a status line above the name — picked from three options (cursor, trace, session); quiet enough for a recruiter's first read, noticeable to a developer. The caret never blinks (minimal motion).
+- 2027-01-01 — Agent nod: a static green caret after the wordmark and a ⌘K trigger written as a prompt (“› Jump to…”), plus a trace rail on project and post lists and a status line above the name — picked from three options (cursor, trace, session); quiet enough for a recruiter's first read, noticeable to a developer. (Caret changed later the same day: it blinks — see below.)
 - 2027-01-01 — Status line text is fixed in the frontend's content (EN and PT), changed by commit; it is hidden when there is nothing true to say — no backend field needed, and a stale claim is worse than none.
 - 2027-01-01 — With no published posts, the home hides the writing section — a recruiter never sees an empty block.
-- 2027-01-01 — The public site never shows drafts, even with a session — the home shows what any visitor sees; drafts stay in the admin area. Needs the frontend to request published posts only (or a backend flag).
+- 2027-01-01 — The public site never shows drafts, even with a session — the home shows what any visitor sees; drafts stay in the admin area. Done: the posts list returns drafts only to a session that also passes `?drafts=true`, and the site never passes it.
 - 2027-01-01 — Project entries on the home are text only (no images) — sober, fast, and avoids the template card grid; images belong on the project page.
 - 2027-01-01 — A section that fails to load says so in place with “Try again”; the rest of the page keeps working — one failing request shouldn't blank the page.
 - 2027-01-01 — Home components approved (wordmark, nav link, language switch, command trigger, status line, trace list and entries, skeleton, secondary button and inline error, page frame); new token `width-aside` (200px).
@@ -70,9 +70,12 @@ There was no prior brand (no logo, colours or fonts); everything below was propo
 - 2027-01-01 — The technology strip has no rules above or below (48px of space instead), and the projects section after it drops its top rule — it reads as part of the hero rather than a separate band.
 - 2027-01-01 — Graph band before the footer: nodes and links that draw in like an agent's run and light the node nearest the pointer — inspired by the TinkerToy pattern on the same page, redrawn as a graph to fit the agent nod.
 - 2027-01-01 — Command palette: a dialog near the top centre, like Spotlight, over the page blurred under translucent paper (tokens `color-backdrop`, `blur-backdrop`; solid when reduced transparency is asked for); fade only. It searches project and post titles and technologies in the browser (the API has no search), and jumps to pages, contact links and the other language — the page stays visible behind, so it's clear where you are.
+- 2027-01-01 — The wordmark caret blinks like a terminal cursor (hard on/off, `duration-blink` 1100 ms per cycle) and the active status dot glows brighter and dims like a status light (`duration-pulse` 2400 ms); both asked for by the owner, both still under reduced motion, the idle dot stays still.
+- 2027-01-01 — Interface languages are addressed by URL: English at `/…`, Portuguese at `/pt/…`; the EN/PT switch keeps the same page — shareable links, no stored preference.
+- 2027-01-01 — X (x.com/Cxdy008) joins the footer and the palette's Contact group, between LinkedIn and GitHub.
 
 ## Open questions
-- Bilingual: how are languages addressed (e.g. `/en/...` and `/pt/...`, or a switcher)? Does each post or project carry a language, or translations of each other? This needs backend changes: posts and projects have no language field today.
+- Bilingual content: does each post or project carry a language, or translations of each other? This needs backend changes: posts and projects have no language field today.
 - A CV / résumé download, and in which languages?
 - Is there an "About" page? The home has no About block for now.
 - Admin area: same visual language as the public site, or a plainer utilitarian UI?

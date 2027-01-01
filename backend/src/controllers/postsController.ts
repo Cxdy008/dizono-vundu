@@ -9,8 +9,9 @@ const idParams = z.object({ id: z.uuid() });
 
 export const postsController = new Elysia()
   .use(auth)
-  // Public reads: drafts are only visible to an authenticated session.
-  .get("/posts", ({ query, userId }) => postsService.list(query, { includeDrafts: !!userId }), {
+  // Public reads: drafts are only visible to an authenticated session. The list also needs
+  // `?drafts=true`, so the public site shows the owner exactly what any visitor sees.
+  .get("/posts", ({ query, userId }) => postsService.list(query, { includeDrafts: !!userId && query.drafts === true }), {
     query: listPostsQuerySchema,
     optionalAuth: true,
   })

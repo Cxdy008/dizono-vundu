@@ -127,11 +127,24 @@ describe("route protection", () => {
     expect(fakes.posts.findPage).toHaveBeenCalledWith({ publishedOnly: true }, { page: 2, limit: 5 });
   });
 
-  test("authenticated post listing includes drafts", async () => {
+  test("a session sees the public listing unless it asks for drafts", async () => {
     const cookie = await sessionCookie();
     fakes.posts.findPage.mockResolvedValue({ items: [], total: 0 });
     await request("GET", "/posts", { cookie });
+    expect(fakes.posts.findPage).toHaveBeenCalledWith({ publishedOnly: true }, { page: 1, limit: 10 });
+  });
+
+  test("a session listing with ?drafts=true includes drafts", async () => {
+    const cookie = await sessionCookie();
+    fakes.posts.findPage.mockResolvedValue({ items: [], total: 0 });
+    await request("GET", "/posts?drafts=true", { cookie });
     expect(fakes.posts.findPage).toHaveBeenCalledWith({ publishedOnly: false }, { page: 1, limit: 10 });
+  });
+
+  test("?drafts=true without a session still only lists published posts", async () => {
+    fakes.posts.findPage.mockResolvedValue({ items: [], total: 0 });
+    await request("GET", "/posts?drafts=true");
+    expect(fakes.posts.findPage).toHaveBeenCalledWith({ publishedOnly: true }, { page: 1, limit: 10 });
   });
 });
 

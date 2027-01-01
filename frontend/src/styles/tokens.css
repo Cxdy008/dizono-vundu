@@ -103,6 +103,8 @@
   /* The two exceptions to minimal motion (DESIGN.md): the technology strip and the graph band. */
   --marquee-speed: 24;      /* px per second; unitless, read by the strip's script */
   --duration-draw: 1200ms;  /* the graph band drawing itself in */
+  --duration-blink: 1100ms; /* one on/off cycle of the wordmark caret */
+  --duration-pulse: 2400ms; /* one glow cycle of the status dot */
 }
 
 @media (max-width: 640px) {
