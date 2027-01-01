@@ -7,7 +7,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 Personal website / blog monorepo with two independent packages, each with its own `bun.lock` and `node_modules`:
 
 - `backend/` — REST API: Bun + Elysia + Drizzle ORM (PostgreSQL) + Zod.
-- `frontend/` — React 19 + Vite + TypeScript + React Router. The home page is implemented; other pages are placeholders. Design brief in `DESIGN.md`, design system and screen boards in `frontend/design/`.
+- `frontend/` — React 19 + Vite + TypeScript + React Router. The public site (home, projects, writing, and their detail pages) is implemented; there is no admin UI yet. Design brief in `DESIGN.md`, design system and screen boards in `frontend/design/`.
 
 The data model (users, categories, tags, posts, projects, post_tags) is documented as a Mermaid ER diagram in `docs/erm.md`; the auth design is in `docs/auth.md`. The repository is public: keep docs high-level and never commit secrets or account details. The frontend Dockerfile is still an empty placeholder.
 
@@ -61,7 +61,9 @@ The frontend has no tests yet. `bun run dev` proxies `/api` to the backend on :3
 - Routes: English at `/…`, Portuguese at `/pt/…` (`app/App.tsx`). The language comes from the URL through `LanguageContext`; all interface copy lives in `i18n/strings.ts`, written per language. Fixed content (name, links, technology strip, the status line text) is in `content/site.ts` and `i18n/strings.ts`.
 - Styling uses only the classes in `src/styles/components.css` and the tokens in `tokens.css`, the same files the design boards in `frontend/design/` load. Change a piece in the guide and in `components.css` together; never add loose colours or sizes in components.
 - Each home section loads on its own through `api/useResource.ts`: skeleton, inline error with "Try again", and nothing rendered when the list is empty. API calls time out after 10 s.
-- The public site never asks for drafts (`GET /api/posts` without `drafts=true`), even with a session.
+- The public site never asks for drafts (`GET /api/posts` without `drafts=true`), even with a session. A draft opened by its URL with a session shows as a preview with a banner, and has no previous / next.
+- `useResource(load, deps)` reloads when `deps` change and keeps the old data with `refreshing` (the Writing list dims instead of going back to a skeleton); a 404 comes back as `notFound`. The Writing filter and page live in the URL (`?category=&tag=&page=`).
+- Markdown (post bodies, project write-ups) goes through `content/markdown.ts` only: markdown-it with raw HTML escaped, plus highlight.js. `components/Prose.tsx` is kept out of `Inner.tsx` so the renderer stays in the lazily loaded detail-page chunk; keep it that way.
 - `palette/`: the ⌘K / Ctrl+K command palette. `search.ts` is pure (accent- and case-insensitive matching with highlight segments); projects and posts are fetched on first open.
 - `TechStrip` and `GraphBand` are the two motion exceptions in `DESIGN.md`: both read the `--marquee-speed` / `--duration-draw` tokens and stay still under reduced motion.
 
@@ -89,6 +91,7 @@ Conventions:
 - Path alias `@/*` → `backend/src/*`.
 - Primary keys are UUIDv7 generated app-side (`$defaultFn(() => randomUUIDv7())` from `bun`); route `:id` params are validated with `z.uuid()`.
 - Drizzle `casing: "snake_case"` is set in both `drizzle.config.ts` and `db/client.ts` — keep them in sync.
+- Projects have an optional Markdown `content` write-up, left out of `GET /api/projects`. `GET /api/posts/:id/adjacent` returns the previous (older) and next (newer) published posts as `{ title, slug }` (404 for drafts).
 - Each entity has `GET /api/<entity>/slug/:slug` next to `/:id`. Sibling routes must use the same param name at the same position (`/api/posts/:id` and `/api/posts/:id/tags`); Elysia's router refuses to start otherwise.
 - Partial updates with no defined fields skip the DB update (`lib/hasChanges.ts`), because Drizzle throws on an empty `.set()`.
 - `GET /api/posts` is paginated (`page`, `limit` ≤ 50, `category`/`tag` slugs) and returns `{ data, meta }` without `content`, with a computed `readingMinutes` (words / 220, at least 1, in SQL). Drafts are listed only for a session that also passes `?drafts=true`; single-post reads still show drafts to any session. `GET /api/projects` is ordered featured → `order` → newest and accepts `?featured=true`.

@@ -73,9 +73,17 @@ There was no prior brand (no logo, colours or fonts); everything below was propo
 - 2027-01-01 — The wordmark caret blinks like a terminal cursor (hard on/off, `duration-blink` 1100 ms per cycle) and the active status dot glows brighter and dims like a status light (`duration-pulse` 2400 ms); both asked for by the owner, both still under reduced motion, the idle dot stays still.
 - 2027-01-01 — Interface languages are addressed by URL: English at `/…`, Portuguese at `/pt/…`; the EN/PT switch keeps the same page — shareable links, no stored preference.
 - 2027-01-01 — X (x.com/Cxdy008) joins the footer and the palette's Contact group, between LinkedIn and GitHub.
+- 2027-01-01 — Inner pages: Projects (2.1), Project (2.2), Writing (3.1), Post (3.2), each with loading, couldn't load and not found — the rest of the public site after the home.
+- 2027-01-01 — Projects get an optional long write-up in Markdown (problem, decisions, what I'd change) — a case study is what a recruiter reads; without one the page ends after the links.
+- 2027-01-01 — Post and project text is Markdown, rendered with markdown-it and highlight.js in one shared module; raw HTML is escaped — the guide shows exactly what ships, and no post can run script.
+- 2027-01-01 — Code blocks: light fill, language and a borderless Copy ("Copied" in green for 2 s), three quiet syntax colours from the palette; on a phone they run edge to edge and scroll inside.
+- 2027-01-01 — Writing list: categories as nav-link filters and a newer / older pager, both in the URL; a changing list stays on screen dimmed instead of returning to a skeleton. No technology filter on Projects — few projects, and the palette already searches by technology.
+- 2027-01-01 — Drafts opened by URL with a session show as a preview with an ochre "Draft — only you can see this" strip, never in lists — to review a post as it will look before publishing.
+- 2027-01-01 — Inner pages are one left-aligned reading column (680px) under a page head with the page's one display title, lined up with the home hero.
+- 2027-01-01 — The page frame fills at least the screen height: on short pages the content area stretches, so the graph band and footer always sit at the bottom (asked for by the owner).
+- 2027-01-01 — Bilingual content: each post and project has an original language and an optional translation (title, summary, text; description and write-up for projects). The site shows the page's language and, without a translation, the original with a quiet "only in English / só em português" note. Why: nothing is hidden from either audience, and only what's worth translating gets translated. Built in its own PR after the inner pages.
 
 ## Open questions
-- Bilingual content: does each post or project carry a language, or translations of each other? This needs backend changes: posts and projects have no language field today.
 - A CV / résumé download, and in which languages?
 - Is there an "About" page? The home has no About block for now.
 - Admin area: same visual language as the public site, or a plainer utilitarian UI?

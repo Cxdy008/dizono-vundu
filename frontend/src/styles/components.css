@@ -182,6 +182,10 @@ kbd, .kbd {
 
 /* ── Page frame ───────────────────────────────────────────────────── */
 .page { max-width: var(--width-page); margin: 0 auto; padding: 0 var(--gutter); }
+/* The frame fills at least the screen: on a short page the content stretches, so the graph band and footer stay at the bottom. */
+.page { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
+.page > main { flex: 1 0 auto; }
+.page > .site-header, .page > .graph-band, .page > .site-footer { flex: none; }
 
 @media (max-width: 640px) {
   .site-header { gap: var(--space-3); }
@@ -301,3 +305,112 @@ kbd, .kbd {
   .tech-strip__logo { width: var(--space-6); height: var(--space-6); }
   .tech-strip__group { gap: var(--space-12); padding-right: var(--space-12); }
 }
+
+
+/* ───────────── Inner pages (2.x projects, 3.x writing) ───────────── */
+
+/* 13 · Page head: back link, meta line, the page's one display title, a lede. */
+.page-head { padding: var(--space-16) 0 var(--space-12); max-width: var(--width-reading); }
+.page-head__back { display: inline-block; margin-bottom: var(--space-8); }
+.page-head__meta { display: block; margin-bottom: var(--space-3); }
+.page-head__title { margin: 0; font: var(--weight-semibold) var(--text-display) / var(--leading-display) var(--font-sans); letter-spacing: var(--tracking-display); text-wrap: balance; overflow-wrap: break-word; }
+.page-head__lede { margin: var(--space-4) 0 0; font-size: var(--text-reading); line-height: var(--leading-reading); color: var(--color-text-muted); text-wrap: pretty; }
+.page-head__links { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2) var(--space-4); margin-top: var(--space-6); }
+.page-head + .trace, .page-head + .filters { margin-top: 0; }
+
+/* 14 · Filters: categories as nav links in one row; scrolls sideways on a phone, never wraps into a block. */
+.filters { display: flex; align-items: center; gap: var(--space-4); margin-bottom: var(--space-8); min-width: 0; }
+.filters__list { display: flex; gap: var(--space-1); margin: 0; padding: 0; list-style: none; overflow-x: auto; scrollbar-width: none; min-width: 0; }
+.filters__list::-webkit-scrollbar { display: none; }
+.filters__list .nav-link { white-space: nowrap; }
+.filters__clear, .filters__tag { flex: none; white-space: nowrap; }
+
+/* A list being replaced (new page or filter) stays in place, dimmed, until the new one arrives. */
+.trace.is-stale { opacity: 0.45; transition: opacity var(--duration-quick) var(--ease); pointer-events: none; }
+
+/* 15 · Pager: newer ← page n of m → older. An end that doesn't exist is plain disabled text, same width. */
+.pager { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-4); margin-top: var(--space-8); padding-top: var(--space-6); border-top: 1px solid var(--color-divider); }
+.pager__end { min-width: 8ch; }
+.pager__end:last-child { text-align: right; }
+.pager__end.is-disabled { color: var(--color-text-disabled); font: var(--weight-regular) var(--text-meta) / var(--leading-meta) var(--font-mono); letter-spacing: var(--tracking-meta); }
+
+/* 16 · Prose: Markdown rendered for reading (posts and project write-ups). */
+.prose { max-width: var(--width-reading); font-size: var(--text-reading); line-height: var(--leading-reading); color: var(--color-text); overflow-wrap: break-word; }
+.prose > * { margin: 0 0 var(--space-6); }
+.prose > :last-child { margin-bottom: 0; }
+.prose h2 { margin: var(--space-12) 0 var(--space-4); font: var(--weight-semibold) var(--text-title-s) / var(--leading-title-s) var(--font-sans); text-wrap: balance; }
+.prose h3 { margin: var(--space-8) 0 var(--space-3); font: var(--weight-semibold) var(--text-body) / var(--leading-body) var(--font-sans); }
+.prose h2 + *, .prose h3 + * { margin-top: 0; }
+.prose p { text-wrap: pretty; }
+.prose a { color: var(--color-text); text-decoration: underline; text-decoration-color: var(--color-border-hover); text-underline-offset: 3px; text-decoration-thickness: 1px; transition: text-decoration-color var(--duration-quick) var(--ease); }
+.prose a:hover { text-decoration-color: var(--color-text); }
+.prose a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; border-radius: var(--radius-xs); }
+.prose ul, .prose ol { padding-left: var(--space-6); }
+.prose li + li { margin-top: var(--space-2); }
+.prose li::marker { color: var(--color-text-muted); }
+.prose blockquote { margin-left: 0; padding-left: var(--space-4); border-left: 2px solid var(--color-border); color: var(--color-text-muted); }
+.prose hr { border: 0; border-top: 1px solid var(--color-divider); margin: var(--space-12) 0; }
+.prose strong { font-weight: var(--weight-semibold); }
+.prose :not(pre) > code { padding: 1px 5px; border-radius: var(--radius-xs); background: var(--color-fill-1); font: 0.85em / 1 var(--font-mono); }
+.prose img { display: block; max-width: 100%; height: auto; border: 1px solid var(--color-border); border-radius: var(--radius-sm); }
+.prose table { width: 100%; border-collapse: collapse; font-size: var(--text-small); line-height: var(--leading-small); display: block; overflow-x: auto; }
+.prose th, .prose td { padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--color-divider); text-align: left; vertical-align: top; }
+.prose th { font-weight: var(--weight-semibold); border-bottom-color: var(--color-border); }
+
+/* 17 · Code block: language label and Copy above the code; long lines scroll inside the block, never widen the page. */
+.code-block { border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-fill-1); overflow: hidden; }
+.prose > .code-block { margin-left: 0; margin-right: 0; }
+.code-block__head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); height: var(--space-8); padding: 0 var(--space-1) 0 var(--space-3); border-bottom: 1px solid var(--color-border); }
+.code-block pre { margin: 0; padding: var(--space-4); overflow-x: auto; font: var(--weight-regular) var(--text-small) / var(--leading-small) var(--font-mono); tab-size: 2; }
+.code-block code { font: inherit; }
+.copy-btn {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 7ch; height: var(--space-6); padding: 0 var(--space-2);
+  border: 0; border-radius: var(--radius-xs); background: transparent; color: var(--color-text-muted);
+  font: var(--weight-regular) var(--text-meta) / 1 var(--font-mono); letter-spacing: var(--tracking-meta);
+  transition: background-color var(--duration-quick) var(--ease), color var(--duration-quick) var(--ease);
+}
+.copy-btn:hover, .copy-btn.is-hover { background: var(--color-tint-hover); color: var(--color-text); }
+.copy-btn:active, .copy-btn.is-pressed { background: var(--color-tint-pressed); transition: none; }
+.copy-btn:focus-visible, .copy-btn.is-focus { outline: 2px solid var(--color-focus); outline-offset: 1px; }
+.copy-btn[data-copied], .copy-btn.is-selected { color: var(--color-signal); }
+.hljs-keyword, .hljs-selector-tag, .hljs-built_in, .hljs-name, .hljs-tag, .hljs-meta { color: var(--code-keyword); }
+.hljs-string, .hljs-number, .hljs-literal, .hljs-regexp, .hljs-attr, .hljs-symbol, .hljs-template-variable { color: var(--code-string); }
+.hljs-comment, .hljs-quote { color: var(--code-comment); font-style: italic; }
+.hljs-title, .hljs-section, .hljs-type, .hljs-class .hljs-title { color: var(--code-title); font-weight: var(--weight-medium); }
+
+/* 18 · Media: a cover or project image at the reading width. If it fails to load it is removed, never a broken icon. */
+.media { margin: 0 0 var(--space-12); max-width: var(--width-reading); }
+.media img { display: block; width: 100%; height: auto; border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-fill-1); }
+
+/* 19 · Article foot: tags, previous / next. */
+.article-foot { max-width: var(--width-reading); margin-top: var(--space-16); }
+.tags { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); margin: 0 0 var(--space-8); padding: 0; list-style: none; }
+.post-nav { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); padding-top: var(--space-6); border-top: 1px solid var(--color-divider); }
+.post-nav .entry { padding: var(--space-3); }
+.post-nav .entry__title { font-size: var(--text-body); line-height: var(--leading-body); }
+.post-nav__next { text-align: right; grid-column: 2; }
+
+/* 20 · Full-page state: not found / couldn't load / nothing yet, when there is nothing else to show. */
+.full-state { padding: var(--space-16) 0; max-width: var(--width-reading); }
+.full-state__title { margin: 0; font: var(--weight-semibold) var(--text-title) / var(--leading-title) var(--font-sans); letter-spacing: var(--tracking-display); text-wrap: balance; }
+.full-state__body { margin: var(--space-3) 0 0; color: var(--color-text-muted); text-wrap: pretty; }
+.full-state__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-6); margin-top: var(--space-6); }
+
+/* Draft preview: only a session sees it; a strip above the article says so. */
+.draft-banner { display: flex; align-items: baseline; gap: var(--space-2); margin-top: var(--space-6); padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); background: var(--color-warn-bg); color: var(--color-warn-text); font-size: var(--text-small); line-height: var(--leading-small); }
+.draft-banner strong { font-weight: var(--weight-semibold); }
+
+/* Skeleton pieces for inner pages. */
+.skeleton--display { height: var(--leading-display); width: 70%; }
+.skeleton--media { display: block; height: auto; aspect-ratio: 16 / 9; width: 100%; max-width: var(--width-reading); margin-bottom: var(--space-12); border-radius: var(--radius-sm); }
+
+@media (max-width: 640px) {
+  .page-head { padding: var(--space-12) 0 var(--space-8); }
+  .page-head__back { margin-bottom: var(--space-6); }
+  .post-nav { grid-template-columns: 1fr; }
+  .post-nav__next { grid-column: 1; text-align: left; }
+  .prose > .code-block { margin-left: calc(-1 * var(--gutter)); margin-right: calc(-1 * var(--gutter)); border-radius: 0; border-left: 0; border-right: 0; }
+}
+
+/* Inner pages end with room before the graph band (home sections bring their own padding). */
+main:has(> .page-head, > .full-state, > .draft-banner) { padding-bottom: var(--space-16); }

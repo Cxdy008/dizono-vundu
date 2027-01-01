@@ -148,6 +148,29 @@ describe("route protection", () => {
   });
 });
 
+describe("posts and projects reads", () => {
+  test("GET /posts/:id/adjacent is public and validates the id", async () => {
+    fakes.posts.findById.mockResolvedValue({ id: "0190a0a0-0000-7000-8000-000000000003", published: true, publishedAt: new Date() });
+    fakes.posts.findAdjacent.mockResolvedValue({ previous: null, next: { title: "Newer", slug: "newer" } });
+    const ok = await request("GET", "/posts/0190a0a0-0000-7000-8000-000000000003/adjacent");
+    expect(ok.status).toBe(200);
+    expect(await ok.json()).toEqual({ previous: null, next: { title: "Newer", slug: "newer" } });
+    expect((await request("GET", "/posts/not-a-uuid/adjacent")).status).toBe(422);
+  });
+
+  test("a project accepts and clears an optional Markdown write-up", async () => {
+    const cookie = await sessionCookie();
+    const project = { id: "0190a0a0-0000-7000-8000-000000000009", slug: "p" };
+    fakes.projects.findById.mockResolvedValue(project);
+    fakes.projects.update.mockResolvedValue([{ ...project, content: "## Why" }]);
+    expect((await request("PATCH", `/projects/${project.id}`, { body: { content: "## Why" }, cookie })).status).toBe(200);
+    expect(fakes.projects.update).toHaveBeenCalledWith(project.id, { content: "## Why" });
+    fakes.projects.update.mockResolvedValue([{ ...project, content: null }]);
+    expect((await request("PATCH", `/projects/${project.id}`, { body: { content: null }, cookie })).status).toBe(200);
+    expect((await request("PATCH", `/projects/${project.id}`, { body: { content: "   " }, cookie })).status).toBe(422);
+  });
+});
+
 describe("routing and errors", () => {
   test("routes only exist under /api, leaving the rest of the origin to the frontend", async () => {
     fakes.projects.findAll.mockResolvedValue([]);

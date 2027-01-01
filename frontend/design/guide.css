@@ -97,3 +97,9 @@ th { font: var(--weight-regular) var(--text-meta) / var(--leading-meta) var(--fo
 .matrix-variant { display: block; margin-bottom: var(--space-2); color: var(--color-text); }
 .component .states { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--space-4) var(--space-3); align-items: start; }
 .data-states { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: var(--space-4); }
+@media (max-width: 640px) { .component { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); } .component .example { padding-left: var(--space-3); padding-right: var(--space-3); } }
+/* Phones: state rows wrap instead of squeezing seven columns; wide tables scroll inside themselves, never the page. */
+@media (max-width: 640px) {
+  .states { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+  table { display: block; max-width: 100%; overflow-x: auto; }
+}

@@ -53,6 +53,12 @@
   --color-danger-action: #a33a2a; --color-danger-action-hover: #8c3022;
 
   --color-overlay: #1c1b1866;
+
+  /* Syntax colours for code blocks: three quiet hues from the palette, nothing saturated. */
+  --code-keyword: #2f6b4f;   /* signal green: keywords, tags */
+  --code-string: #7a5a12;    /* ochre: strings, numbers, literals */
+  --code-comment: #77736a;   /* placeholder grey, italic: comments */
+  --code-title: #1c1b18;     /* text colour, medium weight: function and type names */
   --color-backdrop: #fbfaf7b3;       /* frosted paper behind the command palette */
   --blur-backdrop: 8px;
 

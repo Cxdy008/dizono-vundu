@@ -13,7 +13,7 @@
 <header>
 <span class="meta">cxdy.me / design system / components</span>
 <h1>Components</h1>
-<p class="lede">The pieces the home page needs, in the order it uses them. Agent nod: option A (caret and prompt trigger) with B's trace rail and status line, picked 2027-01-01. States follow the <a class="link" href="guide-foundations.html">interaction rules</a>; CSS: <span class="code">src/styles/components.css</span>. Approved 2027-01-01.</p>
+<p class="lede">The pieces the pages need, in the order they use them: the home (01–12), then the inner pages (13–20). Agent nod: option A (caret and prompt trigger) with B's trace rail and status line, picked 2027-01-01. States follow the <a class="link" href="guide-foundations.html">interaction rules</a>; CSS: <span class="code">src/styles/components.css</span>. Approved 2027-01-01.</p>
 </header>
 <!-- 1 · Wordmark -->
 <section class="component">
@@ -213,6 +213,127 @@
       <p class="lede">Move the pointer over it. Reload the page to see it draw again.</p>
     </div>
   </section>
+<!-- 13 · Page head -->
+<section class="component" id="page-head">
+<div class="legend">
+<span class="meta">13</span><h2>Page head</h2>
+<p>The top of every inner page. A back link in mono, an optional meta line, the page's one display title, and a lede at reading size. It lines up with the home hero on the left and keeps to the reading width, so long titles balance over two or three lines instead of running across the page.</p>
+</div>
+<div>
+<div class="example"><span class="meta">list page</span><header class="page-head"><h1 class="page-head__title">Projects</h1><p class="page-head__lede">Things I've built and shipped, most recent first. Each one links to its code.</p></header></div><div class="example"><span class="meta">detail page, long title</span><header class="page-head"><a class="link link--meta page-head__back" href="#">← all posts</a><span class="page-head__meta meta">29 nov 2026 · 9 min read · Backend</span><h1 class="page-head__title">Fitting a Postgres API into 10 ms of CPU on Cloudflare Workers</h1><p class="page-head__lede">What profiling a Bun + Drizzle API showed, and the one change that removed the biggest cost from every request.</p></header></div><div class="matrix"><div class="matrix-row"><span class="meta matrix-variant">back link</span><div class="states"><div><span class="meta">normal</span><span><a class="link link--meta">← all posts</a></span></div><div><span class="meta">hover</span><span><a class="link link--meta is-hover">← all posts</a></span></div><div><span class="meta">pressed</span><span><a class="link link--meta is-hover">← all posts</a></span></div><div><span class="meta">focus</span><span><a class="link link--meta is-focus">← all posts</a></span></div><div><span class="meta">disabled</span><span class="na">— n/a</span></div><div><span class="meta">loading</span><span class="na">— n/a</span></div><div><span class="meta">selected</span><span class="na">— n/a</span></div></div></div></div>
+</div>
+</section>
+<!-- 14 · Filters -->
+<section class="component" id="filters">
+<div class="legend">
+<span class="meta">14</span><h2>Filters</h2>
+<p>Categories above the writing list, as nav links: the selected one carries the same tint and underline as the current page in the header, so there is one idea of “selected” on the site. “× clear” appears only while a filter is on. On a phone the row scrolls sideways instead of wrapping into a block. A filter lives in the URL, so a filtered list can be shared.</p>
+</div>
+<div>
+<div class="example"><span class="meta">none selected</span><div class="filters"><ul class="filters__list"><li><a class="nav-link" aria-current="page">All</a></li><li><a class="nav-link">Backend</a></li><li><a class="nav-link">Infrastructure</a></li><li><a class="nav-link">Security</a></li><li><a class="nav-link">Notes</a></li></ul></div></div><div class="example"><span class="meta">one selected</span><div class="filters"><ul class="filters__list"><li><a class="nav-link">All</a></li><li><a class="nav-link">Backend</a></li><li><a class="nav-link">Infrastructure</a></li><li><a class="nav-link" aria-current="page">Security</a></li><li><a class="nav-link">Notes</a></li></ul><a class="link link--meta filters__clear">× clear</a></div></div><div class="example"><span class="meta">tag from a post (not a category)</span><div class="filters"><ul class="filters__list"><li><a class="nav-link">All</a></li><li><a class="nav-link">Backend</a></li><li><a class="nav-link">Security</a></li></ul><span class="meta filters__tag">tag: <strong>PostgreSQL</strong></span><a class="link link--meta filters__clear">× clear</a></div></div><div class="matrix"><div class="matrix-row"><span class="meta matrix-variant">filter</span><div class="states"><div><span class="meta">normal</span><span><a class="nav-link">Security</a></span></div><div><span class="meta">hover</span><span><a class="nav-link is-hover">Security</a></span></div><div><span class="meta">pressed</span><span><a class="nav-link is-pressed">Security</a></span></div><div><span class="meta">focus</span><span><a class="nav-link is-focus">Security</a></span></div><div><span class="meta">disabled</span><span class="na">— n/a</span></div><div><span class="meta">loading</span><span class="na">— n/a</span></div><div><span class="meta">selected</span><span><a class="nav-link is-selected">Security</a></span></div></div></div></div>
+</div>
+</section>
+<!-- 15 · Pager -->
+<section class="component" id="pager">
+<div class="legend">
+<span class="meta">15</span><h2>Pager</h2>
+<p>Below a paged list: newer on the left, where you are in the middle, older on the right. An end that doesn't exist stays as grey text of the same width, so the middle never moves. While the next page loads, the current list stays on screen, dimmed, instead of turning back into a skeleton.</p>
+</div>
+<div>
+<div class="example"><span class="meta">middle page</span><nav class="pager" aria-label="Pages"><a class="link link--meta pager__end" href="#">← newer</a><span class="meta">page 2 of 5</span><a class="link link--meta pager__end" href="#">older →</a></nav></div><div class="example"><span class="meta">first page</span><nav class="pager" aria-label="Pages"><span class="pager__end is-disabled" aria-disabled="true">← newer</span><span class="meta">page 1 of 5</span><a class="link link--meta pager__end" href="#">older →</a></nav></div><div class="example"><span class="meta">loading the next page</span><ul class="trace trace--posts is-stale"><li><div class="entry"><span class="entry__meta meta">12 nov 2026 · 6 min read</span><h3 class="entry__title"><a class="entry__link">Rate limiting logins across isolates with one table</a></h3><p class="entry__text">A fixed window computed with Postgres now(), so it holds when every request can land on a different machine.</p></div></li></ul><nav class="pager" aria-label="Pages"><a class="link link--meta pager__end">← newer</a><span class="meta">page 3 of 5</span><a class="link link--meta pager__end">older →</a></nav></div><div class="matrix"><div class="matrix-row"><span class="meta matrix-variant">page link</span><div class="states"><div><span class="meta">normal</span><span><a class="link link--meta">older →</a></span></div><div><span class="meta">hover</span><span><a class="link link--meta is-hover">older →</a></span></div><div><span class="meta">pressed</span><span><a class="link link--meta is-hover">older →</a></span></div><div><span class="meta">focus</span><span><a class="link link--meta is-focus">older →</a></span></div><div><span class="meta">disabled</span><span><span class="pager__end is-disabled">older →</span></span></div><div><span class="meta">loading</span><span><span class="meta">page 3 of 5</span></span></div><div><span class="meta">selected</span><span class="na">— n/a</span></div></div></div></div>
+</div>
+</section>
+<!-- 16 · Prose -->
+<section class="component" id="prose">
+<div class="legend">
+<span class="meta">16</span><h2>Prose</h2>
+<p>Markdown rendered for reading: posts and project write-ups. Reading size (18/30) at the reading width, about 68 characters a line. Headings are sans semibold, smaller than the page title, with more space above than below so they belong to what follows. Inline code gets a light fill; links are underlined in a soft grey that darkens on hover. Raw HTML in the source is shown as text, never run.</p>
+</div>
+<div>
+<div class="example" style="padding:var(--space-8) var(--space-6)"><span class="meta">sample post body</span><div class="prose"><p>Every request to the API re-ran a function that walks the whole schema. On Workers, that cost landed on <strong>every</strong> request, not once per process.</p>
+<h2>What the profile showed</h2>
+<p>The top frame was <code>extractTablesRelationalConfig</code>, called from Drizzle’s constructor. Building the client once per isolate removed it:</p>
+<div class="code-block"><div class="code-block__head"><span class="meta">typescript</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hljs language-ts"><span class="hljs-comment">// db/client.ts — built once, at module scope</span>
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">const</span> db = <span class="hljs-title function_">drizzle</span>(pool, { schema, <span class="hljs-attr">casing</span>: <span class="hljs-string">&quot;snake_case&quot;</span> });
+
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">withRequestDb</span>&lt;T&gt;(<span class="hljs-params"><span class="hljs-attr">env</span>: <span class="hljs-title class_">Env</span>, <span class="hljs-attr">run</span>: () =&gt; <span class="hljs-title class_">Promise</span>&lt;T&gt;</span>) {
+  <span class="hljs-keyword">return</span> storage.<span class="hljs-title function_">run</span>(<span class="hljs-keyword">new</span> <span class="hljs-title class_">Pool</span>({ <span class="hljs-attr">connectionString</span>: env.<span class="hljs-property">HYPERDRIVE</span>.<span class="hljs-property">connectionString</span> }), run);
+}
+</code></pre></div>
+<ul>
+<li>Median CPU for <code>GET /api/posts</code> went from 24 ms to 16 ms.</li>
+<li>Login stayed around 31 ms: most of it is PBKDF2, on purpose.</li>
+</ul>
+<blockquote>
+<p>A Worker can’t reuse a connection across requests, but it can reuse everything that doesn’t depend on one.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Route</th>
+<th>Before</th>
+<th>After</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET /api/posts</code></td>
+<td>24 ms</td>
+<td>16 ms</td>
+</tr>
+<tr>
+<td><code>POST /api/auth/login</code></td>
+<td>33 ms</td>
+<td>31 ms</td>
+</tr>
+</tbody>
+</table>
+<p>See the <a href="https://developers.cloudflare.com/workers/platform/limits/" target="_blank" rel="noopener noreferrer">Workers limits</a> for the 10 ms budget.</p>
+</div></div>
+</div>
+</section>
+<!-- 17 · Code block -->
+<section class="component" id="code-block">
+<div class="legend">
+<span class="meta">17</span><h2>Code block</h2>
+<p>A bordered block on the light fill, with the language and a Copy button above the code. Long lines scroll inside the block; the page never widens. Three quiet syntax colours from the palette (green keywords, ochre strings and numbers, grey italic comments) plus medium-weight names. Copy is borderless: hover tints it, and after a click it reads “Copied” in green for two seconds.</p>
+</div>
+<div>
+<div class="example"><span class="meta">long line</span><div class="prose"><div class="code-block"><div class="code-block__head"><span class="meta">sql</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hljs language-sql"><span class="hljs-keyword">select</span> <span class="hljs-built_in">count</span>(<span class="hljs-operator">*</span>) <span class="hljs-keyword">from</span> login_attempts <span class="hljs-keyword">where</span> client_key <span class="hljs-operator">=</span> $<span class="hljs-number">1</span> <span class="hljs-keyword">and</span> window_start <span class="hljs-operator">&gt;</span> now() <span class="hljs-operator">-</span> <span class="hljs-type">interval</span> <span class="hljs-string">&#x27;15 minutes&#x27;</span>; <span class="hljs-comment">-- one row per client</span>
+</code></pre></div>
+</div></div><div class="matrix"><div class="matrix-row"><span class="meta matrix-variant">copy</span><div class="states"><div><span class="meta">normal</span><span><button class="copy-btn">Copy</button></span></div><div><span class="meta">hover</span><span><button class="copy-btn is-hover">Copy</button></span></div><div><span class="meta">pressed</span><span><button class="copy-btn is-pressed">Copy</button></span></div><div><span class="meta">focus</span><span><button class="copy-btn is-focus">Copy</button></span></div><div><span class="meta">disabled</span><span class="na">— n/a</span></div><div><span class="meta">loading</span><span class="na">— n/a</span></div><div><span class="meta">done</span><span><button class="copy-btn is-selected">Copied</button></span></div></div></div></div>
+</div>
+</section>
+<!-- 18 · Media -->
+<section class="component" id="media">
+<div class="legend">
+<span class="meta">18</span><h2>Media</h2>
+<p>A cover or project image at the reading width, with a thin border so light screenshots don't melt into the page. It keeps its own proportions. If it fails to load it is removed, and the text moves up; there is never a broken-image icon or an empty frame.</p>
+</div>
+<div>
+<div class="example"><span class="meta">cover</span><figure class="media" style="margin-bottom:0"><img alt="" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20680%20340%22%3E%3Crect%20width%3D%22680%22%20height%3D%22340%22%20fill%3D%22%23f4f2ed%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23b9b5ab%22%3E%3Cpath%20d%3D%22M40%20280h600M40%20280V60%22%2F%3E%3Cpath%20d%3D%22M60%20240l90-40%2090%2020%2090-80%2090%2030%2090-70%2090%2020%22%20stroke%3D%22%232f6b4f%22%20stroke-width%3D%222%22%2F%3E%3C%2Fg%3E%3Ctext%20x%3D%2260%22%20y%3D%2290%22%20font-family%3D%22monospace%22%20font-size%3D%2214%22%20fill%3D%22%235f5c55%22%3EcpuTime%20(ms)%20per%20request%3C%2Ftext%3E%3C%2Fsvg%3E"></figure></div><div class="example"><span class="meta">loading</span><span class="skeleton skeleton--media" style="margin-bottom:0"></span></div>
+</div>
+</section>
+<!-- 19 · Article foot -->
+<section class="component" id="article-foot">
+<div class="legend">
+<span class="meta">19</span><h2>Article foot</h2>
+<p>After a post: its tags (each opens the writing list filtered by it), then previous and next as two entries that use the list's hover and focus. A missing side leaves its half empty, so the other stays where it is. On a phone they stack.</p>
+</div>
+<div>
+<div class="example"><span class="meta">both sides</span><div class="article-foot" style="margin-top:0"><ul class="tags"><li><a class="link link--meta">#postgresql</a></li><li><a class="link link--meta">#cloudflare</a></li><li><a class="link link--meta">#performance</a></li></ul><nav class="post-nav" aria-label="More posts"><div class="entry"><span class="entry__meta meta">← previous</span><h3 class="entry__title"><a class="entry__link">Why the session cookie lives under /api</a></h3></div><div class="entry post-nav__next"><span class="entry__meta meta">next →</span><h3 class="entry__title"><a class="entry__link">Rate limiting logins across isolates with one table</a></h3></div></nav></div></div><div class="example"><span class="meta">newest post (no next)</span><div class="article-foot" style="margin-top:0"><nav class="post-nav" aria-label="More posts"><div class="entry"><span class="entry__meta meta">← previous</span><h3 class="entry__title"><a class="entry__link">Rate limiting logins across isolates with one table</a></h3></div></nav></div></div><div class="matrix"><div class="matrix-row"><span class="meta matrix-variant">tag</span><div class="states"><div><span class="meta">normal</span><span><a class="link link--meta">#postgresql</a></span></div><div><span class="meta">hover</span><span><a class="link link--meta is-hover">#postgresql</a></span></div><div><span class="meta">pressed</span><span><a class="link link--meta is-hover">#postgresql</a></span></div><div><span class="meta">focus</span><span><a class="link link--meta is-focus">#postgresql</a></span></div><div><span class="meta">disabled</span><span class="na">— n/a</span></div><div><span class="meta">loading</span><span class="na">— n/a</span></div><div><span class="meta">selected</span><span class="na">— n/a</span></div></div></div><div class="matrix-row"><span class="meta matrix-variant">prev / next</span><div class="states"><div><span class="meta">normal</span><span><div class="entry" style="padding:var(--space-2);display:inline-block"><span class="meta">next →</span></div></span></div><div><span class="meta">hover</span><span><div class="entry is-hover" style="padding:var(--space-2);display:inline-block"><span class="meta">next →</span></div></span></div><div><span class="meta">pressed</span><span><div class="entry is-pressed" style="padding:var(--space-2);display:inline-block"><span class="meta">next →</span></div></span></div><div><span class="meta">focus</span><span><div class="entry is-focus" style="padding:var(--space-2);display:inline-block"><span class="meta">next →</span></div></span></div><div><span class="meta">disabled</span><span class="na">— n/a</span></div><div><span class="meta">loading</span><span class="na">— n/a</span></div><div><span class="meta">selected</span><span class="na">— n/a</span></div></div></div></div>
+</div>
+</section>
+<!-- 20 · Full-page state · draft banner -->
+<section class="component" id="full-state">
+<div class="legend">
+<span class="meta">20</span><h2>Full-page state · draft banner</h2>
+<p>When a page has nothing else to show (not found, couldn't load, nothing published yet) it says so where the content would be, in the title size, with one way on. A failure is worded as a failure, and “Try again” is the same secondary button as in a section. The draft banner is for the owner only: a post opened with a session that isn't published yet gets an ochre strip saying so, above the article.</p>
+</div>
+<div>
+<div class="example"><span class="meta">not found</span><div class="full-state"><h1 class="full-state__title">This post isn't here.</h1><p class="full-state__body">It may have been renamed or taken down. The rest of the writing is still there.</p><div class="full-state__actions"><a class="link" href="#">See all posts</a></div></div></div><div class="example"><span class="meta">couldn't load</span><div class="full-state"><h1 class="full-state__title">Couldn't load this post.</h1><p class="full-state__body">Check your connection and try again.</p><div class="full-state__actions"><button class="btn-secondary">Try again</button><a class="link" href="#">See all posts</a></div></div></div><div class="example"><span class="meta">draft preview</span><p class="draft-banner" role="note"><strong>Draft</strong> — only you can see this. It isn't listed anywhere until it's published.</p></div>
+</div>
+</section>
 </main>
 <script type="module" src="behaviours.js"></script>
 </body>

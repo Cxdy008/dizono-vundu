@@ -5,6 +5,7 @@ export const projectSchema = z.object({
   title: z.string().trim().min(1),
   slug: z.string().trim().min(1),
   description: z.string().trim().min(1),
+  content: z.string().trim().min(1).nullable().optional(),
   technologies: z.array(z.string().trim().min(1)).min(1),
   githubUrl: httpUrlSchema,
   deployUrl: httpUrlSchema.nullable().optional(),

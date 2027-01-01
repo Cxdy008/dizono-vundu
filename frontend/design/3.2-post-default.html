@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3.2 · Post · default</title><link rel="stylesheet" href="board.css"></head>
+<body>
+<div class="board-label meta"><strong>3.2 · Post · default</strong><span>Meta, title, lede, cover, the Markdown body, tags and previous / next.</span><span style="margin-left:auto;display:flex;gap:var(--space-3);flex-wrap:wrap"><a href="3.2-post-default.html">default</a><a href="3.2-post-draft.html">draft preview</a><a href="3.2-post-loading.html">loading</a><a href="3.2-post-not-found.html">not found</a><a href="3.2-post-error.html">couldn't load</a></span></div>
+<div class="page">
+<header class="site-header">
+  <a class="wordmark" href="#" aria-label="cxdy, home">cxdy</a>
+  <nav class="site-header__nav" aria-label="Main"><a class="nav-link" href="#">Projects</a><a class="nav-link" href="#" aria-current="page">Writing</a></nav>
+  <div class="lang-switch" aria-label="Language"><a href="#" aria-current="true" lang="en">EN</a><a href="#" lang="pt">PT</a></div>
+  <button class="cmd-trigger" aria-haspopup="dialog"><span class="cmd-trigger__prompt" aria-hidden="true">›</span>Jump to…<kbd>⌘K</kbd></button>
+</header>
+<main>
+<header class="page-head"><a class="link link--meta page-head__back" href="#">← all posts</a><span class="page-head__meta meta">29 nov 2026 · 9 min read · Backend</span><h1 class="page-head__title">Fitting a Postgres API into 10 ms of CPU on Cloudflare Workers</h1><p class="page-head__lede">What profiling a Bun + Drizzle API on Cloudflare Workers showed, and the one change that removed the biggest cost from every request.</p></header><figure class="media"><img alt="CPU time per request before and after the change" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20680%20340%22%3E%3Crect%20width%3D%22680%22%20height%3D%22340%22%20fill%3D%22%23f4f2ed%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23b9b5ab%22%3E%3Cpath%20d%3D%22M40%20280h600M40%20280V60%22%2F%3E%3Cpath%20d%3D%22M60%20240l90-40%2090%2020%2090-80%2090%2030%2090-70%2090%2020%22%20stroke%3D%22%232f6b4f%22%20stroke-width%3D%222%22%2F%3E%3C%2Fg%3E%3Ctext%20x%3D%2260%22%20y%3D%2290%22%20font-family%3D%22monospace%22%20font-size%3D%2214%22%20fill%3D%22%235f5c55%22%3EcpuTime%20(ms)%20per%20request%3C%2Ftext%3E%3C%2Fsvg%3E"></figure><div class="prose"><p>Every request to the API re-ran a function that walks the whole schema. On Workers, that cost landed on <strong>every</strong> request, not once per process.</p>
+<h2>What the profile showed</h2>
+<p>The top frame was <code>extractTablesRelationalConfig</code>, called from Drizzle’s constructor. Building the client once per isolate removed it:</p>
+<div class="code-block"><div class="code-block__head"><span class="meta">typescript</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hljs language-ts"><span class="hljs-comment">// db/client.ts — built once, at module scope</span>
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">const</span> db = <span class="hljs-title function_">drizzle</span>(pool, { schema, <span class="hljs-attr">casing</span>: <span class="hljs-string">&quot;snake_case&quot;</span> });
+
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">withRequestDb</span>&lt;T&gt;(<span class="hljs-params"><span class="hljs-attr">env</span>: <span class="hljs-title class_">Env</span>, <span class="hljs-attr">run</span>: () =&gt; <span class="hljs-title class_">Promise</span>&lt;T&gt;</span>) {
+  <span class="hljs-keyword">return</span> storage.<span class="hljs-title function_">run</span>(<span class="hljs-keyword">new</span> <span class="hljs-title class_">Pool</span>({ <span class="hljs-attr">connectionString</span>: env.<span class="hljs-property">HYPERDRIVE</span>.<span class="hljs-property">connectionString</span> }), run);
+}
+</code></pre></div>
+<ul>
+<li>Median CPU for <code>GET /api/posts</code> went from 24 ms to 16 ms.</li>
+<li>Login stayed around 31 ms: most of it is PBKDF2, on purpose.</li>
+</ul>
+<blockquote>
+<p>A Worker can’t reuse a connection across requests, but it can reuse everything that doesn’t depend on one.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Route</th>
+<th>Before</th>
+<th>After</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET /api/posts</code></td>
+<td>24 ms</td>
+<td>16 ms</td>
+</tr>
+<tr>
+<td><code>POST /api/auth/login</code></td>
+<td>33 ms</td>
+<td>31 ms</td>
+</tr>
+</tbody>
+</table>
+<p>See the <a href="https://developers.cloudflare.com/workers/platform/limits/" target="_blank" rel="noopener noreferrer">Workers limits</a> for the 10 ms budget.</p>
+</div><footer class="article-foot"><ul class="tags"><li><a class="link link--meta" href="3.1-writing-filtered.html">#postgresql</a></li><li><a class="link link--meta" href="#">#cloudflare</a></li><li><a class="link link--meta" href="#">#performance</a></li></ul><nav class="post-nav" aria-label="More posts"><div class="entry"><span class="entry__meta meta">← previous</span><h3 class="entry__title"><a class="entry__link" href="#">Rate limiting logins across isolates with one table</a></h3></div><div class="entry post-nav__next"><span class="entry__meta meta">next →</span><h3 class="entry__title"><a class="entry__link" href="#">Signing S3 requests to Neon object storage from a Worker</a></h3></div></nav></footer>
+</main>
+<div class="graph-band"></div>
+<footer class="site-footer"><span class="meta">© 2027 Dizono Vundu</span>
+  <div class="site-footer__links"><a class="link" href="#">Email</a><a class="link" href="https://www.linkedin.com/in/dizono-vundu/">LinkedIn ↗</a><a class="link" href="https://x.com/Cxdy008">X ↗</a><a class="link" href="https://github.com/Cxdy008">GitHub ↗</a></div></footer>
+</div>
+<script type="module" src="behaviours.js"></script>
+</body></html>

@@ -50,6 +50,12 @@ export const postsService = {
   async getBySlug(slug: string, visibility: Visibility) {
     return ensureVisible(await postsRepository.findBySlug(slug), visibility);
   },
+  /** Previous (older) and next (newer) published posts. Drafts have no neighbours: 404. */
+  async adjacent(id: string) {
+    const post = ensureVisible(await postsRepository.findById(id), { includeDrafts: false });
+    if (!post.publishedAt) return { previous: null, next: null };
+    return postsRepository.findAdjacent({ id: post.id, publishedAt: post.publishedAt });
+  },
   async create({ tagIds, ...post }: CreatePost) {
     const normalizedTagIds = await validateReferences(post.categoryId, tagIds) ?? [];
     if (await postsRepository.findBySlug(post.slug)) throw new ConflictError("Post slug already exists");

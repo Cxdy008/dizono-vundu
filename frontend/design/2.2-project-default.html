@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2.2 · Project · default</title><link rel="stylesheet" href="board.css"></head>
+<body>
+<div class="board-label meta"><strong>2.2 · Project · default</strong><span>Image, links, then the Markdown write-up.</span><span style="margin-left:auto;display:flex;gap:var(--space-3);flex-wrap:wrap"><a href="2.2-project-default.html">default</a><a href="2.2-project-minimal.html">no image, no write-up, no live link</a><a href="2.2-project-loading.html">loading</a><a href="2.2-project-not-found.html">not found</a><a href="2.2-project-error.html">couldn't load</a></span></div>
+<div class="page">
+<header class="site-header">
+  <a class="wordmark" href="#" aria-label="cxdy, home">cxdy</a>
+  <nav class="site-header__nav" aria-label="Main"><a class="nav-link" href="#" aria-current="page">Projects</a><a class="nav-link" href="#">Writing</a></nav>
+  <div class="lang-switch" aria-label="Language"><a href="#" aria-current="true" lang="en">EN</a><a href="#" lang="pt">PT</a></div>
+  <button class="cmd-trigger" aria-haspopup="dialog"><span class="cmd-trigger__prompt" aria-hidden="true">›</span>Jump to…<kbd>⌘K</kbd></button>
+</header>
+<main>
+<header class="page-head"><a class="link link--meta page-head__back" href="#">← all projects</a><h1 class="page-head__title">cxdy.me — portfolio and technical blog</h1><p class="page-head__lede">The site you're on. A Bun + Elysia API on Cloudflare Workers with Postgres on Neon through Hyperdrive, image uploads in object storage, and a React front end served from the same origin.</p><div class="page-head__links"><ul class="tech meta" aria-label="Technologies"><li>TypeScript</li><li>Bun</li><li>Elysia</li><li>PostgreSQL</li><li>Cloudflare Workers</li></ul><span class="entry__actions"><a class="link" href="#">GitHub</a><a class="link" href="#">Live ↗</a></span></div></header><figure class="media"><img alt="The cxdy.me home page" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20680%20400%22%3E%3Crect%20width%3D%22680%22%20height%3D%22400%22%20fill%3D%22%23fbfaf7%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%22680%22%20height%3D%2240%22%20fill%3D%22%23f4f2ed%22%2F%3E%3Ctext%20x%3D%2224%22%20y%3D%2226%22%20font-family%3D%22sans-serif%22%20font-size%3D%2214%22%20font-weight%3D%22600%22%20fill%3D%22%231c1b18%22%3Ecxdy%3C%2Ftext%3E%3Crect%20x%3D%2268%22%20y%3D%2212%22%20width%3D%227%22%20height%3D%2216%22%20fill%3D%22%232f6b4f%22%2F%3E%3Ctext%20x%3D%2224%22%20y%3D%22120%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22600%22%20fill%3D%22%231c1b18%22%3EDizono%20Vundu%3C%2Ftext%3E%3Ctext%20x%3D%2224%22%20y%3D%22150%22%20font-family%3D%22sans-serif%22%20font-size%3D%2215%22%20fill%3D%22%235f5c55%22%3ESoftware%20developer%3C%2Ftext%3E%3Cg%20fill%3D%22%23ebe8e1%22%3E%3Crect%20x%3D%2224%22%20y%3D%22190%22%20width%3D%22420%22%20height%3D%2210%22%20rx%3D%222%22%2F%3E%3Crect%20x%3D%2224%22%20y%3D%22210%22%20width%3D%22360%22%20height%3D%2210%22%20rx%3D%222%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23b9b5ab%22%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%22290%22%20r%3D%2210%22%2F%3E%3Ccircle%20cx%3D%22130%22%20cy%3D%22290%22%20r%3D%2210%22%2F%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22290%22%20r%3D%2210%22%2F%3E%3Ccircle%20cx%3D%22270%22%20cy%3D%22290%22%20r%3D%2210%22%20fill%3D%22%232f6b4f%22%2F%3E%3Ccircle%20cx%3D%22340%22%20cy%3D%22290%22%20r%3D%2210%22%2F%3E%3Ccircle%20cx%3D%22410%22%20cy%3D%22290%22%20r%3D%2210%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"></figure><div class="prose"><p>I wanted one place to show what I build and to write about it, without paying for hosting or handing the content to a platform.</p>
+<h2>What it had to do</h2>
+<ul>
+<li>Serve a public portfolio and blog, in English and Portuguese.</li>
+<li>Give me, and only me, a way to write posts and upload images.</li>
+<li>Cost nothing to run while nobody knows it exists.</li>
+</ul>
+<h2>Decisions</h2>
+<p>The API runs on <strong>Cloudflare Workers</strong> and talks to <strong>Postgres on Neon</strong> through Hyperdrive. Workers can’t keep a connection between requests, so the database client is built once per isolate and each request borrows a pool for its own lifetime:</p>
+<div class="code-block"><div class="code-block__head"><span class="meta">typescript</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code class="hljs language-ts"><span class="hljs-keyword">export</span> <span class="hljs-keyword">const</span> db = <span class="hljs-title function_">drizzle</span>(pool, { schema, <span class="hljs-attr">casing</span>: <span class="hljs-string">&quot;snake_case&quot;</span> });
+</code></pre></div>
+<p>The free plan allows 10 ms of CPU per request. Profiling showed Drizzle rebuilding its schema map on every request; moving it to module scope took the median for the posts list from 24 ms to 16 ms.</p>
+<h2>What I’d do differently</h2>
+<p>I’d measure CPU from the first deploy instead of after it. The budget shaped more decisions than I expected, down to the password hashing.</p>
+</div>
+</main>
+<div class="graph-band"></div>
+<footer class="site-footer"><span class="meta">© 2027 Dizono Vundu</span>
+  <div class="site-footer__links"><a class="link" href="#">Email</a><a class="link" href="https://www.linkedin.com/in/dizono-vundu/">LinkedIn ↗</a><a class="link" href="https://x.com/Cxdy008">X ↗</a><a class="link" href="https://github.com/Cxdy008">GitHub ↗</a></div></footer>
+</div>
+<script type="module" src="behaviours.js"></script>
+</body></html>

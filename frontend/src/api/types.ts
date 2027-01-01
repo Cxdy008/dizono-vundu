@@ -36,3 +36,12 @@ export type Page<T> = {
   data: T[];
   meta: { page: number; limit: number; total: number; totalPages: number };
 };
+
+/** `GET /api/projects/slug/:slug`: the list fields plus the optional Markdown write-up. */
+export type ProjectDetail = Project & { content: string | null };
+
+/** `GET /api/posts/slug/:slug`: everything, including the Markdown body (no computed reading time). */
+export type PostDetail = Omit<PostSummary, "readingMinutes"> & { content: string };
+
+export type PostLink = { title: string; slug: string };
+export type Adjacent = { previous: PostLink | null; next: PostLink | null };

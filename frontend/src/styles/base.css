@@ -12,4 +12,5 @@ body {
 img, svg { max-width: 100%; }
 button { cursor: default; }
 :focus:not(:focus-visible) { outline: none; }
-body { overflow-x: clip; }   /* the graph band is 100vw wide; a vertical scrollbar must not add sideways scroll */
+/* The graph band is 100vw wide, and 100vw includes a classic vertical scrollbar: clip it so it never adds sideways scroll. */
+html, body { overflow-x: clip; }

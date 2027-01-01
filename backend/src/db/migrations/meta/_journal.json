@@ -50,6 +50,13 @@
       "when": 1795897270837,
       "tag": "0006_chunky_rafael_vega",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1798841438181,
+      "tag": "0007_smart_firebird",
+      "breakpoints": true
     }
   ]
 }
