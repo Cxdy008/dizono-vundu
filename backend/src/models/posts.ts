@@ -28,6 +28,8 @@ export const listPostsQuerySchema = z.object({
   limit: z.coerce.number().int().min(1).max(50).default(10),
   category: z.string().trim().min(1).optional(),
   tag: z.string().trim().min(1).optional(),
+  /** Include drafts in the list. Only honoured for a session; the public site never asks. */
+  drafts: z.stringbool().optional(),
 });
 
 export type ListPostsQuery = z.infer<typeof listPostsQuerySchema>;

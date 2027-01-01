@@ -1,0 +1,15 @@
+/* Document base for the app (the design boards use design/board.css for the same). */
+*, *::before, *::after { box-sizing: border-box; }
+/* Always reserve the scrollbar's space, so locking scroll (the ⌘K palette) doesn't widen the page and shift it sideways. */
+html { -webkit-text-size-adjust: 100%; scrollbar-gutter: stable; }
+body {
+  margin: 0;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: var(--weight-regular) var(--text-body) / var(--leading-body) var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+img, svg { max-width: 100%; }
+button { cursor: default; }
+:focus:not(:focus-visible) { outline: none; }
+body { overflow-x: clip; }   /* the graph band is 100vw wide; a vertical scrollbar must not add sideways scroll */
