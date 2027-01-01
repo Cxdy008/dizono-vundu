@@ -57,6 +57,13 @@
       "when": 1798841438181,
       "tag": "0007_smart_firebird",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1798842339542,
+      "tag": "0008_pink_dagger",
+      "breakpoints": true
     }
   ]
 }

@@ -20,6 +20,8 @@ export const projects = pgTable("projects", {
   githubUrl: text("github_url").notNull(),
   deployUrl: text("deploy_url"),
   imageUrl: text("image_url"),
+  /** Original language ("en" | "pt"); translations live in the translations tables. */
+  lang: varchar("lang", { length: 2 }).default("en").notNull(),
   featured: boolean().default(false).notNull(),
   order: integer(),
   createdAt: timestamp("created_at").defaultNow().notNull(),

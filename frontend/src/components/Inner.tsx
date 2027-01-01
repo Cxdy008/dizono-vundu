@@ -1,16 +1,18 @@
 // Pieces for the inner pages (guide › Components 13–20), on the classes in components.css.
 import { useState, type ReactNode } from "react";
 import { Link } from "react-router";
-import { useStrings } from "../i18n/language";
+import { useLang, useStrings } from "../i18n/language";
+import type { Lang } from "../i18n/strings";
 
 /** 13 · Back link, meta line, the page's one display title, a lede, then optional links. */
-export function PageHead({ back, meta, title, lede, children }: { back?: { label: string; to: string }; meta?: ReactNode; title: string; lede?: string; children?: ReactNode }) {
+/** `lang` is the language of the title and lede, when it may differ from the page's. */
+export function PageHead({ back, meta, title, lede, lang, children }: { back?: { label: string; to: string }; meta?: ReactNode; title: string; lede?: string; lang?: Lang; children?: ReactNode }) {
   return (
     <header className="page-head">
       {back && <Link className="link link--meta page-head__back" to={back.to}>{back.label}</Link>}
       {meta && <span className="page-head__meta meta">{meta}</span>}
-      <h1 className="page-head__title">{title}</h1>
-      {lede && <p className="page-head__lede">{lede}</p>}
+      <h1 className="page-head__title" lang={lang}>{title}</h1>
+      {lede && <p className="page-head__lede" lang={lang}>{lede}</p>}
       {children}
     </header>
   );
@@ -45,5 +47,27 @@ export function Media({ src, alt }: { src: string; alt: string }) {
     <figure className="media">
       <img src={src} alt={alt} onError={() => setFailed(true)} />
     </figure>
+  );
+}
+
+/** 06 · "PT" / "EN" after a title whose text isn't in the page's language. Nothing when it is. */
+export function LangMark({ lang }: { lang: Lang }) {
+  const page = useLang();
+  const t = useStrings();
+  if (lang === page) return null;
+  const label = t.pages.language.mark(t.pages.language.names[lang]);
+  return <span className="lang-mark" title={label}><span aria-hidden="true">{lang.toUpperCase()}</span><span className="visually-hidden">{label}</span></span>;
+}
+
+/** 21 · "This post is only in English." when the original is shown on a page in the other language. */
+export function LangNote({ lang, text, className = "" }: { lang: Lang; text: (name: string) => string; className?: string }) {
+  const page = useLang();
+  const t = useStrings();
+  if (lang === page) return null;
+  return (
+    <p className={`lang-note ${className}`.trim()}>
+      <span className="lang-mark" aria-hidden="true">{lang.toUpperCase()}</span>
+      {text(t.pages.language.names[lang])}
+    </p>
   );
 }

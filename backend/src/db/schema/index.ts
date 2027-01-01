@@ -5,6 +5,7 @@ import * as tags from "./tags";
 import * as projects from "./projects";
 import * as users from "./users";
 import * as loginAttempts from "./login-attempts";
+import * as translations from "./translations";
 
 export const schema = {
   ...categories,
@@ -14,6 +15,7 @@ export const schema = {
   ...projects,
   ...users,
   ...loginAttempts,
+  ...translations,
 };
 
 export * from "./categories";
@@ -23,3 +25,4 @@ export * from "./tags";
 export * from "./projects";
 export * from "./users";
 export * from "./login-attempts";
+export * from "./translations";

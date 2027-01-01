@@ -1,23 +1,45 @@
 import { projectsRepository } from "@/repositories/projectsRepository";
-import type { createProject, ListProjectsQuery, updateProject } from "@/models/projects";
+import type { createProject, ListProjectsQuery, ProjectTranslationInput, updateProject } from "@/models/projects";
+import type { Lang } from "@/models/lang";
+import { translationsRepository } from "@/repositories/translationsRepository";
+import { localizeProject, localizeProjects } from "./localize";
 import { ConflictError, NotFoundError } from "@/errors";
 import { hasChanges } from "@/lib/hasChanges";
 
 const notFound = () => new NotFoundError("Project not found");
 
 export const projectsService = {
-  list: (query: ListProjectsQuery) => projectsRepository.findAll(query),
+  list: async ({ lang, ...query }: ListProjectsQuery) => localizeProjects(await projectsRepository.findAll(query), lang),
 
-  get: async (id: string) => {
+  get: async (id: string, lang?: Lang) => {
     const project = await projectsRepository.findById(id);
     if (!project) throw notFound();
-    return project;
+    return localizeProject(project, lang);
   },
 
-  getBySlug: async (slug: string) => {
+  getBySlug: async (slug: string, lang?: Lang) => {
     const project = await projectsRepository.findBySlug(slug);
     if (!project) throw notFound();
-    return project;
+    return localizeProject(project, lang);
+  },
+
+  translations: async (id: string) => {
+    if (!await projectsRepository.findById(id)) throw notFound();
+    return translationsRepository.listForProject(id);
+  },
+
+  putTranslation: async (id: string, lang: Lang, input: ProjectTranslationInput) => {
+    const project = await projectsRepository.findById(id);
+    if (!project) throw notFound();
+    if (project.lang === lang) throw new ConflictError(`The project is already written in ${lang}`);
+    const [row] = await translationsRepository.upsertProject({ projectId: id, lang, ...input });
+    return row;
+  },
+
+  deleteTranslation: async (id: string, lang: Lang) => {
+    const [row] = await translationsRepository.deleteProject(id, lang);
+    if (!row) throw new NotFoundError("Translation not found");
+    return row;
   },
 
   create: async (project: createProject) => {
@@ -36,6 +58,9 @@ export const projectsService = {
       if (projectWithSlug && projectWithSlug.id !== id) {
         throw new ConflictError("Project slug already exists");
       }
+    }
+    if (project.lang && project.lang !== existing.lang && await translationsRepository.findProject(id, project.lang)) {
+      throw new ConflictError(`A ${project.lang} translation exists; delete it before making ${project.lang} the original`);
     }
     if (!hasChanges(project)) return existing;
     const [updated] = await projectsRepository.update(id, project);

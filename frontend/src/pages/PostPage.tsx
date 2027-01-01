@@ -2,7 +2,7 @@ import { Link, useParams } from "react-router";
 import { api } from "../api/client";
 import type { PostDetail } from "../api/types";
 import { useResource } from "../api/useResource";
-import { FullState, Media, PageHead, RetryButton } from "../components/Inner";
+import { FullState, LangNote, Media, PageHead, RetryButton } from "../components/Inner";
 import { Prose } from "../components/Prose";
 import { readingMinutes } from "../content/readingTime";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
@@ -17,7 +17,7 @@ export function PostPage() {
   const lang = useLang();
   const t = useStrings();
   const w = t.pages.writing;
-  const post = useResource((signal) => api.post(slug, signal), [slug]);
+  const post = useResource((signal) => api.post(slug, lang, signal), [slug, lang]);
   const all = localePath(lang, "/writing");
   const data = post.state.status === "ok" && !post.refreshing ? post.state.data : null;
   useDocumentTitle(data ? data.title : post.state.status === "error" ? (post.state.notFound ? w.notFoundTitle : w.errorTitle) : null, data?.summary);
@@ -56,9 +56,11 @@ export function PostPage() {
       {!data.published && (
         <p className="draft-banner" role="note"><strong>{w.draft}</strong> {w.draftNote}</p>
       )}
-      <PageHead back={{ label: w.back, to: all }} meta={meta} title={data.title} lede={data.summary} />
+      <PageHead back={{ label: w.back, to: all }} meta={meta} title={data.title} lede={data.summary} lang={data.lang}>
+        <LangNote lang={data.lang} text={t.pages.language.post} />
+      </PageHead>
       {data.coverImage && <Media key={data.coverImage} src={data.coverImage} alt="" />}
-      <Prose source={data.content} />
+      <Prose source={data.content} lang={data.lang} />
       <ArticleFoot post={data} />
     </article>
   );
@@ -70,8 +72,8 @@ function ArticleFoot({ post }: { post: PostDetail }) {
   const t = useStrings();
   const w = t.pages.writing;
   const adjacent = useResource(
-    (signal) => (post.published ? api.adjacent(post.id, signal) : Promise.resolve({ previous: null, next: null })),
-    [post.id, post.published],
+    (signal) => (post.published ? api.adjacent(post.id, lang, signal) : Promise.resolve({ previous: null, next: null })),
+    [post.id, post.published, lang],
   );
   const links = adjacent.state.status === "ok" ? adjacent.state.data : null;
   const hasNav = Boolean(links?.previous || links?.next);
@@ -91,13 +93,13 @@ function ArticleFoot({ post }: { post: PostDetail }) {
           {links?.previous && (
             <div className="entry">
               <span className="entry__meta meta">{w.previous}</span>
-              <h3 className="entry__title"><Link className="entry__link" to={localePath(lang, `/writing/${links.previous.slug}`)}>{links.previous.title}</Link></h3>
+              <h3 className="entry__title"><Link className="entry__link" to={localePath(lang, `/writing/${links.previous.slug}`)} lang={links.previous.lang}>{links.previous.title}</Link></h3>
             </div>
           )}
           {links?.next && (
             <div className="entry post-nav__next">
               <span className="entry__meta meta">{w.next}</span>
-              <h3 className="entry__title"><Link className="entry__link" to={localePath(lang, `/writing/${links.next.slug}`)}>{links.next.title}</Link></h3>
+              <h3 className="entry__title"><Link className="entry__link" to={localePath(lang, `/writing/${links.next.slug}`)} lang={links.next.lang}>{links.next.title}</Link></h3>
             </div>
           )}
         </nav>
