@@ -10,7 +10,8 @@
     "db:migrate": "bun --env-file .env src/db/migrate.ts",
     "user:set": "bun --env-file .env src/scripts/setUser.ts",
     "worker:dev": "wrangler dev",
-    "worker:deploy": "wrangler deploy",
+    "deploy": "bun run --cwd ../frontend build && wrangler deploy",
+    "deploy:check": "bun run --cwd ../frontend build && wrangler versions upload",
     "worker:types": "wrangler types"
   },
   "dependencies": {
