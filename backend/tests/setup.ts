@@ -8,6 +8,11 @@ Object.assign(Bun.env, {
   JWT_SECRET: "test-secret-that-is-at-least-32-characters-long",
   CORS_ORIGIN: "http://localhost:5173",
 });
+// Bun loads the local .env into tests too: external services configured there (OpenRouter,
+// object storage) must never be reached from a test. Tests that need them configure `env` themselves.
+for (const key of ["OPENROUTER_API_KEY", "OPENROUTER_MODEL", "AWS_ACCESS_KEY_ID", "AWS_SECRET_ACCESS_KEY", "AWS_ENDPOINT_URL_S3", "AWS_REGION"]) {
+  delete Bun.env[key];
+}
 
 const repositories = {
   "../src/repositories/postsRepository": { postsRepository: fakes.posts },

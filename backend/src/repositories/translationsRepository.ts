@@ -5,6 +5,13 @@ import type { Lang } from "@/models/lang";
 import { and, asc, eq, inArray } from "drizzle-orm";
 
 export const translationsRepository = {
+  /** Which languages each of these posts is translated into (for the admin's lists). */
+  postLangs: (postIds: string[]) => postIds.length
+    ? db.select({ id: postTranslations.postId, lang: postTranslations.lang }).from(postTranslations).where(inArray(postTranslations.postId, postIds))
+    : Promise.resolve([]),
+  projectLangs: (projectIds: string[]) => projectIds.length
+    ? db.select({ id: projectTranslations.projectId, lang: projectTranslations.lang }).from(projectTranslations).where(inArray(projectTranslations.projectId, projectIds))
+    : Promise.resolve([]),
   /** Title, summary and reading time of these posts in `lang`, for lists (no content). */
   postsIn: (postIds: string[], lang: Lang) => db.select({
     postId: postTranslations.postId,

@@ -56,3 +56,12 @@ export async function localizeProject<T extends ProjectLike & { content: string 
     contentLang: t.content ? lang : project.lang,
   };
 }
+
+/** Adds `translations` (the languages each item is translated into), for the admin's lists. */
+export async function withTranslationLangs<T extends { id: string }>(items: T[], kind: "posts" | "projects"): Promise<(T & { translations: string[] })[]> {
+  const ids = items.map((item) => item.id);
+  const rows = kind === "posts" ? await translationsRepository.postLangs(ids) : await translationsRepository.projectLangs(ids);
+  const byId = new Map<string, string[]>();
+  for (const row of rows) byId.set(row.id, [...(byId.get(row.id) ?? []), row.lang].sort());
+  return items.map((item) => ({ ...item, translations: byId.get(item.id) ?? [] }));
+}

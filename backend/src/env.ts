@@ -18,6 +18,11 @@ const envSchema = z.object({
   AWS_ENDPOINT_URL_S3: z.url().optional(),
   AWS_REGION: z.string().min(1).optional(),
   STORAGE_BUCKET: z.string().min(1).default("uploads"),
+  // OpenRouter, for draft translations in the admin. Optional: without a key the
+  // translate route answers 503 and the admin says automatic translation is off.
+  OPENROUTER_API_KEY: z.string().min(1).optional(),
+  // Any OpenRouter model id (e.g. "provider/model"); required together with the key.
+  OPENROUTER_MODEL: z.string().min(1).optional(),
 });
 
 // process.env works in Bun and in Workers (nodejs_compat populates it from vars and secrets).

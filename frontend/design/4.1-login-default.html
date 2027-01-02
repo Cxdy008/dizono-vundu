@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4.1 · Login · default</title><link rel="stylesheet" href="board.css"></head>
+<body>
+<div class="board-label meta"><strong>4.1 · Login · default</strong><span>Split: the form centred on the left; on the right the site&#x27;s graph band fills a panel, with the API status at its foot (real: GET /api/health). Only one account; no sign-up.</span><span style="margin-left:auto;display:flex;gap:var(--space-3);flex-wrap:wrap"><a href="4.1-login-default.html">default</a><a href="4.1-login-signing-in.html">a entrar</a><a href="4.1-login-wrong.html">dados errados</a><a href="4.1-login-locked.html">bloqueado</a><a href="4.1-login-expired.html">sessão terminou</a></span></div>
+<div class="login">
+<div class="login__side">
+  <span class="admin-header__mark"><a class="wordmark" href="#" aria-label="cxdy, site">cxdy</a><span class="meta">admin</span></span>
+  <form class="login__form">
+    <h1 class="login__title">Entrar</h1>
+    <p class="login__lede">Posts, projetos e traduções do cxdy.me.</p>
+    
+    <label class="field"><span class="field__label">Email</span><input class="input" type="email" autocomplete="username" value=""></label>
+    <label class="field"><span class="field__label">Password</span><input class="input" type="password" autocomplete="current-password" value=""></label>
+    
+    <button class="btn-primary">Entrar</button>
+  </form>
+  <div class="login__foot"><a class="link link--meta" href="#">← voltar ao site</a><span class="meta">sessão de 7 dias</span></div>
+</div>
+<aside class="login__panel" aria-hidden="true">
+  <div class="graph-band"></div>
+  <div class="login__log"><span class="status meta">API · a responder · 41 ms</span><span class="meta">último post publicado · há 4 dias</span></div>
+</aside>
+</div>
+<script type="module" src="behaviours.js"></script>
+</body></html>

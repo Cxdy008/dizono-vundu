@@ -9,12 +9,15 @@ const withRelations = { category: true, tags: { with: { tag: true } } } as const
 
 export type PostFilters = {
   publishedOnly: boolean;
+  /** Only drafts (false) or only published posts (true); undefined for both. */
+  published?: boolean;
   categoryId?: string;
   tagId?: string;
 };
 
-const filtersToWhere = ({ publishedOnly, categoryId, tagId }: PostFilters): SQL | undefined => and(
+const filtersToWhere = ({ publishedOnly, published, categoryId, tagId }: PostFilters): SQL | undefined => and(
   publishedOnly ? eq(posts.published, true) : undefined,
+  published === undefined ? undefined : eq(posts.published, published),
   categoryId ? eq(posts.categoryId, categoryId) : undefined,
   tagId
     ? inArray(posts.id, db.select({ id: postTags.postId }).from(postTags).where(eq(postTags.tagId, tagId)))
@@ -57,6 +60,14 @@ export const postsRepository = {
       db.$count(posts, where),
     ]);
     return { items, total };
+  },
+  /** How many posts match the filters, split into drafts and published (for the admin's tabs). */
+  async countByStatus(filters: PostFilters) {
+    const rows = await db.select({ published: posts.published, n: sql<number>`count(*)::int` })
+      .from(posts).where(filtersToWhere(filters)).groupBy(posts.published);
+    const draft = rows.find((r) => !r.published)?.n ?? 0;
+    const published = rows.find((r) => r.published)?.n ?? 0;
+    return { all: draft + published, draft, published };
   },
   findById: (id: string) => db.query.posts.findFirst({
     where: (posts, { eq }) => eq(posts.id, id),

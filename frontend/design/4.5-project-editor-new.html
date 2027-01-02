@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4.5 · Editor de projeto · novo</title><link rel="stylesheet" href="board.css"></head>
+<body>
+<div class="board-label meta"><strong>4.5 · Editor de projeto · novo</strong><span>New project: empty, language to choose; no delete or preview until saved.</span><span style="margin-left:auto;display:flex;gap:var(--space-3);flex-wrap:wrap"><a href="4.5-project-editor-edit.html">editar</a><a href="4.5-project-editor-translation.html">tradução sem texto longo</a><a href="4.5-project-editor-new.html">novo</a></span></div>
+<div class="page">
+<header class="admin-header">
+  <span class="admin-header__mark"><a class="wordmark" href="#" aria-label="cxdy, admin">cxdy</a><span class="meta">admin</span></span>
+  <nav class="admin-header__nav" aria-label="Admin"><a class="nav-link" href="#">Posts</a><a class="nav-link" href="#" aria-current="page">Projetos</a><a class="nav-link" href="#">Categorias e tags</a></nav>
+  <span class="admin-header__end"><a class="link" href="#">Ver site ↗</a><button class="btn-secondary">Sair</button></span>
+</header>
+<main class="admin-main">
+<a class="link link--meta" href="4.4-projects-default.html">← todos os projetos</a><div class="admin-head" style="margin-top:var(--space-3)"><h1 class="admin-head__title">Novo projeto</h1></div><form class="form-grid">
+<label class="field field--wide"><span class="field__label">Título</span><input class="input" value="" placeholder="Nome do projeto"></label>
+<label class="field"><span class="field__label">Slug</span><input class="input input--mono" value=""><span class="field__hint">cxdy.me/projects/<span class="code">…</span></span></label>
+<fieldset class="field fieldset"><legend class="field__label">Língua original <span class="meta">obrigatória</span></legend><div class="choice-row"><label class="check"><input type="radio" name="lang"> Português</label><label class="check"><input type="radio" name="lang"> English</label></div><span class="field__hint">A língua em que escreves. A outra fica para a tradução.</span></fieldset>
+<label class="field field--wide"><span class="field__label">Descrição <span class="meta">1 a 3 frases, aparece nas listas</span></span><textarea class="textarea" rows="2"></textarea></label>
+<div class="field field--wide"><span class="field__label">Tecnologias</span><div class="chip-input"><input placeholder="Adicionar… (Enter)"></div></div>
+<label class="field"><span class="field__label">GitHub</span><input class="input input--mono" value="" placeholder="https://github.com/…"></label>
+<label class="field"><span class="field__label">Site <span class="meta">opcional</span></span><input class="input input--mono" value="" placeholder="https://…"></label>
+<div class="field"><span class="field__label">Na home</span><div class="choice-row"><label class="check"><input type="checkbox"> Em destaque</label></div></div>
+<label class="field"><span class="field__label">Ordem <span class="meta">opcional</span></span><input class="input" type="number" value="" style="max-width:96px"></label>
+<div class="field field--wide"><span class="field__label">Imagem <span class="meta">opcional</span></span><div class="upload"><div class="upload__body"><span>Arrasta uma imagem ou <a class="link" href="#">escolhe um ficheiro</a></span><span class="meta">PNG, JPG, WebP, GIF, AVIF · até 5 MB</span></div></div></div>
+<div class="field field--wide"><span class="field__label">Texto longo <span class="meta">opcional · o problema, as decisões, o que mudarias</span></span>
+<div class="md-toolbar"><button type="button" class="btn-secondary">Inserir imagem</button><span>Markdown · a linha onde estás mostra os símbolos</span><span class="md-toolbar__end meta">420 palavras · 2 min</span></div>
+<div class="md-editor"><div class="md-line md-placeholder">Opcional. O problema, as decisões, o que mudarias.</div></div></div>
+</form><div class="save-bar"><span class="save-bar__state">Sem alterações</span><span class="save-bar__actions"><button class="btn-primary">Guardar</button></span></div>
+</main>
+</div>
+<script type="module" src="behaviours.js"></script>
+</body></html>

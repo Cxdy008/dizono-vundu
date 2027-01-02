@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4.5 · Editor de projeto · editar</title><link rel="stylesheet" href="board.css"></head>
+<body>
+<div class="board-label meta"><strong>4.5 · Editor de projeto · editar</strong><span>Editing a project: technologies as entered chips, links, featured and order, image, the optional write-up in the live editor.</span><span style="margin-left:auto;display:flex;gap:var(--space-3);flex-wrap:wrap"><a href="4.5-project-editor-edit.html">editar</a><a href="4.5-project-editor-translation.html">tradução sem texto longo</a><a href="4.5-project-editor-new.html">novo</a></span></div>
+<div class="page">
+<header class="admin-header">
+  <span class="admin-header__mark"><a class="wordmark" href="#" aria-label="cxdy, admin">cxdy</a><span class="meta">admin</span></span>
+  <nav class="admin-header__nav" aria-label="Admin"><a class="nav-link" href="#">Posts</a><a class="nav-link" href="#" aria-current="page">Projetos</a><a class="nav-link" href="#">Categorias e tags</a></nav>
+  <span class="admin-header__end"><a class="link" href="#">Ver site ↗</a><button class="btn-secondary">Sair</button></span>
+</header>
+<main class="admin-main">
+<a class="link link--meta" href="4.4-projects-default.html">← todos os projetos</a><div class="admin-head" style="margin-top:var(--space-3)"><h1 class="admin-head__title">cxdy.me — portfolio and technical blog</h1><span class="admin-head__end"><span class="state-pill state-pill--neutral">Destaque</span></span></div><div class="tabs" role="tablist"><button role="tab" aria-selected="true">Original (EN)</button><button role="tab" aria-selected="false">Tradução (PT)</button></div><form class="form-grid">
+<label class="field field--wide"><span class="field__label">Título</span><input class="input" value="cxdy.me — portfolio and technical blog" placeholder="Nome do projeto"></label>
+<label class="field"><span class="field__label">Slug</span><input class="input input--mono" value="cxdy-me"><span class="field__hint">cxdy.me/projects/<span class="code">cxdy-me</span></span></label>
+<fieldset class="field fieldset"><legend class="field__label">Língua original</legend><div class="choice-row"><label class="check"><input type="radio" name="lang"> Português</label><label class="check"><input type="radio" name="lang" checked> English</label></div><span class="field__hint">A língua em que escreves. A outra fica para a tradução.</span></fieldset>
+<label class="field field--wide"><span class="field__label">Descrição <span class="meta">1 a 3 frases, aparece nas listas</span></span><textarea class="textarea" rows="2">A Bun + Elysia API on Cloudflare Workers with Postgres on Neon through Hyperdrive, and a React front end served from the same origin.</textarea></label>
+<div class="field field--wide"><span class="field__label">Tecnologias</span><div class="chip-input"><span class="chip">TypeScript<button type="button" class="chip__remove" aria-label="Remover TypeScript">×</button></span><span class="chip">Bun<button type="button" class="chip__remove" aria-label="Remover Bun">×</button></span><span class="chip">Elysia<button type="button" class="chip__remove" aria-label="Remover Elysia">×</button></span><span class="chip">Drizzle<button type="button" class="chip__remove" aria-label="Remover Drizzle">×</button></span><span class="chip">PostgreSQL<button type="button" class="chip__remove" aria-label="Remover PostgreSQL">×</button></span><span class="chip">React<button type="button" class="chip__remove" aria-label="Remover React">×</button></span><span class="chip">Cloudflare Workers<button type="button" class="chip__remove" aria-label="Remover Cloudflare Workers">×</button></span><input placeholder="Adicionar… (Enter)"></div></div>
+<label class="field"><span class="field__label">GitHub</span><input class="input input--mono" value="https://github.com/Cxdy008/dizono-vundu" placeholder="https://github.com/…"></label>
+<label class="field"><span class="field__label">Site <span class="meta">opcional</span></span><input class="input input--mono" value="https://cxdy.me" placeholder="https://…"></label>
+<div class="field"><span class="field__label">Na home</span><div class="choice-row"><label class="check"><input type="checkbox" checked> Em destaque</label></div></div>
+<label class="field"><span class="field__label">Ordem <span class="meta">opcional</span></span><input class="input" type="number" value="1" style="max-width:96px"></label>
+<div class="field field--wide"><span class="field__label">Imagem <span class="meta">opcional</span></span><div class="upload"><img class="upload__preview" alt="" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 9%22%3E%3Crect width=%2216%22 height=%229%22 fill=%22%23ebe8e1%22/%3E%3Cpath d=%22M0 7 5 3l4 3 3-2 4 3v2H0z%22 fill=%22%23b9b5ab%22/%3E%3C/svg%3E"><div class="upload__body"><span class="upload__name">images/0190a0a0-7f3c-7a11-9c4e-5d2b8f1e0a44.webp</span><span class="upload__actions"><a class="link" href="#">Substituir</a><button class="btn-quiet-danger">Remover</button></span></div></div></div>
+<div class="field field--wide"><span class="field__label">Texto longo <span class="meta">opcional · o problema, as decisões, o que mudarias</span></span>
+<div class="md-toolbar"><button type="button" class="btn-secondary">Inserir imagem</button><span>Markdown · a linha onde estás mostra os símbolos</span><span class="md-toolbar__end meta">420 palavras · 2 min</span></div>
+<div class="md-editor"><div class="md-line">I wanted one place to show what I build, and to keep it cheap enough to leave running for years.</div>
+<div class="md-line md-block-start md-h2"><span class="md-mark">## </span>Decisions</div>
+<div class="md-line md-li">One Worker serves the API and the site, so there is no CORS and one domain.</div>
+<div class="md-line md-li is-active"><span class="md-mark">- </span>Postgres on Neon through Hyperdrive, with <span class="md-mark">[</span><span class="md-link">placement next to the database</span><span class="md-mark">](https://developers.cloudflare.com/…)</span>.</div></div></div>
+</form><div class="save-bar"><span class="save-bar__state">Sem alterações</span><span class="save-bar__actions"><button class="btn-quiet-danger">Apagar</button><a class="link" href="#">Ver no site ↗</a><button class="btn-primary">Guardar</button></span></div>
+</main>
+</div>
+<script type="module" src="behaviours.js"></script>
+</body></html>

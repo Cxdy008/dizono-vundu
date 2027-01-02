@@ -11,7 +11,8 @@ export const projectSchema = z.object({
   githubUrl: httpUrlSchema,
   deployUrl: httpUrlSchema.nullable().optional(),
   imageUrl: imageRefSchema.nullable().optional(),
-  lang: langSchema.optional(),
+  // Chosen when creating, never defaulted (see postSchema).
+  lang: langSchema,
   featured: z.boolean().optional(),
   order: z.number().int().nullable().optional(),
 })
@@ -20,6 +21,8 @@ export const updateProjectSchema = projectSchema.partial()
 
 export const listProjectsQuerySchema = z.object({
   featured: z.stringbool().optional(),
+  /** The admin's list: originals plus their translation languages. Only honoured for a session. */
+  admin: z.stringbool().optional(),
   lang: langSchema.optional(),
 })
 
