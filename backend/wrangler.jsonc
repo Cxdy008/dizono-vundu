@@ -11,6 +11,17 @@
     // The frontend is served from the same origin, so this only matters for other origins.
     "CORS_ORIGIN": "https://cxdy.me"
   },
+  // The same Worker serves the site: the built frontend is uploaded as static assets.
+  // Only /api/* runs the script; every other path is a file, or index.html for the
+  // React router (asset requests don't invoke the Worker, so they cost no CPU).
+  // Build the frontend first: `bun run deploy` does both.
+  "assets": {
+    "directory": "../frontend/dist",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  // www.cxdy.me redirects here with a zone Redirect Rule (not part of this file).
+  "routes": [{ "pattern": "cxdy.me", "custom_domain": true }],
   // Secrets (never in this file): JWT_SECRET, the Neon storage credentials
   // (AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_ENDPOINT_URL_S3, AWS_REGION) and,
   // for draft translations, OPENROUTER_API_KEY and OPENROUTER_MODEL.
