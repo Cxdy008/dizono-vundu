@@ -2,14 +2,18 @@ import { projectsRepository } from "@/repositories/projectsRepository";
 import type { createProject, ListProjectsQuery, ProjectTranslationInput, updateProject } from "@/models/projects";
 import type { Lang } from "@/models/lang";
 import { translationsRepository } from "@/repositories/translationsRepository";
-import { localizeProject, localizeProjects } from "./localize";
+import { localizeProject, localizeProjects, withTranslationLangs } from "./localize";
 import { ConflictError, NotFoundError } from "@/errors";
 import { hasChanges } from "@/lib/hasChanges";
 
 const notFound = () => new NotFoundError("Project not found");
 
 export const projectsService = {
-  list: async ({ lang, ...query }: ListProjectsQuery) => localizeProjects(await projectsRepository.findAll(query), lang),
+  /** A session asking for `admin` gets the originals with their `translations`; everyone else a localized list. */
+  list: async ({ lang, admin, ...query }: ListProjectsQuery, { isSession }: { isSession: boolean } = { isSession: false }) => {
+    const items = await projectsRepository.findAll(query);
+    return isSession && admin ? withTranslationLangs(items, "projects") : localizeProjects(items, lang);
+  },
 
   get: async (id: string, lang?: Lang) => {
     const project = await projectsRepository.findById(id);

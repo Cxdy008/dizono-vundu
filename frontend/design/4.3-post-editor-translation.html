@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4.3 · Editor de post · tradução · rascunho gerado</title><link rel="stylesheet" href="board.css"></head>
+<body>
+<div class="board-label meta"><strong>4.3 · Editor de post · tradução · rascunho gerado</strong><span>Translation tab (PT) right after “Gerar rascunho da tradução”: fields filled for review, the warn strip, nothing saved yet. Code stays untranslated.</span><span style="margin-left:auto;display:flex;gap:var(--space-3);flex-wrap:wrap"><a href="4.3-post-editor-new.html">novo</a><a href="4.3-post-editor-edit.html">editar · por guardar</a><a href="4.3-post-editor-translation.html">tradução · rascunho gerado</a><a href="4.3-post-editor-loading.html">loading</a><a href="4.3-post-editor-not-found.html">not found</a><a href="4.3-post-editor-states.html">estados (folha)</a></span></div>
+<div class="page">
+<header class="admin-header">
+  <span class="admin-header__mark"><a class="wordmark" href="#" aria-label="cxdy, admin">cxdy</a><span class="meta">admin</span></span>
+  <nav class="admin-header__nav" aria-label="Admin"><a class="nav-link" href="#" aria-current="page">Posts</a><a class="nav-link" href="#">Projetos</a><a class="nav-link" href="#">Categorias e tags</a></nav>
+  <span class="admin-header__end"><a class="link" href="#">Ver site ↗</a><button class="btn-secondary">Sair</button></span>
+</header>
+<main class="admin-main">
+<a class="link link--meta" href="4.2-posts-default.html">← todos os posts</a><div class="admin-head" style="margin-top:var(--space-3)"><h1 class="admin-head__title">Fitting a Postgres API into 10 ms of CPU on Cloudflare Workers</h1><span class="admin-head__end"><span class="state-pill state-pill--published">Publicado</span><span class="meta">29 nov 2026</span></span></div><div class="tabs" role="tablist"><button role="tab" aria-selected="false">Original (EN)</button><button role="tab" aria-selected="true">+ Tradução (PT)</button></div><div style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2) var(--space-4);margin-bottom:var(--space-4)"><button class="btn-secondary">Gerar rascunho da tradução</button><span class="field__hint">Traduz o original como está agora.</span></div><p class="draft-banner" role="status" style="margin:0 0 var(--space-6)"><strong>Rascunho gerado automaticamente</strong> — revê o texto antes de guardar.</p><form class="form-grid"><label class="field field--wide"><span class="field__label">Título (PT)</span><input class="input" value="Pôr uma API Postgres em 10 ms de CPU nos Cloudflare Workers"></label>
+<label class="field field--wide"><span class="field__label">Resumo (PT)</span><textarea class="textarea" rows="2">O que o perfil de uma API Bun + Drizzle nos Cloudflare Workers mostrou, e a mudança que eliminou o maior custo.</textarea></label>
+<div class="field field--wide"><span class="field__label">Texto</span>
+<div class="md-toolbar"><button type="button" class="btn-secondary">Inserir imagem</button><span>Markdown · a linha onde estás mostra os símbolos</span><span class="md-toolbar__end meta">1 310 palavras · 6 min</span></div>
+<div class="md-editor"><div class="md-line">Cada pedido à API voltava a correr uma função que percorre o esquema inteiro. Nos Workers, esse custo caía em <span class="md-strong">todos</span> os pedidos, não uma vez por processo.</div>
+<div class="md-line md-block-start md-h2"><span class="md-mark">## </span>O que o perfil mostrou</div>
+<div class="md-line md-block-start">O topo da pilha era <span class="md-code">extractTablesRelationalConfig</span>, chamada a partir do <span class="md-strong">construtor do Drizzle</span>. Construir o cliente uma vez por isolate eliminou-a:</div>
+<div class="md-block"><span class="md-block__lang">typescript</span><span class="hljs-comment">// db/client.ts — built once, at module scope</span>
+<span class="hljs-keyword">export const</span> db = drizzle(pool, { schema, casing: <span class="hljs-string">"snake_case"</span> });</div>
+<div class="md-line md-li">A mediana de CPU de <span class="md-code">GET /api/posts</span> passou de 24 ms para 16 ms.</div></div></div></form><div class="save-bar"><span class="save-bar__state is-dirty">Tradução por guardar</span><span class="save-bar__actions"><button class="btn-primary">Guardar tradução</button></span></div>
+</main>
+</div>
+<script type="module" src="behaviours.js"></script>
+</body></html>

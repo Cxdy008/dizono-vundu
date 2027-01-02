@@ -5,7 +5,7 @@ import { categoriesRepository } from "@/repositories/categoriesRepository";
 import { postsRepository } from "@/repositories/postsRepository";
 import { tagsRepository } from "@/repositories/tagsRepository";
 import { translationsRepository } from "@/repositories/translationsRepository";
-import { localizePost, localizePosts } from "./localize";
+import { localizePost, localizePosts, withTranslationLangs } from "./localize";
 
 export type Visibility = { includeDrafts: boolean };
 
@@ -28,24 +28,28 @@ const ensureVisible = <T extends { published: boolean }>(post: T | undefined, { 
 };
 
 export const postsService = {
-  async list({ page, limit, category, tag, lang }: ListPostsQuery, { includeDrafts }: Visibility) {
+  /**
+   * With drafts (the admin), the list can be narrowed to one status, always returns the
+   * original (no `lang` swap), and adds `translations` and the per-status counts.
+   */
+  async list({ page, limit, category, tag, lang, status }: ListPostsQuery, { includeDrafts }: Visibility) {
     const [categoryRow, tagRow] = await Promise.all([
       category ? categoriesRepository.findBySlug(category) : undefined,
       tag ? tagsRepository.findBySlug(tag) : undefined,
     ]);
 
     // An unknown filter slug matches nothing, rather than being ignored.
-    const { items, total } = (category && !categoryRow) || (tag && !tagRow)
+    const unknownFilter = (category && !categoryRow) || (tag && !tagRow);
+    const filters = { publishedOnly: !includeDrafts, categoryId: categoryRow?.id, tagId: tagRow?.id };
+    const published = includeDrafts && status ? status === "published" : undefined;
+    const { items, total } = unknownFilter
       ? { items: [], total: 0 }
-      : await postsRepository.findPage(
-        { publishedOnly: !includeDrafts, categoryId: categoryRow?.id, tagId: tagRow?.id },
-        { page, limit },
-      );
+      : await postsRepository.findPage({ ...filters, published }, { page, limit });
+    const meta = { page, limit, total, totalPages: Math.ceil(total / limit) };
 
-    return {
-      data: await localizePosts(items, lang),
-      meta: { page, limit, total, totalPages: Math.ceil(total / limit) },
-    };
+    if (!includeDrafts) return { data: await localizePosts(items, lang), meta };
+    const counts = unknownFilter ? { all: 0, draft: 0, published: 0 } : await postsRepository.countByStatus(filters);
+    return { data: await withTranslationLangs(items, "posts"), meta: { ...meta, counts } };
   },
   async get(id: string, visibility: Visibility, lang?: Lang) {
     return localizePost(ensureVisible(await postsRepository.findById(id), visibility), lang);

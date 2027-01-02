@@ -49,6 +49,8 @@ const pages: RouteObject[] = [
 // While a lazily loaded page arrives on the first visit, the frame (header, band, footer)
 // is already on screen, with an empty content area.
 const router = createBrowserRouter([
+  // The admin is its own chunk (editor, CodeMirror), loaded only when /admin is opened.
+  { path: "/admin/*", lazy: () => import("../admin/AdminApp").then((m) => ({ Component: m.AdminRoot })), HydrateFallback: () => null },
   { path: "/pt", element: <Layout lang="pt" />, hydrateFallbackElement: <Layout lang="pt" />, children: pages },
   { path: "/", element: <Layout lang="en" />, hydrateFallbackElement: <Layout lang="en" />, children: pages },
 ]);

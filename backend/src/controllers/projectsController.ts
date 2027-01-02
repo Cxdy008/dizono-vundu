@@ -10,7 +10,7 @@ const translationParams = z.object({ id: z.uuid(), lang: langSchema });
 
 export const projectsController = new Elysia()
   .use(auth)
-  .get("/projects", ({ query }) => projectsService.list(query), { query: listProjectsQuerySchema })
+  .get("/projects", ({ query, userId }) => projectsService.list(query, { isSession: !!userId }), { query: listProjectsQuerySchema, optionalAuth: true })
   .get("/projects/slug/:slug", ({ params, query }) => projectsService.getBySlug(params.slug, query.lang), {
     params: z.object({ slug: z.string().min(1) }),
     query: langQuerySchema,

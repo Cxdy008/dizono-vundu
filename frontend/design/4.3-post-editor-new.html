@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4.3 · Editor de post · novo</title><link rel="stylesheet" href="board.css"></head>
+<body>
+<div class="board-label meta"><strong>4.3 · Editor de post · novo</strong><span>New post: empty, a draft by default; the slug follows the title until edited; the original language must be chosen (here Guardar was pressed without it).</span><span style="margin-left:auto;display:flex;gap:var(--space-3);flex-wrap:wrap"><a href="4.3-post-editor-new.html">novo</a><a href="4.3-post-editor-edit.html">editar · por guardar</a><a href="4.3-post-editor-translation.html">tradução · rascunho gerado</a><a href="4.3-post-editor-loading.html">loading</a><a href="4.3-post-editor-not-found.html">not found</a><a href="4.3-post-editor-states.html">estados (folha)</a></span></div>
+<div class="page">
+<header class="admin-header">
+  <span class="admin-header__mark"><a class="wordmark" href="#" aria-label="cxdy, admin">cxdy</a><span class="meta">admin</span></span>
+  <nav class="admin-header__nav" aria-label="Admin"><a class="nav-link" href="#" aria-current="page">Posts</a><a class="nav-link" href="#">Projetos</a><a class="nav-link" href="#">Categorias e tags</a></nav>
+  <span class="admin-header__end"><a class="link" href="#">Ver site ↗</a><button class="btn-secondary">Sair</button></span>
+</header>
+<main class="admin-main">
+<a class="link link--meta" href="4.2-posts-default.html">← todos os posts</a><div class="admin-head" style="margin-top:var(--space-3)"><h1 class="admin-head__title">Novo post</h1><span class="admin-head__end"><span class="state-pill state-pill--draft">Rascunho</span></span></div><form class="form-grid">
+<label class="field field--wide"><span class="field__label">Título</span><input class="input" value="Porque deixei de usar ORMs em projetos pequenos" placeholder="Título do post"></label>
+<label class="field"><span class="field__label">Slug</span><input class="input input--mono" value="porque-deixei-de-usar-orms-em-projetos-pequenos"><span class="field__hint">cxdy.me/writing/<span class="code">porque-deixei-de-usar-orms-em-projetos-pequenos</span></span></label>
+<label class="field"><span class="field__label">Categoria</span><select class="select"><option>Escolhe…</option></select></label>
+<fieldset class="field fieldset"><legend class="field__label">Língua original <span class="meta">obrigatória</span></legend><div class="choice-row"><label class="check"><input type="radio" name="lang"> Português</label><label class="check"><input type="radio" name="lang"> English</label></div><span class="field__error">Escolhe a língua em que o post está escrito.</span></fieldset>
+<label class="field field--wide"><span class="field__label">Resumo <span class="meta">aparece nas listas</span></span><textarea class="textarea" rows="2" placeholder="Uma ou duas frases."></textarea></label>
+<div class="field field--wide"><span class="field__label">Tags</span><ul class="chips"><li><button type="button" class="chip" aria-pressed="false">#postgresql</button></li><li><button type="button" class="chip" aria-pressed="false">#cloudflare</button></li><li><button type="button" class="chip" aria-pressed="false">#performance</button></li><li><button type="button" class="chip" aria-pressed="false">#security</button></li><li><button type="button" class="chip" aria-pressed="false">#drizzle</button></li><li><button type="button" class="chip" aria-pressed="false">#neon</button></li><li><button type="button" class="chip" aria-pressed="false">#react</button></li></ul></div>
+<div class="field field--wide"><span class="field__label">Capa <span class="meta">opcional</span></span><div class="upload"><div class="upload__body"><span>Arrasta uma imagem ou <a class="link" href="#">escolhe um ficheiro</a></span><span class="meta">PNG, JPG, WebP, GIF, AVIF · até 5 MB</span></div></div></div>
+<div class="field field--wide"><span class="field__label">Texto</span>
+<div class="md-toolbar"><button type="button" class="btn-secondary">Inserir imagem</button><span>Markdown · a linha onde estás mostra os símbolos</span><span class="md-toolbar__end meta">0 palavras</span></div>
+<div class="md-editor"><div class="md-line md-placeholder">Escreve em Markdown. ## para um título, **negrito**, ``` para código.</div></div></div>
+</form><div class="save-bar"><span class="save-bar__state is-dirty">Alterações por guardar</span><span class="save-bar__actions"><button class="btn-primary">Guardar</button></span></div>
+</main>
+</div>
+<script type="module" src="behaviours.js"></script>
+</body></html>

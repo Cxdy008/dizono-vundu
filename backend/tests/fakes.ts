@@ -8,12 +8,12 @@ const fakeRepo = <K extends string>(...methods: K[]) =>
 
 /** In-memory stand-ins for the repositories; tests stub what they need. */
 export const fakes = {
-  posts: fakeRepo("findPage", "findById", "findBySlug", "findAdjacent", "createWithTags", "updateWithTags", "delete"),
+  posts: fakeRepo("findPage", "countByStatus", "findById", "findBySlug", "findAdjacent", "createWithTags", "updateWithTags", "delete"),
   postTags: fakeRepo("findByPostId", "create", "delete", "replaceForPost"),
   categories: fakeRepo("findAll", "findById", "findBySlug", "hasPosts", "create", "update", "delete"),
   tags: fakeRepo("findAll", "findById", "findBySlug", "findByIds", "create", "update", "delete"),
   projects: fakeRepo("findAll", "findById", "findBySlug", "create", "update", "delete"),
-  translations: fakeRepo("postsIn", "findPost", "listForPost", "upsertPost", "deletePost", "projectsIn", "findProject", "listForProject", "upsertProject", "deleteProject"),
+  translations: fakeRepo("postLangs", "projectLangs", "postsIn", "findPost", "listForPost", "upsertPost", "deletePost", "projectsIn", "findProject", "listForProject", "upsertProject", "deleteProject"),
   users: fakeRepo("findByEmail", "findPublicById", "upsert"),
   loginAttempts: fakeRepo("retryAfterSeconds", "recordFailure", "clear", "purgeExpired"),
 };
@@ -60,9 +60,10 @@ export const resetFakes = () => {
   // List-returning lookups default to "nothing found", like the real ones.
   fakes.tags.findByIds.mockImplementation(async () => []);
   fakes.postTags.findByPostId.mockImplementation(async () => []);
-  for (const fn of ["postsIn", "projectsIn", "listForPost", "listForProject", "upsertPost", "upsertProject", "deletePost", "deleteProject"] as const) {
+  for (const fn of ["postLangs", "projectLangs", "postsIn", "projectsIn", "listForPost", "listForProject", "upsertPost", "upsertProject", "deletePost", "deleteProject"] as const) {
     fakes.translations[fn].mockImplementation(async () => []);
   }
+  fakes.posts.countByStatus.mockImplementation(async () => ({ all: 0, draft: 0, published: 0 }));
   useInMemoryLoginAttempts();
   storedObjects.clear();
   fakeStorage.put.mockClear();
