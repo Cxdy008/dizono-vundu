@@ -1,10 +1,13 @@
 import { db } from "@/db/client";
-import { tags } from "@/db/schema";
+import { postTags, tags } from "@/db/schema";
 import type { CreateTag, UpdateTag } from "@/models/tags";
-import { eq, inArray } from "drizzle-orm";
+import { asc, eq, getTableColumns, inArray, sql } from "drizzle-orm";
 
 export const tagsRepository = {
-  findAll: () => db.select().from(tags),
+  /** Every tag with how many posts (drafts included) use it, by name. */
+  findAll: () => db.select({ ...getTableColumns(tags), postCount: sql<number>`count(${postTags.postId})::int` })
+    .from(tags).leftJoin(postTags, eq(postTags.tagId, tags.id))
+    .groupBy(tags.id).orderBy(asc(tags.name)),
   findById: (id: string) => db.query.tags.findFirst({
     where: (tags, { eq }) => eq(tags.id, id),
   }),

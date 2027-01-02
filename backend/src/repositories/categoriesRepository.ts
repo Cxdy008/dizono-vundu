@@ -1,10 +1,14 @@
 import type { createCategory, updateCategory } from "@/models/categories"
 import { db } from "@/db/client"
 import { categories } from "@/db/schema/categories"
-import { eq } from "drizzle-orm"
+import { asc, eq, getTableColumns, sql } from "drizzle-orm"
+import { posts } from "@/db/schema/posts"
 
 export const categoriesRepository = {
-  findAll: () => db.select().from(categories),
+  /** Every category with how many posts (drafts included) it holds, by name. */
+  findAll: () => db.select({ ...getTableColumns(categories), postCount: sql<number>`count(${posts.id})::int` })
+    .from(categories).leftJoin(posts, eq(posts.categoryId, categories.id))
+    .groupBy(categories.id).orderBy(asc(categories.name)),
   findById: (id: string) => db.query.categories.findFirst({
     where: (categories, {eq}) => eq(categories.id, id),
   }),

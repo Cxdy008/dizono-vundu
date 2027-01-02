@@ -11,6 +11,7 @@ const draft = { id: POST_ID, slug: "draft", published: false, publishedAt: null 
 const published = { id: POST_ID, slug: "live", published: true, publishedAt: new Date() };
 
 const newPost = {
+  lang: "pt" as const,
   title: "Title",
   slug: "title",
   summary: "Summary",
@@ -40,8 +41,26 @@ describe("postsService visibility", () => {
 describe("postsService.list", () => {
   test("returns pagination metadata", async () => {
     fakes.posts.findPage.mockResolvedValue({ items: [published], total: 21 });
-    const result = await postsService.list({ page: 2, limit: 10 }, { includeDrafts: true });
+    const result = await postsService.list({ page: 2, limit: 10 }, { includeDrafts: false });
     expect(result.meta).toEqual({ page: 2, limit: 10, total: 21, totalPages: 3 });
+  });
+
+  test("with drafts (admin): narrows by status, adds counts and translation languages, keeps originals", async () => {
+    fakes.posts.findPage.mockResolvedValue({ items: [{ ...published, lang: "en" }], total: 1 });
+    fakes.posts.countByStatus.mockResolvedValue({ all: 5, draft: 2, published: 3 });
+    fakes.translations.postLangs.mockResolvedValue([{ id: published.id, lang: "pt" }]);
+    const result = await postsService.list({ page: 1, limit: 10, status: "published", lang: "pt" }, { includeDrafts: true });
+    expect(fakes.posts.findPage).toHaveBeenCalledWith(expect.objectContaining({ publishedOnly: false, published: true }), { page: 1, limit: 10 });
+    expect(fakes.posts.countByStatus).toHaveBeenCalledWith(expect.not.objectContaining({ published: true }));
+    expect(fakes.translations.postsIn).not.toHaveBeenCalled();
+    expect(result.meta).toEqual({ page: 1, limit: 10, total: 1, totalPages: 1, counts: { all: 5, draft: 2, published: 3 } });
+    expect(result.data[0]).toMatchObject({ lang: "en", translations: ["pt"] });
+  });
+
+  test("without a session the status filter is ignored", async () => {
+    fakes.posts.findPage.mockResolvedValue({ items: [], total: 0 });
+    await postsService.list({ page: 1, limit: 10, status: "draft" }, { includeDrafts: false });
+    expect(fakes.posts.findPage).toHaveBeenCalledWith(expect.objectContaining({ publishedOnly: true, published: undefined }), { page: 1, limit: 10 });
   });
 
   test("resolves category and tag slugs to ids", async () => {

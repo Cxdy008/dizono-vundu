@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4.3 · Editor de post · editar · por guardar</title><link rel="stylesheet" href="board.css"></head>
+<body>
+<div class="board-label meta"><strong>4.3 · Editor de post · editar · por guardar</strong><span>A published post being edited: Original tab, live-preview editor with the cursor on a line, a slug conflict from the last save, unsaved changes in the save bar.</span><span style="margin-left:auto;display:flex;gap:var(--space-3);flex-wrap:wrap"><a href="4.3-post-editor-new.html">novo</a><a href="4.3-post-editor-edit.html">editar · por guardar</a><a href="4.3-post-editor-translation.html">tradução · rascunho gerado</a><a href="4.3-post-editor-loading.html">loading</a><a href="4.3-post-editor-not-found.html">not found</a><a href="4.3-post-editor-states.html">estados (folha)</a></span></div>
+<div class="page">
+<header class="admin-header">
+  <span class="admin-header__mark"><a class="wordmark" href="#" aria-label="cxdy, admin">cxdy</a><span class="meta">admin</span></span>
+  <nav class="admin-header__nav" aria-label="Admin"><a class="nav-link" href="#" aria-current="page">Posts</a><a class="nav-link" href="#">Projetos</a><a class="nav-link" href="#">Categorias e tags</a></nav>
+  <span class="admin-header__end"><a class="link" href="#">Ver site ↗</a><button class="btn-secondary">Sair</button></span>
+</header>
+<main class="admin-main">
+<a class="link link--meta" href="4.2-posts-default.html">← todos os posts</a><div class="admin-head" style="margin-top:var(--space-3)"><h1 class="admin-head__title">Fitting a Postgres API into 10 ms of CPU on Cloudflare Workers</h1><span class="admin-head__end"><span class="state-pill state-pill--published">Publicado</span><span class="meta">29 nov 2026</span></span></div><div class="tabs" role="tablist"><button role="tab" aria-selected="true">Original (EN)</button><button role="tab" aria-selected="false">Tradução (PT)</button></div><form class="form-grid">
+<label class="field field--wide"><span class="field__label">Título</span><input class="input" value="Fitting a Postgres API into 10 ms of CPU on Cloudflare Workers" placeholder="Título do post"></label>
+<label class="field"><span class="field__label">Slug</span><input class="input input--mono" value="rate-limiting" aria-invalid="true"><span class="field__error">Já existe um post com este slug. Escolhe outro.</span></label>
+<label class="field"><span class="field__label">Categoria</span><select class="select"><option>Backend</option></select></label>
+<fieldset class="field fieldset"><legend class="field__label">Língua original</legend><div class="choice-row"><label class="check"><input type="radio" name="lang"> Português</label><label class="check"><input type="radio" name="lang" checked> English</label></div><span class="field__hint">A língua em que escreves. A outra fica para a tradução.</span></fieldset>
+<label class="field field--wide"><span class="field__label">Resumo <span class="meta">aparece nas listas</span></span><textarea class="textarea" rows="2" placeholder="Uma ou duas frases.">What profiling a Bun + Drizzle API on Cloudflare Workers showed, and the one change that removed the biggest cost.</textarea></label>
+<div class="field field--wide"><span class="field__label">Tags</span><ul class="chips"><li><button type="button" class="chip" aria-pressed="true">#postgresql</button></li><li><button type="button" class="chip" aria-pressed="true">#cloudflare</button></li><li><button type="button" class="chip" aria-pressed="true">#performance</button></li><li><button type="button" class="chip" aria-pressed="false">#security</button></li><li><button type="button" class="chip" aria-pressed="false">#drizzle</button></li><li><button type="button" class="chip" aria-pressed="false">#neon</button></li><li><button type="button" class="chip" aria-pressed="false">#react</button></li></ul></div>
+<div class="field field--wide"><span class="field__label">Capa <span class="meta">opcional</span></span><div class="upload"><img class="upload__preview" alt="" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 9%22%3E%3Crect width=%2216%22 height=%229%22 fill=%22%23ebe8e1%22/%3E%3Cpath d=%22M0 7 5 3l4 3 3-2 4 3v2H0z%22 fill=%22%23b9b5ab%22/%3E%3C/svg%3E"><div class="upload__body"><span class="upload__name">images/0190a0a0-7f3c-7a11-9c4e-5d2b8f1e0a44.webp</span><span class="upload__actions"><a class="link" href="#">Substituir</a><button class="btn-quiet-danger">Remover</button></span></div></div></div>
+<div class="field field--wide"><span class="field__label">Texto</span>
+<div class="md-toolbar"><button type="button" class="btn-secondary">Inserir imagem</button><span>Markdown · a linha onde estás mostra os símbolos</span><span class="md-toolbar__end meta">1 240 palavras · 6 min</span></div>
+<div class="md-editor"><div class="md-line">Every request to the API re-ran a function that walks the whole schema. On Workers, that cost landed on <span class="md-strong">every</span> request, not once per process.</div>
+<div class="md-line md-block-start md-h2"><span class="md-mark">## </span>What the profile showed</div>
+<div class="md-line is-active md-block-start">The top frame was <span class="md-mark">`</span><span class="md-code">extractTablesRelationalConfig</span><span class="md-mark">`</span>, called from <span class="md-mark">**</span><span class="md-strong">Drizzle's constructor</span><span class="md-mark">**</span>. Building the client once per isolate removed it:</div>
+<div class="md-block"><span class="md-block__lang">typescript</span><span class="md-fence">```ts</span><span class="hljs-comment">// db/client.ts — built once, at module scope</span>
+<span class="hljs-keyword">export const</span> db = drizzle(pool, { schema, casing: <span class="hljs-string">"snake_case"</span> });<span class="md-fence">```</span></div>
+<div class="md-line md-li">Median CPU for <span class="md-code">GET /api/posts</span> went from 24 ms to 16 ms.</div>
+<div class="md-line md-li">Login stayed around 31 ms: most of it is PBKDF2, on purpose.</div>
+<img class="md-img" alt="" style="width:70%" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 9%22%3E%3Crect width=%2216%22 height=%229%22 fill=%22%23ebe8e1%22/%3E%3Cpath d=%22M0 7 5 3l4 3 3-2 4 3v2H0z%22 fill=%22%23b9b5ab%22/%3E%3C/svg%3E">
+<div class="md-line md-block-start md-quote">A Worker can't reuse a connection across requests, but it can reuse everything that doesn't depend on one.</div></div></div>
+</form><div class="save-bar"><span class="save-bar__state is-dirty">Alterações por guardar</span><span class="save-bar__actions"><button class="btn-quiet-danger">Apagar</button><a class="link" href="#">Pré-visualizar no site ↗</a><button class="btn-secondary">Despublicar</button><button class="btn-primary">Guardar</button></span></div>
+</main>
+</div>
+<script type="module" src="behaviours.js"></script>
+</body></html>

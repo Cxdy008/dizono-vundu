@@ -29,7 +29,7 @@ section > .meta { display: block; margin-bottom: var(--space-2); }
 /* Swatches */
 .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--space-3); }
 .swatch { border: 1px solid var(--color-border); border-radius: var(--radius-sm); overflow: hidden; }
-.swatch .chip { height: 56px; border-bottom: 1px solid var(--color-border); }
+.swatch__color { height: 56px; border-bottom: 1px solid var(--color-border); }
 .swatch .label { padding: var(--space-2) var(--space-3); }
 .swatch .role { font-size: var(--text-small); line-height: var(--leading-small); font-weight: var(--weight-medium); }
 
@@ -101,5 +101,5 @@ th { font: var(--weight-regular) var(--text-meta) / var(--leading-meta) var(--fo
 /* Phones: state rows wrap instead of squeezing seven columns; wide tables scroll inside themselves, never the page. */
 @media (max-width: 640px) {
   .states { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
-  table { display: block; max-width: 100%; overflow-x: auto; }
+  table:not(.table) { display: block; max-width: 100%; overflow-x: auto; }
 }

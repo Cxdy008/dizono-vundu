@@ -121,6 +121,17 @@ describe("route protection", () => {
     expect((await request("GET", "/projects")).status).toBe(200);
   });
 
+  test("the admin project list (originals + translation languages) needs a session", async () => {
+    const project = { id: "0190a0a0-0000-7000-8000-00000000000a", lang: "en", title: "P", description: "D" };
+    fakes.projects.findAll.mockResolvedValue([project]);
+    fakes.translations.projectLangs.mockResolvedValue([{ id: project.id, lang: "pt" }]);
+    const anonymous = await (await request("GET", "/projects?admin=true")).json();
+    expect(anonymous[0].translations).toBeUndefined();
+    const cookie = await sessionCookie();
+    const admin = await (await request("GET", "/projects?admin=true&lang=pt", { cookie })).json();
+    expect(admin[0]).toMatchObject({ lang: "en", title: "P", translations: ["pt"] });
+  });
+
   test("anonymous post listing only requests published posts", async () => {
     fakes.posts.findPage.mockResolvedValue({ items: [], total: 0 });
     await request("GET", "/posts?page=2&limit=5");
@@ -171,6 +182,18 @@ describe("posts and projects reads", () => {
   });
 });
 
+describe("original language", () => {
+  test("creating a post or project without choosing its language is refused", async () => {
+    const cookie = await sessionCookie();
+    const post = { title: "T", slug: "t", summary: "S", content: "C", categoryId: "0190a0a0-0000-7000-8000-000000000001" };
+    expect((await request("POST", "/posts", { body: post, cookie })).status).toBe(422);
+    const project = { title: "P", slug: "p", description: "D", technologies: ["Go"], githubUrl: "https://github.com/x" };
+    expect((await request("POST", "/projects", { body: project, cookie })).status).toBe(422);
+    fakes.projects.create.mockResolvedValue([{ ...project, id: "0190a0a0-0000-7000-8000-000000000009", lang: "pt" }]);
+    expect((await request("POST", "/projects", { body: { ...project, lang: "pt" }, cookie })).status).toBe(201);
+  });
+});
+
 describe("translations over HTTP", () => {
   test("reads accept ?lang and reject unknown languages", async () => {
     fakes.projects.findAll.mockResolvedValue([]);
@@ -187,6 +210,17 @@ describe("translations over HTTP", () => {
     fakes.translations.upsertPost.mockResolvedValue([{ postId: id, lang: "pt", ...body }]);
     expect((await request("PUT", `/posts/${id}/translations/pt`, { body, cookie })).status).toBe(200);
     expect((await request("PUT", `/posts/${id}/translations/fr`, { body, cookie })).status).toBe(422);
+  });
+});
+
+describe("POST /translate", () => {
+  test("needs a session, validates languages, and says 503 when not configured", async () => {
+    const body = { from: "en", to: "pt", fields: { title: "Hi" } };
+    expect((await request("POST", "/translate", { body })).status).toBe(401);
+    const cookie = await sessionCookie();
+    expect((await request("POST", "/translate", { body: { ...body, to: "en" }, cookie })).status).toBe(422);
+    expect((await request("POST", "/translate", { body: { ...body, fields: { title: " " } }, cookie })).status).toBe(422);
+    expect((await request("POST", "/translate", { body, cookie })).status).toBe(503);
   });
 });
 

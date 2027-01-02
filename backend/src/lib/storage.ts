@@ -1,3 +1,4 @@
+import { ServiceUnavailableError } from "@/errors";
 import { AwsClient } from "aws4fetch";
 import { env } from "@/env";
 
@@ -10,7 +11,7 @@ let client: AwsClient | undefined;
 const s3 = () => {
   const { AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_ENDPOINT_URL_S3, AWS_REGION } = env;
   if (!AWS_ACCESS_KEY_ID || !AWS_SECRET_ACCESS_KEY || !AWS_ENDPOINT_URL_S3 || !AWS_REGION) {
-    throw new Error("Object storage is not configured (AWS_* variables are missing)");
+    throw new ServiceUnavailableError("Object storage is not configured (AWS_* variables are missing)");
   }
   return (client ??= new AwsClient({
     accessKeyId: AWS_ACCESS_KEY_ID,
